@@ -1,0 +1,202 @@
+"use client";
+
+import { motion } from "framer-motion";
+import {
+  MARQUEE_COPY,
+  MARQUEE_PARTNERS,
+  type MarqueePartner,
+} from "@/lib/marquee";
+import { useReducedMotionPreference } from "@/lib/useReducedMotionPreference";
+
+function PartnerMark({ partner }: { partner: MarqueePartner }) {
+  switch (partner.id) {
+    case "aurelia":
+      return (
+        <span className="inline-flex items-center gap-2.5">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="6" height="6" rx="1.5" fill="#00D9FF" opacity="0.7" />
+            <rect x="10.5" y="1.5" width="6" height="6" rx="1.5" fill="currentColor" opacity="0.92" />
+            <rect x="1.5" y="10.5" width="6" height="6" rx="1.5" fill="currentColor" opacity="0.92" />
+            <rect x="10.5" y="10.5" width="6" height="6" rx="1.5" fill="#00E6B8" opacity="0.75" />
+          </svg>
+          <span className="text-[17px] font-medium tracking-[-0.02em]">
+            {partner.name}
+          </span>
+        </span>
+      );
+    case "quorum":
+      return (
+        <span className="text-[18.5px] font-semibold tracking-[-0.04em]">
+          quorum<span className="text-[#00D9FF]">.</span>
+        </span>
+      );
+    case "oakridge":
+      return (
+        <span className="inline-flex items-center gap-2.5">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6.25" stroke="#00E6B8" strokeWidth="2.1" />
+            <circle cx="9" cy="9" r="2" fill="currentColor" opacity="0.85" />
+          </svg>
+          <span className="text-[17px] font-medium tracking-[-0.02em]">
+            {partner.name}
+          </span>
+        </span>
+      );
+    case "meridian":
+      return (
+        <span className="font-mono text-[15.5px] font-medium tracking-[-0.03em]">
+          meridian<span className="text-[#00D9FF]">/</span>co
+        </span>
+      );
+    case "crestwave":
+      return (
+        <span className="inline-flex items-center gap-2.5">
+          <svg width="20" height="16" viewBox="0 0 20 16" fill="none" aria-hidden="true">
+            <path
+              d="M2 5.5C4.5 2.8 7 2.8 10 5.5C13 8.2 15.5 8.2 18 5.5"
+              stroke="#00D9FF"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+            />
+            <path
+              d="M2 10.8C4.5 8.1 7 8.1 10 10.8C13 13.5 15.5 13.5 18 10.8"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+            />
+          </svg>
+          <span className="text-[17px] font-medium tracking-[-0.02em]">
+            {partner.name}
+          </span>
+        </span>
+      );
+    case "nordik":
+      return (
+        <span className="inline-flex items-center gap-2.5">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="7" fill="currentColor" opacity="0.22" />
+            <path d="M9 2A7 7 0 0 0 9 16Z" fill="#00E6B8" />
+          </svg>
+          <span className="text-[17px] font-medium tracking-[-0.02em]">
+            {partner.name}
+          </span>
+        </span>
+      );
+    case "velora":
+      return (
+        <span className="inline-flex items-center gap-2.5">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path
+              d="M3.5 5L9 14L14.5 5"
+              stroke="#00D9FF"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span className="text-[17px] font-medium tracking-[-0.02em]">
+            {partner.name}
+          </span>
+        </span>
+      );
+    case "solstice":
+      return (
+        <span className="inline-flex items-center gap-2.5">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="3.5" fill="#176BFF" />
+            <circle cx="9" cy="9" r="6.8" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.2" strokeDasharray="3 2.5" />
+          </svg>
+          <span className="text-[17px] font-medium tracking-[-0.02em]">
+            {partner.name}
+          </span>
+        </span>
+      );
+    default:
+      return (
+        <span className="text-[17px] font-medium tracking-[-0.02em]">
+          {partner.name}
+        </span>
+      );
+  }
+}
+
+function PartnerCard({ partner }: { partner: MarqueePartner }) {
+  return (
+    <div className="group flex h-[60px] items-center gap-4 rounded-2xl border border-[#F4F8FF]/[0.08] bg-gradient-to-b from-[#101A2C]/65 to-[#0A111F]/75 px-5 text-[#F4F8FF]/82 shadow-[inset_0_1px_0_rgba(244,248,255,0.07),0_10px_28px_rgba(3,7,18,0.35)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#00D9FF]/35 hover:bg-[#101A2C]/95 hover:text-[#F4F8FF] hover:shadow-[inset_0_1px_0_rgba(244,248,255,0.12),0_14px_34px_rgba(0,217,255,0.12)] sm:h-[64px] sm:px-6">
+      <PartnerMark partner={partner} />
+      <span className="hidden h-3.5 w-px bg-[#F4F8FF]/10 sm:inline-block" aria-hidden="true" />
+      <span className="hidden text-[11px] font-normal tracking-[0.02em] text-[#F4F8FF]/45 transition-colors duration-300 group-hover:text-[#00D9FF]/85 sm:inline-block">
+        {partner.sector}
+      </span>
+    </div>
+  );
+}
+
+export function LogoMarquee() {
+  const reducedMotion = useReducedMotionPreference();
+
+  return (
+    <section
+      id="trusted-by"
+      aria-label="Trusted by"
+      className="relative z-10 overflow-hidden bg-[#070B13] pt-16 pb-24 sm:pt-20 sm:pb-36"
+    >
+      {/* Subtle architectural hairline divider & ambient glow stage */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none mx-auto mb-12 h-px max-w-[1360px] bg-gradient-to-r from-transparent via-[#00D9FF]/22 to-transparent sm:mb-14"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-1/2 h-[220px] -translate-y-1/2 bg-[radial-gradient(ellipse_62%_75%_at_50%_50%,rgba(23,107,255,0.12)_0%,rgba(0,217,255,0.06)_42%,rgba(7,11,19,0)_78%)]"
+      />
+
+      <motion.div
+        initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{
+          duration: reducedMotion ? 0 : 0.7,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        className="relative z-10"
+      >
+        <div className="flex flex-col items-center px-5 text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#F4F8FF]/10 bg-[#101A2C]/65 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-[#00D9FF] shadow-[inset_0_1px_0_rgba(244,248,255,0.06)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#00E6B8]" aria-hidden="true" />
+            {MARQUEE_COPY.badge}
+          </span>
+          <p className="mt-3.5 text-[14.5px] font-normal leading-[22px] text-[#F4F8FF]/68 sm:text-[15px]">
+            {MARQUEE_COPY.caption}
+          </p>
+        </div>
+
+        {reducedMotion ? (
+          <ul className="mx-auto mt-9 grid max-w-[1360px] grid-cols-2 gap-3 px-4 sm:grid-cols-4 sm:gap-4 sm:px-8 lg:px-12">
+            {MARQUEE_PARTNERS.map((partner) => (
+              <li key={partner.id}>
+                <PartnerCard partner={partner} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="mx-auto mt-9 max-w-[1440px] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+            <ul className="animate-td-marquee flex w-max items-center py-2 hover:[animation-play-state:paused]">
+              {[0, 1].map((pass) =>
+                MARQUEE_PARTNERS.map((partner) => (
+                  <li
+                    key={`${pass}-${partner.id}`}
+                    aria-hidden={pass === 1}
+                    className="shrink-0 px-2 sm:px-2.5"
+                  >
+                    <PartnerCard partner={partner} />
+                  </li>
+                ))
+              )}
+            </ul>
+          </div>
+        )}
+      </motion.div>
+    </section>
+  );
+}

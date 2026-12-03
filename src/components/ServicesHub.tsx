@@ -1,0 +1,620 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import { ArrowRight } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import SplitType from "split-type";
+import {
+  DESKTOP_HUB_PINS,
+  DESKTOP_TRACES,
+  MOBILE_HUB_PINS,
+  MOBILE_TRACES,
+  SERVICE_NODES,
+  SERVICES_HUB_COPY,
+  type ServiceNodeItem,
+} from "@/lib/services";
+import { ServiceLogoMark } from "@/components/ServiceLogos";
+import { useReducedMotionPreference } from "@/lib/useReducedMotionPreference";
+
+gsap.registerPlugin(ScrollTrigger);
+
+interface TraceSpec {
+  readonly id: string;
+  readonly d: string;
+  readonly grad: { readonly x1: number; readonly y1: number; readonly x2: number; readonly y2: number };
+  readonly delayMs: number;
+  readonly pulseDurationSec: number;
+  readonly pulseDelaySec: number;
+}
+
+interface PinSpec {
+  readonly left: string;
+  readonly top: string;
+  readonly pulseDurationSec: number;
+  readonly flashDelaySec: number;
+}
+
+const COMET_LAYERS = [
+  { dash: 0.26, width: 1.5, opacity: 0.28 },
+  { dash: 0.14, width: 2, opacity: 0.55 },
+  { dash: 0.05, width: 3, opacity: 1 },
+] as const;
+
+function CircuitTraceSvg({
+  viewBox,
+  traces,
+  uid,
+  revealed,
+  reducedMotion,
+  activeBranch,
+}: {
+  viewBox: string;
+  traces: readonly TraceSpec[];
+  uid: string;
+  revealed: boolean;
+  reducedMotion: boolean;
+  activeBranch: number | null;
+}) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox={viewBox}
+      fill="none"
+      className="pointer-events-none absolute inset-0 size-full overflow-visible"
+    >
+      <defs>
+        {traces.map((trace) => (
+          <linearGradient
+            key={trace.id}
+            id={`${uid}-${trace.id}`}
+            gradientUnits="userSpaceOnUse"
+            x1={trace.grad.x1}
+            y1={trace.grad.y1}
+            x2={trace.grad.x2}
+            y2={trace.grad.y2}
+          >
+            <stop offset="0" stopColor="#00E6B8" stopOpacity="0.24" />
+            <stop offset="1" stopColor="#00D9FF" stopOpacity="0.88" />
+          </linearGradient>
+        ))}
+      </defs>
+
+      {traces.map((trace, idx) => (
+        <g key={trace.id}>
+          <path
+            d={trace.d}
+            pathLength={1}
+            strokeDasharray="1"
+            strokeDashoffset={revealed ? 0 : 1}
+            strokeWidth={1.5}
+            stroke={`url(#${uid}-${trace.id})`}
+            className="transition-[stroke-dashoffset] ease-out"
+            style={{
+              transitionDuration: reducedMotion ? "0ms" : "1500ms",
+              transitionDelay: reducedMotion ? "0ms" : `${trace.delayMs}ms`,
+            }}
+          />
+          <path
+            d={trace.d}
+            strokeWidth={1.8}
+            stroke="#00D9FF"
+            className={`transition-opacity duration-300 ${
+              activeBranch === idx ? "opacity-100" : "opacity-0"
+            }`}
+          />
+          {revealed &&
+            !reducedMotion &&
+            COMET_LAYERS.map((layer) => (
+              <path
+                key={layer.dash}
+                d={trace.d}
+                pathLength={1}
+                strokeDasharray={`${layer.dash} 3`}
+                strokeWidth={layer.width}
+                strokeLinecap="round"
+                stroke="#00D9FF"
+                opacity={layer.opacity}
+                style={
+                  {
+                    "--dash": layer.dash,
+                    animation: `td-travel ${trace.pulseDurationSec}s linear ${trace.pulseDelaySec}s infinite both`,
+                  } as React.CSSProperties
+                }
+              />
+            ))}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function ServiceNodeTile({
+  node,
+  pos,
+  tileU,
+  radiusU,
+  logoU,
+  revealed,
+  reducedMotion,
+  isHighlighted,
+  showLabel,
+  onActivate,
+  onClearHover,
+}: {
+  node: ServiceNodeItem;
+  pos: { readonly left: string; readonly top: string };
+  tileU: number;
+  radiusU: number;
+  logoU: number;
+  revealed: boolean;
+  reducedMotion: boolean;
+  isHighlighted: boolean;
+  showLabel: boolean;
+  onActivate: () => void;
+  onClearHover?: () => void;
+}) {
+  return (
+    <li
+      className={`group absolute -translate-x-1/2 -translate-y-1/2 transition-[opacity,transform] duration-700 ease-out ${
+        revealed ? "scale-100 opacity-100" : "scale-90 opacity-0"
+      }`}
+      style={{
+        left: pos.left,
+        top: pos.top,
+        transitionDelay: reducedMotion ? "0ms" : `${node.delayMs}ms`,
+      }}
+    >
+      <button
+        type="button"
+        onMouseEnter={onClearHover ? onActivate : undefined}
+        onMouseLeave={onClearHover}
+        onFocus={onClearHover ? onActivate : undefined}
+        onBlur={onClearHover}
+        onClick={onActivate}
+        aria-label={`${node.name}: ${node.tagline}`}
+        aria-pressed={!showLabel ? isHighlighted : undefined}
+        className={`relative flex cursor-pointer items-center justify-center border bg-[#0B1220] shadow-[0_18px_36px_-22px_rgba(0,0,0,0.75)] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] ${
+          isHighlighted
+            ? "border-[#00D9FF]/75 shadow-[0_0_28px_rgba(0,217,255,0.28)]"
+            : "border-[#F4F8FF]/[0.09] group-hover:border-[#00D9FF]/60"
+        }`}
+        style={{
+          width: `calc(var(--u) * ${tileU})`,
+          height: `calc(var(--u) * ${tileU})`,
+          borderRadius: `calc(var(--u) * ${radiusU})`,
+        }}
+      >
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 rounded-[inherit] bg-gradient-to-b from-[#F4F8FF]/[0.07] to-transparent"
+        />
+        {/* Periodic glowing box flash matching signal arrival */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-px rounded-[inherit] border border-[#00D9FF]/80 shadow-[0_0_26px_-6px_rgba(0,217,255,0.85)]"
+          style={{
+            animation:
+              revealed && !reducedMotion
+                ? `td-flash ${node.pulseDurationSec}s linear ${node.flashDelaySec}s infinite both`
+                : "none",
+            opacity: revealed && !reducedMotion ? undefined : 0,
+          }}
+        />
+        <span
+          className="relative flex items-center justify-center"
+          style={{
+            width: `calc(var(--u) * ${logoU})`,
+            height: `calc(var(--u) * ${logoU})`,
+          }}
+        >
+          <ServiceLogoMark id={node.id} className="size-full" />
+        </span>
+      </button>
+
+      {showLabel && (
+        <span
+          className={`pointer-events-none absolute top-full left-1/2 mt-2.5 -translate-x-1/2 whitespace-nowrap text-[12px] leading-none transition-colors duration-300 ${
+            isHighlighted
+              ? "text-[#F4F8FF]"
+              : "text-[#F4F8FF]/55 group-hover:text-[#F4F8FF]"
+          }`}
+        >
+          {node.name}
+        </span>
+      )}
+    </li>
+  );
+}
+
+function CenterHubNode({
+  revealed,
+  reducedMotion,
+  boxU,
+  logoU,
+  pins,
+  activeBranch,
+}: {
+  revealed: boolean;
+  reducedMotion: boolean;
+  boxU: number;
+  logoU: number;
+  pins: readonly PinSpec[];
+  activeBranch: number | null;
+}) {
+  return (
+    <>
+      <div
+        className={`absolute -translate-x-1/2 -translate-y-1/2 transition-[opacity,transform] duration-700 ease-out ${
+          revealed ? "scale-100 opacity-100" : "scale-90 opacity-0"
+        }`}
+        style={{
+          left: "50%",
+          top: "50%",
+          width: `calc(var(--u) * ${boxU})`,
+          height: `calc(var(--u) * ${boxU})`,
+        }}
+      >
+        <span
+          aria-hidden="true"
+          className="absolute border border-[#00D9FF]"
+          style={{
+            inset: "calc(var(--u) * -16)",
+            borderRadius: "calc(var(--u) * 46)",
+            opacity: 0.26,
+          }}
+        />
+        <span
+          aria-hidden="true"
+          className="absolute border border-[#00D9FF]"
+          style={{
+            inset: "calc(var(--u) * -32)",
+            borderRadius: "calc(var(--u) * 62)",
+            opacity: 0.13,
+          }}
+        />
+        {revealed && !reducedMotion && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute border border-[#00D9FF]"
+            style={{
+              animation:
+                "td-ripple 4.4s cubic-bezier(0.2, 0.6, 0.3, 1) 3.7s infinite both",
+            }}
+          />
+        )}
+        <span
+          className="relative flex size-full items-center justify-center overflow-hidden border border-[#00D9FF]/45 bg-[#070B13] shadow-[0_0_70px_-16px_rgba(0,217,255,0.68)]"
+          style={{ borderRadius: `calc(var(--u) * 30)` }}
+        >
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 bg-[radial-gradient(circle_at_50%_125%,rgba(0,230,184,0.38),transparent_72%)]"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-[22%] top-0 h-px bg-gradient-to-r from-transparent via-[#00D9FF] to-transparent"
+          />
+          <img
+            src="/logo.png"
+            alt="Techno Dorbit Core Hub"
+            className="relative object-contain"
+            style={{
+              width: `calc(var(--u) * ${logoU})`,
+              height: `calc(var(--u) * ${logoU})`,
+            }}
+          />
+        </span>
+      </div>
+
+      {pins.map((pin, pIdx) => (
+        <span
+          key={pIdx}
+          aria-hidden="true"
+          className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full transition-colors duration-300 ${
+            activeBranch === pIdx
+              ? "bg-[#F4F8FF] shadow-[0_0_12px_#00D9FF]"
+              : "bg-[#00D9FF]"
+          }`}
+          style={{
+            left: pin.left,
+            top: pin.top,
+            width: "calc(var(--u) * 7)",
+            height: "calc(var(--u) * 7)",
+          }}
+        >
+          {revealed && !reducedMotion && (
+            <span
+              aria-hidden="true"
+              className="absolute -inset-[70%] rounded-full bg-[#00D9FF]/65 blur-[3px]"
+              style={{
+                animation: `td-flash ${pin.pulseDurationSec}s linear ${pin.flashDelaySec}s infinite both`,
+              }}
+            />
+          )}
+        </span>
+      ))}
+    </>
+  );
+}
+
+export function ServicesHub() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const headingRef = useRef<HTMLHeadingElement | null>(null);
+  const copyRef = useRef<HTMLParagraphElement | null>(null);
+  const uid = useId().replace(/:/g, "");
+
+  const reducedMotion = useReducedMotionPreference();
+  const [inView, setInView] = useState(false);
+  const [activeServiceId, setActiveServiceId] = useState<string>("websites");
+  const [hoveredBranch, setHoveredBranch] = useState<number | null>(null);
+
+  const revealed = reducedMotion || inView;
+
+  // Trigger circuit draw & tile pop when section enters viewport
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || reducedMotion) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setInView(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [reducedMotion]);
+
+  // SplitType masked typography entrance reveal + description fade
+  useEffect(() => {
+    const h2El = headingRef.current;
+    const pEl = copyRef.current;
+    if (!h2El || reducedMotion) return;
+
+    let split: SplitType | null = null;
+    const ctx = gsap.context(() => {
+      split = new SplitType(h2El, {
+        types: "lines,words",
+        tagName: "span",
+      });
+
+      if (split.lines) {
+        for (const line of split.lines) {
+          line.style.overflow = "hidden";
+          line.style.display = "block";
+        }
+      }
+
+      if (split.words) {
+        gsap.from(split.words, {
+          yPercent: 112,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.038,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: h2El,
+            start: "top 84%",
+            once: true,
+          },
+        });
+      }
+
+      if (pEl) {
+        gsap.from(pEl, {
+          y: 20,
+          opacity: 0,
+          duration: 0.75,
+          delay: 0.12,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: h2El,
+            start: "top 84%",
+            once: true,
+          },
+        });
+      }
+    }, sectionRef);
+
+    return () => {
+      ctx.revert();
+      split?.revert();
+    };
+  }, [reducedMotion]);
+
+  const activeService =
+    SERVICE_NODES.find((node) => node.id === activeServiceId) ??
+    SERVICE_NODES[0];
+
+  const handleServiceActivate = (id: string, branchIndex: number) => {
+    setActiveServiceId(id);
+    setHoveredBranch(branchIndex);
+  };
+
+  return (
+    <section
+      id="integrations"
+      ref={sectionRef}
+      aria-labelledby="services-hub-title"
+      className="relative scroll-mt-24 bg-[#070B13] pt-16 pb-24 text-[#F4F8FF] sm:pt-20 sm:pb-36"
+    >
+      <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
+        {/* Two-Column Editorial Heading & Summary */}
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-x-16">
+          <div>
+            <h2
+              id="services-hub-title"
+              ref={headingRef}
+              className="max-w-[17ch] text-[34px] font-normal leading-[1.06] tracking-[-0.04em] text-[#F4F8FF] sm:text-[44px] lg:text-[clamp(48px,4.2vw,60px)]"
+            >
+              {SERVICES_HUB_COPY.heading}
+            </h2>
+          </div>
+          <div>
+            <p
+              ref={copyRef}
+              className="max-w-[490px] text-[17px] leading-[1.62] text-[#F4F8FF]/62 lg:pb-1.5"
+            >
+              {SERVICES_HUB_COPY.description}
+            </p>
+          </div>
+        </div>
+
+        {/* Circuit Diagram Stage */}
+        <div className="mt-14 sm:mt-20">
+          {/* Desktop / Tablet Circuit Board (1000x380 viewBox, --u container units) */}
+          <div className="[container-type:inline-size] max-md:hidden">
+            <div style={{ "--u": "calc(100cqw / 1064)", padding: "calc(var(--u) * 32)" } as React.CSSProperties}>
+              <div className="relative" style={{ aspectRatio: "1000 / 380" }}>
+                <CircuitTraceSvg
+                  viewBox="0 0 1000 380"
+                  traces={DESKTOP_TRACES}
+                  uid={uid}
+                  revealed={revealed}
+                  reducedMotion={reducedMotion}
+                  activeBranch={hoveredBranch}
+                />
+
+                {/* 12 Peripheral Service Logo Cards */}
+                <ul className="m-0 list-none p-0">
+                  {SERVICE_NODES.map((node) => (
+                    <ServiceNodeTile
+                      key={node.id}
+                      node={node}
+                      pos={node.desktopPos}
+                      tileU={64}
+                      radiusU={19.2}
+                      logoU={29}
+                      revealed={revealed}
+                      reducedMotion={reducedMotion}
+                      isHighlighted={
+                        hoveredBranch === node.branchIndex &&
+                        activeServiceId === node.id
+                      }
+                      showLabel
+                      onActivate={() =>
+                        handleServiceActivate(node.id, node.branchIndex)
+                      }
+                      onClearHover={() => setHoveredBranch(null)}
+                    />
+                  ))}
+                </ul>
+
+                <CenterHubNode
+                  revealed={revealed}
+                  reducedMotion={reducedMotion}
+                  boxU={104}
+                  logoU={58}
+                  pins={DESKTOP_HUB_PINS}
+                  activeBranch={hoveredBranch}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile Vertical Circuit Board (< 768px) + Interactive Service Caption */}
+          <div className="mx-auto max-w-[400px] md:hidden">
+            <div
+              className="[container-type:inline-size]"
+              style={{ "--u": "calc(100cqw / 312)", padding: "calc(var(--u) * 24)" } as React.CSSProperties}
+            >
+              <div className="relative" style={{ aspectRatio: "264 / 608" }}>
+                <CircuitTraceSvg
+                  viewBox="0 0 264 608"
+                  traces={MOBILE_TRACES}
+                  uid={uid}
+                  revealed={revealed}
+                  reducedMotion={reducedMotion}
+                  activeBranch={activeService.branchIndex}
+                />
+
+                <ul className="m-0 list-none p-0">
+                  {SERVICE_NODES.map((node) => (
+                    <ServiceNodeTile
+                      key={node.id}
+                      node={node}
+                      pos={node.mobilePos}
+                      tileU={48}
+                      radiusU={14.4}
+                      logoU={22}
+                      revealed={revealed}
+                      reducedMotion={reducedMotion}
+                      isHighlighted={activeServiceId === node.id}
+                      showLabel={false}
+                      onActivate={() =>
+                        handleServiceActivate(node.id, node.branchIndex)
+                      }
+                    />
+                  ))}
+                </ul>
+
+                <CenterHubNode
+                  revealed={revealed}
+                  reducedMotion={reducedMotion}
+                  boxU={88}
+                  logoU={50}
+                  pins={MOBILE_HUB_PINS}
+                  activeBranch={activeService.branchIndex}
+                />
+              </div>
+            </div>
+
+            {/* Active Mobile Service Readout Card (shows name & description on tap without cluttering circuit diagram) */}
+            <div className="mt-6 flex items-center gap-3 rounded-2xl border border-[#F4F8FF]/10 bg-[#0D1627]/85 px-4 py-3 text-left">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#00D9FF]/30 bg-[#070B13] p-1.5">
+                <ServiceLogoMark id={activeService.id} className="size-full" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[14px] font-medium text-[#F4F8FF]">
+                  {activeService.name}
+                </p>
+                <p className="truncate text-[12px] text-[#F4F8FF]/62">
+                  {activeService.tagline}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Desktop Interactive Caption Bar (subtle selected service tagline above CTA) */}
+        <p className="mt-8 hidden text-center text-[13px] text-[#F4F8FF]/55 md:block">
+          <span className="font-medium text-[#00D9FF]">
+            {activeService.name}
+          </span>{" "}
+          — {activeService.tagline}
+        </p>
+
+        {/* Bottom Primary CTA Pill */}
+        <div className="mt-8 flex justify-center sm:mt-10">
+          <a
+            href="#contact"
+            className="group relative inline-flex h-12 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full bg-[#F4F8FF] px-6 text-[15px] leading-none font-medium whitespace-nowrap text-[#070B13] shadow-[0_14px_34px_rgba(3,7,18,0.45)] transition-all duration-300 hover:shadow-[0_16px_40px_rgba(0,217,255,0.28)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 translate-y-full rounded-full bg-gradient-to-r from-[#00D9FF] via-[#00E6B8] to-[#00D9FF] opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100"
+            />
+            <span className="relative z-10 flex items-center gap-2">
+              <span>{SERVICES_HUB_COPY.ctaLabel}</span>
+              <ArrowRight
+                className="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                strokeWidth={1.8}
+                aria-hidden="true"
+              />
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
