@@ -6,22 +6,23 @@ export interface NavLinkItem {
 
 export const NAV_BRAND = {
   name: "Techno Dorbit",
-  tagline: "Web, Apps & Digital Systems",
+  tagline: "Web, Apps, CRM, ERP & Marketing",
   logoSrc: "/logo.png",
-  logoAlt: "Techno Dorbit official logo",
-  href: "#top",
+  logoAlt: "Techno Dorbit logo — Website Development & Digital Solutions",
+  href: "/",
 } as const;
 
 export const NAV_CTA = {
-  label: "Get a Quote",
-  mobileLabel: "Get Quote",
-  href: "#contact",
+  label: "Start a Project",
+  mobileLabel: "Start Project",
+  href: "/contact",
 } as const;
 
 export const NAV_LINKS: NavLinkItem[] = [
-  { id: "services", label: "Services", href: "#services" },
-  { id: "how-it-works", label: "How It Works", href: "#how-it-works" },
-  { id: "solutions", label: "Solutions", href: "#integrations" },
-  { id: "testimonials", label: "Testimonials", href: "#customers" },
-  { id: "faq", label: "FAQ", href: "#faq" },
+  { id: "home", label: "Home", href: "/" },
+  { id: "services", label: "All 10 Services", href: "/services" },
+  { id: "about", label: "About Techno Dorbit", href: "/about" },
+  { id: "how-it-works", label: "How We Work", href: "/#how-it-works" },
+  { id: "faq", label: "FAQ", href: "/#faq" },
+  { id: "contact", label: "Start a Project", href: "/contact" },
 ];

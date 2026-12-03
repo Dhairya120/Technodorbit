@@ -10,7 +10,7 @@ import { useReducedMotionPreference } from "@/lib/useReducedMotionPreference";
 
 function PartnerMark({ partner }: { partner: MarqueePartner }) {
   switch (partner.id) {
-    case "aurelia":
+    case "startups":
       return (
         <span className="inline-flex items-center gap-2.5">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
@@ -24,13 +24,7 @@ function PartnerMark({ partner }: { partner: MarqueePartner }) {
           </span>
         </span>
       );
-    case "quorum":
-      return (
-        <span className="text-[18.5px] font-semibold tracking-[-0.04em]">
-          quorum<span className="text-[#00D9FF]">.</span>
-        </span>
-      );
-    case "oakridge":
+    case "ecommerce":
       return (
         <span className="inline-flex items-center gap-2.5">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
@@ -42,13 +36,7 @@ function PartnerMark({ partner }: { partner: MarqueePartner }) {
           </span>
         </span>
       );
-    case "meridian":
-      return (
-        <span className="font-mono text-[15.5px] font-medium tracking-[-0.03em]">
-          meridian<span className="text-[#00D9FF]">/</span>co
-        </span>
-      );
-    case "crestwave":
+    case "smb":
       return (
         <span className="inline-flex items-center gap-2.5">
           <svg width="20" height="16" viewBox="0 0 20 16" fill="none" aria-hidden="true">
@@ -70,7 +58,7 @@ function PartnerMark({ partner }: { partner: MarqueePartner }) {
           </span>
         </span>
       );
-    case "nordik":
+    case "enterprise":
       return (
         <span className="inline-flex items-center gap-2.5">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
@@ -82,7 +70,32 @@ function PartnerMark({ partner }: { partner: MarqueePartner }) {
           </span>
         </span>
       );
-    case "velora":
+    case "india":
+      return (
+        <span className="inline-flex items-center gap-2.5">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="3.5" fill="#00E6B8" />
+            <circle cx="9" cy="9" r="6.8" stroke="#00D9FF" strokeOpacity="0.6" strokeWidth="1.4" />
+          </svg>
+          <span className="text-[17px] font-medium tracking-[-0.02em]">
+            {partner.name}
+          </span>
+        </span>
+      );
+    case "global":
+      return (
+        <span className="inline-flex items-center gap-2.5">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6.5" stroke="#00D9FF" strokeWidth="1.6" />
+            <ellipse cx="9" cy="9" rx="3" ry="6.5" stroke="#00E6B8" strokeWidth="1.4" />
+            <path d="M2.5 9H15.5" stroke="currentColor" strokeOpacity="0.65" strokeWidth="1.3" />
+          </svg>
+          <span className="text-[17px] font-medium tracking-[-0.02em]">
+            {partner.name}
+          </span>
+        </span>
+      );
+    case "b2b":
       return (
         <span className="inline-flex items-center gap-2.5">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
@@ -99,7 +112,7 @@ function PartnerMark({ partner }: { partner: MarqueePartner }) {
           </span>
         </span>
       );
-    case "solstice":
+    case "brands":
       return (
         <span className="inline-flex items-center gap-2.5">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">

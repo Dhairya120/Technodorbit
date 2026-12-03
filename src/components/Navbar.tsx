@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   AnimatePresence,
   motion,
@@ -40,9 +42,11 @@ function BrandLogo() {
 
 function NavMenuList({
   reducedMotion,
+  pathname,
   onNavigate,
 }: {
   reducedMotion: boolean;
+  pathname: string;
   onNavigate: (
     event: React.MouseEvent<HTMLAnchorElement>,
     href: string
@@ -52,13 +56,24 @@ function NavMenuList({
     <nav aria-label="Main Navigation">
       <ul className="flex flex-col gap-0.5">
         {NAV_LINKS.map((item, index) => {
+          const isActive =
+            item.href === pathname ||
+            (item.href === "/services" && pathname.startsWith("/services/"));
           const link = (
-            <a
+            <Link
               href={item.href}
               onClick={(e) => onNavigate(e, item.href)}
-              className="group flex h-[47px] items-center justify-between rounded-[12px] px-3.5 text-[18px] font-normal tracking-[-0.015em] text-[#F4F8FF]/88 transition-colors duration-200 hover:bg-[#101A2C]/90 hover:text-[#F4F8FF] focus-visible:bg-[#101A2C]/90 focus-visible:text-[#F4F8FF] focus-visible:outline-none sm:text-[19px]"
+              className={`group flex h-[47px] items-center justify-between rounded-[12px] px-3.5 text-[18px] font-normal tracking-[-0.015em] transition-colors duration-200 hover:bg-[#101A2C]/90 hover:text-[#F4F8FF] focus-visible:bg-[#101A2C]/90 focus-visible:text-[#F4F8FF] focus-visible:outline-none sm:text-[19px] ${
+                isActive ? "bg-[#101A2C]/75 text-[#00D9FF]" : "text-[#F4F8FF]/88"
+              }`}
             >
-              <span className="relative py-0.5">
+              <span className="relative flex items-center gap-2 py-0.5">
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-[#00E6B8]"
+                  />
+                )}
                 <span>{item.label}</span>
                 {/* Animated cyan-to-aqua underline */}
                 <span
@@ -71,7 +86,7 @@ function NavMenuList({
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
-            </a>
+            </Link>
           );
 
           if (reducedMotion) {
@@ -102,9 +117,10 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
+  const pathname = usePathname();
   const toggleButtonRef = useRef<HTMLButtonElement | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
-  const ctaRef = useRef<HTMLAnchorElement | null>(null);
+  const ctaRef = useRef<HTMLDivElement | null>(null);
 
   const prefersReducedMotion = useReducedMotionPreference();
   const { scrollTo } = useSmoothScroll();
@@ -155,7 +171,7 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
-  const handleCtaPointerMove = (event: React.PointerEvent<HTMLAnchorElement>) => {
+  const handleCtaPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (prefersReducedMotion || event.pointerType !== "mouse") return;
     const node = ctaRef.current;
     if (!node) return;
@@ -176,9 +192,23 @@ export function Navbar() {
     href: string
   ) => {
     setMenuOpen(false);
+    if (href === "/" && pathname === "/") {
+      event.preventDefault();
+      scrollTo(0);
+      return;
+    }
     if (href === "#top") {
       event.preventDefault();
       scrollTo(0);
+      return;
+    }
+    if (href.startsWith("/#") && pathname === "/") {
+      const hash = href.slice(1);
+      const target = document.querySelector(hash);
+      if (target) {
+        event.preventDefault();
+        scrollTo(hash);
+      }
       return;
     }
     if (href.startsWith("#")) {
@@ -197,11 +227,11 @@ export function Navbar() {
     >
       <div className="mx-auto flex w-full items-start justify-between gap-2.5 p-3 sm:gap-3 sm:p-4">
         {/* Left Brand Pill */}
-        <a
+        <Link
           href={NAV_BRAND.href}
           onClick={(e) => handleAnchorNavigation(e, NAV_BRAND.href)}
           data-scrolled={scrolled}
-          aria-label={`${NAV_BRAND.name} — Back to top`}
+          aria-label={`${NAV_BRAND.name} — Home`}
           className="td-nav-pill pointer-events-auto group flex h-[46px] items-center rounded-full px-[18px] text-[#F4F8FF] transition-[padding] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]/70 sm:h-[50px] sm:px-5"
         >
           <BrandLogo />
@@ -238,39 +268,42 @@ export function Navbar() {
               </motion.span>
             )}
           </AnimatePresence>
-        </a>
+        </Link>
 
         {/* Right Action Cluster: CTA Pill + Menu Toggle Pill */}
         <div className="pointer-events-auto flex items-center gap-2 sm:gap-2.5">
           {/* Primary CTA Pill */}
-          <motion.a
+          <motion.div
             ref={ctaRef}
-            href={NAV_CTA.href}
-            onClick={(e) => handleAnchorNavigation(e, NAV_CTA.href)}
             onPointerMove={handleCtaPointerMove}
             onPointerLeave={handleCtaPointerLeave}
             style={
               prefersReducedMotion ? undefined : { x: smoothX, y: smoothY }
             }
             whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
-            data-scrolled={scrolled}
-            className="td-nav-pill group relative inline-flex h-[46px] items-center justify-center overflow-hidden rounded-full px-4 text-[13.5px] font-medium tracking-[-0.01em] text-[#F4F8FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]/80 sm:h-[50px] sm:px-5 sm:text-[14px]"
           >
-            {/* Animated gradient fill transition on hover */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 origin-bottom translate-y-full rounded-full bg-gradient-to-r from-[#00D9FF] via-[#00E6B8] to-[#176BFF] opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100"
-            />
-            <span className="relative z-10 flex items-center gap-1.5 transition-colors duration-250 group-hover:text-[#070B13]">
-              <span className="sm:hidden">{NAV_CTA.mobileLabel}</span>
-              <span className="hidden sm:inline">{NAV_CTA.label}</span>
-              <ArrowUpRight
-                className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                strokeWidth={2}
+            <Link
+              href={NAV_CTA.href}
+              onClick={(e) => handleAnchorNavigation(e, NAV_CTA.href)}
+              data-scrolled={scrolled}
+              className="td-nav-pill group relative inline-flex h-[46px] items-center justify-center overflow-hidden rounded-full px-4 text-[13.5px] font-medium tracking-[-0.01em] text-[#F4F8FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]/80 sm:h-[50px] sm:px-5 sm:text-[14px]"
+            >
+              {/* Animated gradient fill transition on hover */}
+              <span
                 aria-hidden="true"
+                className="pointer-events-none absolute inset-0 origin-bottom translate-y-full rounded-full bg-gradient-to-r from-[#00D9FF] via-[#00E6B8] to-[#176BFF] opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100"
               />
-            </span>
-          </motion.a>
+              <span className="relative z-10 flex items-center gap-1.5 transition-colors duration-250 group-hover:text-[#070B13]">
+                <span className="sm:hidden">{NAV_CTA.mobileLabel}</span>
+                <span className="hidden sm:inline">{NAV_CTA.label}</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+              </span>
+            </Link>
+          </motion.div>
 
           {/* Menu Toggle Button Pill (morphing = to X) */}
           <motion.button
@@ -328,7 +361,7 @@ export function Navbar() {
             aria-label="Site navigation"
             className="pointer-events-auto fixed right-3 top-[70px] w-[calc(100vw-24px)] max-w-[320px] origin-top-right rounded-[20px] border border-[#00D9FF]/18 bg-[#0A111F]/95 p-2.5 shadow-[0_24px_60px_rgba(3,7,18,0.72),inset_0_1px_0_rgba(244,248,255,0.06)] backdrop-blur-2xl sm:right-4 sm:top-[82px] sm:w-[320px]"
           >
-            <NavMenuList reducedMotion onNavigate={handleAnchorNavigation} />
+            <NavMenuList reducedMotion pathname={pathname} onNavigate={handleAnchorNavigation} />
           </div>
         ) : null
       ) : (
@@ -348,6 +381,7 @@ export function Navbar() {
             >
               <NavMenuList
                 reducedMotion={false}
+                pathname={pathname}
                 onNavigate={handleAnchorNavigation}
               />
             </motion.div>

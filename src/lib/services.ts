@@ -10,7 +10,7 @@ export type ServiceLogoId =
   | "seo"
   | "graphics"
   | "motion"
-  | "cloud";
+  | "marketing";
 
 export interface ServiceNodeItem {
   id: ServiceLogoId;
@@ -25,10 +25,10 @@ export interface ServiceNodeItem {
 }
 
 export const SERVICES_HUB_COPY = {
-  heading: "Every digital service wired into one hub",
+  heading: "All ten core services connected in one hub",
   description:
-    "From high-converting storefronts and mobile apps to custom CRM, ERP, SEO and animated reels — Techno Dorbit delivers every capability end-to-end.",
-  ctaLabel: "Discuss your project",
+    "From custom websites, WordPress and Shopify stores to CRM, ERP, mobile apps, SEO, graphic design, digital marketing and animated videos — Techno Dorbit brings every capability together.",
+  ctaLabel: "Start a Project",
 } as const;
 
 export const DESKTOP_TRACES = [
@@ -155,7 +155,7 @@ export const SERVICE_NODES: ServiceNodeItem[] = [
   {
     id: "websites",
     name: "Custom Websites",
-    tagline: "High-speed responsive web builds tailored for conversion",
+    tagline: "Custom-coded business websites & responsive web applications",
     branchIndex: 0,
     delayMs: 0,
     pulseDurationSec: 4.4,
@@ -165,8 +165,8 @@ export const SERVICE_NODES: ServiceNodeItem[] = [
   },
   {
     id: "nextjs",
-    name: "Next.js & React",
-    tagline: "Modern web applications with sub-second navigation & motion",
+    name: "Web Applications",
+    tagline: "Fast, scalable interactive web platforms tailored to your goals",
     branchIndex: 0,
     delayMs: 60,
     pulseDurationSec: 4.4,
@@ -176,8 +176,8 @@ export const SERVICE_NODES: ServiceNodeItem[] = [
   },
   {
     id: "shopify",
-    name: "Shopify Stores",
-    tagline: "Custom commerce themes & headless storefronts built to sell",
+    name: "Shopify Development",
+    tagline: "Complete Shopify stores, eCommerce setups & theme customization",
     branchIndex: 1,
     delayMs: 120,
     pulseDurationSec: 5.1,
@@ -187,8 +187,8 @@ export const SERVICE_NODES: ServiceNodeItem[] = [
   },
   {
     id: "wordpress",
-    name: "WordPress",
-    tagline: "Modular CMS platforms teams publish and update in seconds",
+    name: "WordPress Development",
+    tagline: "Corporate WordPress websites, landing pages & custom solutions",
     branchIndex: 1,
     delayMs: 180,
     pulseDurationSec: 5.1,
@@ -198,8 +198,8 @@ export const SERVICE_NODES: ServiceNodeItem[] = [
   },
   {
     id: "crm",
-    name: "Custom CRM",
-    tagline: "Lead pipelines, automation & client portals built around sales",
+    name: "CRM Development",
+    tagline: "Custom customer management, sales & lead workflow systems",
     branchIndex: 2,
     delayMs: 240,
     pulseDurationSec: 5.8,
@@ -209,8 +209,8 @@ export const SERVICE_NODES: ServiceNodeItem[] = [
   },
   {
     id: "erp",
-    name: "ERP Systems",
-    tagline: "Inventory, billing, approvals & reporting unified in one hub",
+    name: "ERP Development",
+    tagline: "Business process automation, inventory & integrated ERP software",
     branchIndex: 2,
     delayMs: 300,
     pulseDurationSec: 5.8,
@@ -220,8 +220,8 @@ export const SERVICE_NODES: ServiceNodeItem[] = [
   },
   {
     id: "mobile",
-    name: "Mobile Apps",
-    tagline: "Smooth cross-platform iOS & Android apps for real users",
+    name: "Application Development",
+    tagline: "Custom mobile and business apps built cleanly for real scale",
     branchIndex: 3,
     delayMs: 360,
     pulseDurationSec: 4.4,
@@ -231,8 +231,8 @@ export const SERVICE_NODES: ServiceNodeItem[] = [
   },
   {
     id: "uiux",
-    name: "UI / UX Design",
-    tagline: "Clean design systems, interactive prototypes & product clarity",
+    name: "Brand Identity & UI",
+    tagline: "Clean user journeys, responsive layouts & unified brand systems",
     branchIndex: 3,
     delayMs: 420,
     pulseDurationSec: 4.4,
@@ -242,8 +242,8 @@ export const SERVICE_NODES: ServiceNodeItem[] = [
   },
   {
     id: "seo",
-    name: "Technical SEO",
-    tagline: "Schema architecture, Core Web Vitals & compounding organic rank",
+    name: "SEO Services",
+    tagline: "On-page, off-page & technical SEO to grow search visibility",
     branchIndex: 4,
     delayMs: 480,
     pulseDurationSec: 5.1,
@@ -254,7 +254,7 @@ export const SERVICE_NODES: ServiceNodeItem[] = [
   {
     id: "graphics",
     name: "Graphic Design",
-    tagline: "Crisp brand identities, pitch decks & campaign visual systems",
+    tagline: "Custom logos, brochures, pamphlets, flyers & social creatives",
     branchIndex: 4,
     delayMs: 540,
     pulseDurationSec: 5.1,
@@ -265,7 +265,7 @@ export const SERVICE_NODES: ServiceNodeItem[] = [
   {
     id: "motion",
     name: "Animated Videos",
-    tagline: "Studio 60fps product reels & motion explainers built to convert",
+    tagline: "2D animated explainers, promotional reels & motion graphics",
     branchIndex: 5,
     delayMs: 600,
     pulseDurationSec: 5.8,
@@ -274,9 +274,9 @@ export const SERVICE_NODES: ServiceNodeItem[] = [
     mobilePos: { left: "90.9091%", top: "84.2105%" },
   },
   {
-    id: "cloud",
-    name: "Cloud & APIs",
-    tagline: "Scalable integrations, webhooks, payments & third-party sync",
+    id: "marketing",
+    name: "Digital Marketing",
+    tagline: "Social media promotion, Google Ads & Meta Ads for lead growth",
     branchIndex: 5,
     delayMs: 660,
     pulseDurationSec: 5.8,

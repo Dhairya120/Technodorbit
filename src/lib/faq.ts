@@ -8,9 +8,9 @@ export interface FaqItem {
 export const FAQ_COPY = {
   heading: "Questions before you start",
   subtitle:
-    "Tap any question to see simple, straight answers about how our team builds for your business.",
+    "Clear, straightforward answers about our services, process and support for businesses in India and worldwide.",
   consoleTitle: "Techno Dorbit Help",
-  footerPrompt: "Still have a question? Write to",
+  footerPrompt: "Have a project in mind? Write to",
   contactEmail: "technodorbit@gmail.com",
   contactPhone: "+91 96875 67294",
   contactPhoneHref: "tel:+919687567294",
@@ -19,44 +19,44 @@ export const FAQ_COPY = {
 export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     id: "services",
-    question: "What can Techno Dorbit build for my business?",
+    question: "What services does Techno Dorbit provide?",
     answer:
-      "We build business websites, online stores (Shopify & WordPress), Android and iPhone apps, custom billing and customer software (CRM & ERP), plus logo design, videos and Google SEO — all in one place.",
-    sourceLabel: "Our Services",
+      "We deliver Custom Website Development, WordPress and Shopify stores, Application Development, custom CRM and ERP software, SEO services, Graphic Design (logos, brochures, pamphlets, flyers), Digital Marketing (Google Ads, Meta Ads, social media) and 2D Animated Videos.",
+    sourceLabel: "All 10 Core Services",
   },
   {
     id: "ownership",
-    question: "Will I fully own my website, app and data?",
+    question: "Do we keep full ownership of our website, app and designs?",
     answer:
-      "Yes, 100%. All website files, designs, domains and customer records stay in your own account. You never get locked in and you always remain the full owner of everything we build.",
-    sourceLabel: "100% Ownership",
+      "Yes, 100%. All custom codebases, domains, Shopify or WordPress accounts, CRM and ERP data, logos, print artwork and animated video files belong completely to your business.",
+    sourceLabel: "Complete Ownership",
   },
   {
     id: "integrations",
-    question: "Can you connect this with WhatsApp, Tally or UPI?",
+    question: "Can you integrate payments, WhatsApp or existing tools?",
     answer:
-      "Yes. We connect your website or software with WhatsApp messages, Razorpay or UPI payments, Tally, Excel sheets and GST billing so daily orders and follow-ups run automatically.",
-    sourceLabel: "Easy Connections",
+      "Yes. We connect Razorpay, UPI and international payment gateways alongside WhatsApp notifications, email workflows, accounting tools and third-party APIs so your daily work runs smoothly.",
+    sourceLabel: "Connected Workflows",
   },
   {
     id: "timeline",
-    question: "How many days does it take to get ready?",
+    question: "How does Techno Dorbit handle timelines and progress updates?",
     answer:
-      "A clean business website or online store usually gets ready in 2 to 3 weeks. Bigger mobile apps and custom software are built step by step, and we show you working progress every week.",
-    sourceLabel: "Fast Delivery",
+      "Focused business websites and creative packages move briskly from brief to launch, while custom apps, CRM and ERP solutions roll out step by step in clear milestone stages with regular previews.",
+    sourceLabel: "Milestone Delivery",
   },
   {
     id: "security",
-    question: "Will my customer and business data stay safe?",
+    question: "How do you protect customer and company data?",
     answer:
-      "Yes. Your orders, customer numbers and business records stay protected on your own private server with strong login locks and regular backups. No outsider can view your data.",
-    sourceLabel: "Data Safety",
+      "Your customer inquiries, orders and internal company records run on secure HTTPS setups with role-based login access and organized backups so private business information stays safe.",
+    sourceLabel: "Trusted Security",
   },
   {
     id: "support",
-    question: "What if I need changes or help after launch?",
+    question: "Do you provide SEO, Digital Marketing and post-launch support?",
     answer:
-      "Our team stays with you after launch too. Whenever you want to add new products, change text, improve speed or grow on Google, we take care of everything smoothly.",
-    sourceLabel: "Ongoing Support",
+      "Yes. Whether you operate in India or internationally, our team stays available after launch for on-page, off-page and technical SEO, Google Ads and Meta Ads campaigns, social creatives and ongoing updates.",
+    sourceLabel: "India & Global Support",
   },
 ] as const;

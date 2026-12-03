@@ -1,10 +1,10 @@
 export const CLOSING_CTA_COPY = {
-  heading: "Ready when your business is",
+  heading: "Start a project with a partner you can rely on",
   subtitle:
-    "Tell us about your website, mobile app or custom software idea. Our team replies with a simple, clear plan.",
+    "Whether you need a custom website, WordPress or Shopify store, CRM, ERP, mobile app, SEO, branding, digital marketing or animated video — let’s plan it clearly together.",
   primaryLabel: "Email technodorbit@gmail.com",
   primaryHref:
-    "mailto:technodorbit@gmail.com?subject=Project%20Enquiry%20-%20Techno%20Dorbit",
+    "mailto:technodorbit@gmail.com?subject=Start%20a%20Project%20-%20Techno%20Dorbit",
   secondaryLabel: "Call +91 96875 67294",
   secondaryHref: "tel:+919687567294",
 } as const;
@@ -23,9 +23,9 @@ export interface FooterColumnGroup {
 export const FOOTER_BRAND = {
   name: "Techno Dorbit",
   logoSrc: "/logo.png",
-  logoAlt: "Techno Dorbit official logo",
+  logoAlt: "Techno Dorbit IT and digital solutions logo",
   description:
-    "Custom websites, mobile apps, business software and brand visuals engineered to help companies grow.",
+    "IT and digital solutions company helping Indian and international businesses grow through custom websites, apps, CRM, ERP, SEO, branding and digital marketing.",
   email: "technodorbit@gmail.com",
   emailHref: "mailto:technodorbit@gmail.com",
   phone: "+91 96875 67294",
@@ -37,34 +37,36 @@ export const FOOTER_BRAND = {
 
 export const FOOTER_COLUMNS: readonly FooterColumnGroup[] = [
   {
-    title: "Capabilities",
+    title: "Web & Apps",
     links: [
-      { label: "Overview", href: "#top" },
-      { label: "Services", href: "#services" },
-      { label: "How it works", href: "#how-it-works" },
-      { label: "Capabilities hub", href: "#integrations" },
+      { label: "Custom Website Development", href: "/services/custom-website-development" },
+      { label: "WordPress Development", href: "/services/wordpress-development" },
+      { label: "Shopify Development", href: "/services/shopify-development" },
+      { label: "Application Development", href: "/services/application-development" },
     ],
   },
   {
-    title: "Solutions",
+    title: "Software & Growth",
     links: [
-      { label: "Custom websites", href: "#services" },
-      { label: "Shopify & stores", href: "#integrations" },
-      { label: "Mobile apps", href: "#integrations" },
-      { label: "CRM & ERP", href: "#integrations" },
+      { label: "CRM Development", href: "/services/crm-development" },
+      { label: "ERP Development", href: "/services/erp-development" },
+      { label: "SEO Services", href: "/services/seo-services" },
+      { label: "Digital Marketing", href: "/services/digital-marketing" },
     ],
   },
   {
-    title: "Trust",
+    title: "Brand & Company",
     links: [
-      { label: "Code ownership", href: "#privacy" },
-      { label: "Client stories", href: "#customers" },
-      { label: "Simple FAQ", href: "#faq" },
+      { label: "Graphic Design & Branding", href: "/services/graphic-design-branding" },
+      { label: "Animated Videos", href: "/services/animated-videos-motion-graphics" },
+      { label: "All 10 Services", href: "/services" },
+      { label: "About Techno Dorbit", href: "/about" },
     ],
   },
   {
     title: "Connect",
     links: [
+      { label: "Start a Project", href: "/contact" },
       { label: "+91 96875 67294", href: "tel:+919687567294" },
       { label: "technodorbit@gmail.com", href: "mailto:technodorbit@gmail.com" },
       {
@@ -72,7 +74,6 @@ export const FOOTER_COLUMNS: readonly FooterColumnGroup[] = [
         href: "https://www.instagram.com/technodorbit/",
         external: true,
       },
-      { label: "Back to top", href: "#top" },
     ],
   },
 ] as const;

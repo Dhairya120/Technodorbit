@@ -177,7 +177,7 @@ export function HeroSection() {
         {/* Hero Copy Block (Fades upward cleanly as scroll opens laptop) */}
         <div
           ref={copyBlockRef}
-          className="relative z-20 mx-auto flex max-w-[880px] flex-col items-center pt-[13svh] sm:pt-[20svh]"
+          className="relative z-20 mx-auto flex max-w-[920px] flex-col items-center pt-[9svh] sm:pt-[13.5svh]"
           style={
             reducedMotion
               ? undefined
@@ -187,10 +187,15 @@ export function HeroSection() {
                 }
           }
         >
+          <span className="mb-4 inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#F4F8FF]/14 bg-[#070B13]/65 px-3 py-1 text-[9.5px] font-medium uppercase tracking-[0.07em] text-[#00D9FF] backdrop-blur-md sm:mb-5 sm:gap-2 sm:px-3.5 sm:text-[11.5px] sm:tracking-[0.14em]">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#00E6B8]" aria-hidden="true" />
+            <span className="whitespace-nowrap">{HERO_COPY.eyebrow}</span>
+          </span>
+
           <h1
             id="hero-heading"
             ref={headingRef}
-            className="max-w-[860px] text-[36px] font-normal leading-[1.12] tracking-[-0.035em] text-[#F4F8FF] sm:text-[46px] lg:text-[53.28px]"
+            className="max-w-[860px] text-balance text-[32px] font-normal leading-[1.1] tracking-[-0.035em] text-[#F4F8FF] sm:text-[44px] lg:text-[52px]"
           >
             {HERO_COPY.headline}
           </h1>
@@ -203,7 +208,7 @@ export function HeroSection() {
               delay: reducedMotion ? 0 : 0.22,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mt-5 max-w-[540px] text-[15px] font-normal leading-[1.62] text-[#F4F8FF]/84 sm:mt-7 sm:text-[16px]"
+            className="mt-4 max-w-[660px] text-[14.5px] font-normal leading-[1.62] text-pretty text-[#F4F8FF]/84 sm:mt-6 sm:text-[15.5px]"
           >
             {HERO_COPY.subheadline}
           </motion.p>
@@ -217,7 +222,7 @@ export function HeroSection() {
               delay: reducedMotion ? 0 : 0.34,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mt-8 sm:mt-11"
+            className="mt-6 sm:mt-9"
           >
             <motion.button
               ref={ctaRef}

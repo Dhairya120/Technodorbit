@@ -193,7 +193,7 @@ export function EngineeringAssurance() {
             <h2
               id="assurance-title"
               ref={headingRef}
-              className="max-w-[17ch] text-[34px] font-normal leading-[1.06] tracking-[-0.04em] text-[#F4F8FF] sm:text-[44px] lg:text-[clamp(48px,4.2vw,60px)]"
+              className="max-w-[18ch] text-[34px] font-normal leading-[1.06] tracking-[-0.04em] text-[#F4F8FF] sm:text-[44px] lg:text-[clamp(46px,4.1vw,58px)]"
             >
               {ASSURANCE_COPY.heading}
             </h2>

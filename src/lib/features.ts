@@ -27,104 +27,104 @@ export interface CreativeToggleItem {
 }
 
 export const FEATURE_SHOWCASE_COPY = {
-  heading: "One studio for every digital system you scale",
+  heading: "All ten core digital services under one reliable partner",
 } as const;
 
 export const FEATURE_ITEMS: FeatureItem[] = [
   {
     id: "web-commerce",
     number: "1",
-    title: "Websites, WordPress & Shopify",
+    title: "Custom Websites, WordPress & Shopify",
     description:
-      "Share your goals once. Techno Dorbit engineers fast React web apps, WordPress builds and conversion-focused Shopify stores tailored to your brand.",
-    windowTitle: "Storefront",
+      "Build custom-coded websites, flexible WordPress corporate sites, or Shopify eCommerce stores crafted for smooth browsing and stronger customer inquiries.",
+    windowTitle: "Web & eCommerce",
   },
   {
     id: "crm-erp",
     number: "2",
-    title: "Custom CRM & ERP Systems",
+    title: "Custom CRM & ERP Solutions",
     description:
-      "Disconnected spreadsheets, leads and billing become one structured platform linking every team action back to live business data.",
-    windowTitle: "Operations",
+      "Automate sales, lead follow-ups, inventory management and day-to-day company workflows with custom CRM and ERP systems tailored to your operations.",
+    windowTitle: "CRM & ERP",
   },
   {
     id: "apps-seo",
     number: "3",
-    title: "Mobile Apps & Technical SEO",
+    title: "Mobile Apps, SEO & Digital Marketing",
     description:
-      "Launch smooth iOS and Android applications paired with clean schema, fast Core Web Vitals and compounding organic search growth.",
-    windowTitle: "Growth",
+      "Scale with reliable business applications, on-page, off-page and technical SEO services, plus targeted Google Ads, Meta Ads and social media marketing.",
+    windowTitle: "Apps & Growth",
   },
   {
     id: "design-motion",
     number: "4",
     title: "Graphic Design & Animated Videos",
     description:
-      "Maintain one sharp brand language across UI systems, marketing collateral and 60fps animated product reels that explain what you do.",
-    windowTitle: "Creative",
+      "Stand out with custom logos, brand identity, brochures, pamphlets, flyers and social creatives—alongside 2D animated explainer and promotional videos.",
+    windowTitle: "Brand & Motion",
   },
 ];
 
 export const WEB_VARIANTS: ToneVariant[] = [
   {
     id: "saas",
-    label: "SaaS",
-    prompt: "Build a fast Next.js product site",
-    headline: "Release: Architecture Built for Conversion",
-    body: "Responsive components, fluid typography reveals and sub-second page transitions crafted around your product narrative.",
+    label: "Custom",
+    prompt: "Custom Website Development Services",
+    headline: "Custom-Coded Websites & Web Applications",
+    body: "Responsive business websites engineered cleanly around your brand story, customer journey and fast mobile performance.",
   },
   {
     id: "shopify",
     label: "Shopify",
-    prompt: "Shopify store built for fast checkout",
-    headline: "Catalog: Tuned for Higher Average Order Value",
-    body: "Custom Liquid & headless product sections, crisp variant selectors and fast mobile cart drawers ready for peak traffic.",
+    prompt: "Shopify Development Services",
+    headline: "Shopify Store Setup & Theme Customization",
+    body: "Complete eCommerce websites with clean product pages, intuitive navigation and smooth checkout flows ready for online growth.",
   },
   {
     id: "wordpress",
     label: "WordPress",
-    prompt: "WordPress CMS updated in seconds",
-    headline: "Publishing: Modular Blocks Without Code Friction",
-    body: "Clean custom themes with structured SEO metadata, role permissions and instant page speed across desktop and mobile.",
+    prompt: "WordPress Development Services",
+    headline: "Corporate Websites & Easy Content Control",
+    body: "Custom WordPress websites and landing pages with clean SEO foundations, quick page edits and dependable mobile responsiveness.",
   },
 ];
 
 export const OPS_MODULES: OpsModule[] = [
-  { name: "Sales CRM & Lead Routing", meta: "Real-time" },
-  { name: "ERP Inventory & Billing", meta: "Automated" },
-  { name: "WhatsApp & Email Sync", meta: "Connected" },
+  { name: "Custom CRM & Lead Pipeline", meta: "Sales Ready" },
+  { name: "ERP Inventory & Process Flow", meta: "Integrated" },
+  { name: "Business Workflow Automation", meta: "Streamlined" },
 ];
 
 export const OPS_OUTCOMES = [
-  "Lead capture routes straight into deals without manual copy-paste.",
-  "Invoices, stock thresholds and approvals update in one view.",
-  "Role-based dashboards keep leadership focused on live metrics.",
+  "Track every customer inquiry, deal stage and follow-up in one system.",
+  "Manage stock levels, billing and approvals without spreadsheet clutter.",
+  "Connect sales, operations and reporting for growing teams anywhere.",
 ];
 
 export const GROWTH_PREVIEW = {
-  question: "How do apps and SEO compound after launch?",
+  question: "How do apps, SEO and ads work together for growth?",
   answer:
-    "Smooth cross-platform mobile UX keeps users returning, while clean structured markup, fast loads and search architecture capture high-intent demand daily.",
-  sources: ["Mobile App UX", "Technical SEO"],
+    "Scalable mobile and business apps serve customers reliably, while on-page, off-page and technical SEO paired with Google Ads and Meta Ads bring consistent traffic and leads.",
+  sources: ["SEO Services", "Digital Marketing"],
 } as const;
 
 export const CREATIVE_ROUTINES: CreativeToggleItem[] = [
   {
     id: "identity",
-    title: "Brand identity & UI design system",
-    schedule: "Figma tokens & web kit",
+    title: "Logo, brand identity & print collateral",
+    schedule: "Brochures, pamphlets & flyers",
     defaultEnabled: true,
   },
   {
     id: "motion",
-    title: "60fps animated explainer reel",
-    schedule: "Hero & launch campaigns",
+    title: "2D animated & explainer videos",
+    schedule: "Promotional & motion graphics",
     defaultEnabled: true,
   },
   {
     id: "collateral",
-    title: "Social & campaign graphic suite",
-    schedule: "Weekly campaign drops",
+    title: "Social creatives & marketing kits",
+    schedule: "Google & Meta ad visuals",
     defaultEnabled: false,
   },
 ];

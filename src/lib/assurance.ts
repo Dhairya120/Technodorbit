@@ -8,38 +8,38 @@ export interface AssurancePillar {
 }
 
 export const ASSURANCE_COPY = {
-  heading: "Your code stays yours",
+  heading: "Why businesses choose Techno Dorbit",
   description:
-    "Techno Dorbit builds software, codebases and brand assets you completely own — clean architecture and private systems by default.",
+    "Serving Indian and international companies with clear communication, honest workflows and one reliable partner for technology, design and online growth.",
 } as const;
 
 export const ASSURANCE_PILLARS: AssurancePillar[] = [
   {
     id: "source-ownership",
     icon: "ownership",
-    title: "100% source ownership",
+    title: "Complete asset ownership",
     description:
-      "Every website, app, CRM repo and brand asset deploys directly to your own GitHub, server or cloud account.",
+      "Every custom website, app, WordPress or Shopify store, CRM system, logo and video file stays completely under your brand ownership.",
   },
   {
     id: "security-built-in",
     icon: "security",
-    title: "Security built in",
+    title: "Clean, reliable engineering",
     description:
-      "HTTPS encryption, input validation, strict API controls and clean dependencies are baked into every launch.",
+      "Mobile responsiveness, HTTPS security, structured databases and thorough testing ensure dependable daily business performance.",
   },
   {
     id: "role-based-access",
     icon: "access",
-    title: "Role-based access",
+    title: "Clear, jargon-free process",
     description:
-      "Admins, sales staff and clients only view the dashboards, orders and records meant for their role.",
+      "We explain technology in plain business terms and share milestone previews so your team always stays informed and confident.",
   },
   {
     id: "clean-docs-support",
     icon: "docs",
-    title: "Clean docs & support",
+    title: "End-to-end growth support",
     description:
-      "Structured handoff docs, Core Web Vitals optimization and reliable ongoing engineering keep teams scaling.",
+      "Beyond launch, we stay ready with SEO optimization, Google & Meta Ads management, branding updates and application scaling.",
   },
 ];

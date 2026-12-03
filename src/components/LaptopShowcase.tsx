@@ -339,7 +339,7 @@ function StudioScreenUI() {
                 <span className="text-[#00D9FF]">Techno Dorbit</span>
               </p>
               <p className="text-[7.5px] text-[#F4F8FF]/55 sm:text-[9px]">
-                4 integrated client capabilities delivering
+                10 core digital solutions ready for your business
               </p>
             </div>
             <div
@@ -472,7 +472,7 @@ function StudioScreenUI() {
       >
         <div className="flex items-center gap-1.5 text-[6.5px] text-[#F4F8FF]/45 sm:text-[7.5px]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#00E6B8]" />
-          <span>99.9% Uptime</span>
+          <span>India &amp; Global Delivery</span>
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -494,7 +494,7 @@ function StudioScreenUI() {
         </div>
 
         <span className="text-[6.5px] text-[#F4F8FF]/45 sm:text-[7.5px]">
-          Studio v2.4
+          Techno Dorbit
         </span>
       </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -14,6 +15,7 @@ import {
   SERVICES_HUB_COPY,
   type ServiceNodeItem,
 } from "@/lib/services";
+import { SERVICE_HUB_NODE_SLUGS } from "@/lib/innerPages";
 import { ServiceLogoMark } from "@/components/ServiceLogos";
 import { useReducedMotionPreference } from "@/lib/useReducedMotionPreference";
 
@@ -570,18 +572,26 @@ export function ServicesHub() {
             </div>
 
             {/* Active Mobile Service Readout Card (shows name & description on tap without cluttering circuit diagram) */}
-            <div className="mt-6 flex items-center gap-3 rounded-2xl border border-[#F4F8FF]/10 bg-[#0D1627]/85 px-4 py-3 text-left">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#00D9FF]/30 bg-[#070B13] p-1.5">
-                <ServiceLogoMark id={activeService.id} className="size-full" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-[14px] font-medium text-[#F4F8FF]">
-                  {activeService.name}
-                </p>
-                <p className="truncate text-[12px] text-[#F4F8FF]/62">
-                  {activeService.tagline}
-                </p>
+            <div className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-[#F4F8FF]/10 bg-[#0D1627]/85 px-4 py-3 text-left">
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#00D9FF]/30 bg-[#070B13] p-1.5">
+                  <ServiceLogoMark id={activeService.id} className="size-full" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[14px] font-medium text-[#F4F8FF]">
+                    {activeService.name}
+                  </p>
+                  <p className="truncate text-[12px] text-[#F4F8FF]/62">
+                    {activeService.tagline}
+                  </p>
+                </div>
               </div>
+              <Link
+                href={`/services/${SERVICE_HUB_NODE_SLUGS[activeService.id]}`}
+                className="shrink-0 text-[12px] font-medium text-[#00D9FF] hover:text-[#00E6B8]"
+              >
+                Details &rarr;
+              </Link>
             </div>
           </div>
         </div>
@@ -591,13 +601,19 @@ export function ServicesHub() {
           <span className="font-medium text-[#00D9FF]">
             {activeService.name}
           </span>{" "}
-          — {activeService.tagline}
+          — {activeService.tagline}{" "}
+          <Link
+            href={`/services/${SERVICE_HUB_NODE_SLUGS[activeService.id]}`}
+            className="ml-1.5 font-medium text-[#00E6B8] underline underline-offset-4 transition-colors hover:text-[#00D9FF]"
+          >
+            View service details &rarr;
+          </Link>
         </p>
 
-        {/* Bottom Primary CTA Pill */}
-        <div className="mt-8 flex justify-center sm:mt-10">
-          <a
-            href="#contact"
+        {/* Bottom Primary & Services Directory CTA Pills */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 sm:mt-10">
+          <Link
+            href="/contact"
             className="group relative inline-flex h-12 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full bg-[#F4F8FF] px-6 text-[15px] leading-none font-medium whitespace-nowrap text-[#070B13] shadow-[0_14px_34px_rgba(3,7,18,0.45)] transition-all duration-300 hover:shadow-[0_16px_40px_rgba(0,217,255,0.28)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
           >
             <span
@@ -612,7 +628,14 @@ export function ServicesHub() {
                 aria-hidden="true"
               />
             </span>
-          </a>
+          </Link>
+
+          <Link
+            href="/services"
+            className="inline-flex h-12 shrink-0 items-center justify-center rounded-full border border-[#F4F8FF]/14 bg-[#0B1220] px-5 text-[14.5px] font-medium whitespace-nowrap text-[#F4F8FF]/86 transition-colors duration-200 hover:border-[#00D9FF]/45 hover:text-[#00D9FF]"
+          >
+            Explore All 10 Services
+          </Link>
         </div>
       </div>
     </section>

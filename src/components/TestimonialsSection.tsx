@@ -56,20 +56,16 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
           </span>
           <span
             aria-hidden="true"
-            className="flex items-center gap-1 text-[#00E6B8]"
+            className="flex items-center gap-1.5 text-[11px] font-medium text-[#00E6B8]"
           >
-            {Array.from({ length: 5 }).map((_, starIdx) => (
-              <span
-                key={starIdx}
-                className="h-1.5 w-1.5 rounded-full bg-current opacity-85"
-              />
-            ))}
+            <span className="h-1.5 w-1.5 rounded-full bg-current opacity-90" />
+            <span>Core Solution</span>
           </span>
         </div>
 
-        <blockquote className="mt-5 text-[15px] leading-[1.65] font-normal text-[#F4F8FF]/88 sm:text-[15.5px]">
-          &ldquo;{item.quote}&rdquo;
-        </blockquote>
+        <p className="mt-5 text-[15px] leading-[1.65] font-normal text-[#F4F8FF]/88 sm:text-[15.5px]">
+          {item.quote}
+        </p>
       </div>
 
       <footer className="mt-6 flex items-center gap-3 border-t border-[#F4F8FF]/[0.06] pt-4">
@@ -86,7 +82,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
             {item.author}
           </p>
           <p className="truncate text-[12.5px] text-[#F4F8FF]/55">
-            {item.role}, {item.company}
+            {item.role} &middot; {item.company}
           </p>
         </div>
       </footer>
@@ -240,7 +236,7 @@ export function TestimonialsSection() {
             <h2
               id="testimonials-title"
               ref={headingRef}
-              className="max-w-[16ch] text-[34px] font-normal leading-[1.06] tracking-[-0.04em] text-[#F4F8FF] sm:text-[44px] lg:text-[clamp(48px,4.2vw,60px)]"
+              className="max-w-[18ch] text-[34px] font-normal leading-[1.06] tracking-[-0.04em] text-[#F4F8FF] sm:text-[44px] lg:text-[clamp(46px,4.1vw,58px)]"
             >
               {TESTIMONIALS_COPY.heading}
             </h2>

@@ -7,33 +7,33 @@ export interface ProcessStepItem {
 }
 
 export const HOW_IT_WORKS_COPY = {
-  heading: "Three layers from discovery to live scale",
+  heading: "How we turn ideas into reliable digital growth",
 } as const;
 
 export const PROCESS_STEPS: ProcessStepItem[] = [
   {
     id: "discovery",
     number: "1",
-    layerLabel: "Scope & brand system",
-    title: "Map your goals and systems",
+    layerLabel: "About & Discovery",
+    title: "Understand your goals and customers",
     description:
-      "Share your product vision, customer workflows and tools once. Techno Dorbit audits the full scope before a single screen is built.",
+      "We start by understanding your business model, audience and daily workflows—creating a clear roadmap tailored for Indian or international markets.",
   },
   {
     id: "engineering",
     number: "2",
-    layerLabel: "Engineered core",
-    title: "Architect web, apps & ERP",
+    layerLabel: "Design & Development",
+    title: "Build your website, app, CRM or ERP",
     description:
-      "We build responsive Next.js & Shopify storefronts, cross-platform mobile apps and custom CRM pipelines under one clean architecture.",
+      "Our team develops custom websites, WordPress and Shopify stores, scalable applications, custom CRM & ERP software, branding and animated videos.",
   },
   {
     id: "launch",
     number: "3",
-    layerLabel: "Live digital scale",
-    title: "Launch, rank & scale visually",
+    layerLabel: "SEO & Digital Growth",
+    title: "Launch cleanly and attract more leads",
     description:
-      "Ship cleanly to production with technical SEO built in, then amplify demand with sharp UI collateral and 60fps animated reels.",
+      "We take your solution live with SEO optimization built in and help grow online visibility through Google Ads, Meta Ads and social media campaigns.",
   },
 ];
 

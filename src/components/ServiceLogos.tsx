@@ -244,25 +244,31 @@ export function ServiceLogoMark({
         </svg>
       );
 
-    // Hexagonal cloud API gateway mark for Cloud & APIs
-    case "cloud":
+    // Growth campaign megaphone mark for Digital Marketing
+    case "marketing":
       return (
         <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden="true">
           <path
-            d="M16 4L26.5 10V22L16 28L5.5 22V10L16 4Z"
+            d="M6.5 13.5L21 7.5V22.5L6.5 17.5V13.5Z"
             fill="#101A2C"
             stroke="#00D9FF"
             strokeWidth="2"
+            strokeLinejoin="round"
           />
-          <circle cx="16" cy="11.5" r="2.2" fill="#00E6B8" />
-          <circle cx="11.2" cy="19.5" r="2.2" fill="#F4F8FF" />
-          <circle cx="20.8" cy="19.5" r="2.2" fill="#00D9FF" />
           <path
-            d="M16 11.5L11.2 19.5M16 11.5L20.8 19.5M11.2 19.5H20.8"
+            d="M10.5 19L12.5 25.5H9.2L7.5 18"
             stroke="#F4F8FF"
-            strokeOpacity="0.65"
-            strokeWidth="1.5"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
+          <path
+            d="M24.5 11.5C26 12.8 26.8 14.3 26.8 15.5C26.8 16.7 26 18.2 24.5 19.5"
+            stroke="#00E6B8"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+          />
+          <circle cx="21" cy="15" r="2" fill="#00E6B8" />
         </svg>
       );
   }

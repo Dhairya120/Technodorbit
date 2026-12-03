@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUp, Mail, Phone } from "lucide-react";
 import { FOOTER_BRAND, FOOTER_COLUMNS } from "@/lib/closing";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
@@ -43,21 +45,32 @@ function FooterBrandMark() {
 
 export function SiteFooter() {
   const { scrollTo } = useSmoothScroll();
+  const pathname = usePathname();
 
   const handleAnchorClick = (
     event: React.MouseEvent<HTMLAnchorElement>,
     href: string
   ) => {
-    if (!href.startsWith("#")) return;
-    if (href === "#top") {
+    if (href === "#top" || (href === "/" && pathname === "/")) {
       event.preventDefault();
-      scrollTo("#top");
+      scrollTo(0);
       return;
     }
-    const target = document.getElementById(href.slice(1));
-    if (target) {
-      event.preventDefault();
-      scrollTo(href);
+    if (href.startsWith("/#") && pathname === "/") {
+      const hash = href.slice(1);
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        event.preventDefault();
+        scrollTo(hash);
+      }
+      return;
+    }
+    if (href.startsWith("#")) {
+      const target = document.getElementById(href.slice(1));
+      if (target) {
+        event.preventDefault();
+        scrollTo(href);
+      }
     }
   };
 
@@ -70,14 +83,14 @@ export function SiteFooter() {
         {/* Upper Brand Column + 4-Column Link Directory */}
         <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
           <div>
-            <a
-              href="#top"
-              onClick={(e) => handleAnchorClick(e, "#top")}
+            <Link
+              href="/"
+              onClick={(e) => handleAnchorClick(e, "/")}
               className="inline-flex items-center gap-2.5 rounded-full pr-2 text-[17px] leading-none font-medium tracking-[-0.03em] text-[#F4F8FF] transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00D9FF]"
             >
               <FooterBrandMark />
               <span>{FOOTER_BRAND.name}</span>
-            </a>
+            </Link>
 
             <p className="mt-5 max-w-[265px] text-[15px] leading-relaxed text-[#F4F8FF]/58">
               {FOOTER_BRAND.description}
@@ -110,24 +123,38 @@ export function SiteFooter() {
               <div key={col.title}>
                 <p className="text-sm font-medium text-[#F4F8FF]">{col.title}</p>
                 <ul className="mt-4 flex flex-col gap-3">
-                  {col.links.map((item) => (
-                    <li key={item.label}>
-                      <a
-                        href={item.href}
-                        onClick={(e) => handleAnchorClick(e, item.href)}
-                        {...(item.external
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
-                        className={`rounded-sm text-[13px] text-[#F4F8FF]/58 transition-colors duration-200 hover:text-[#F4F8FF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00D9FF] sm:text-[15px] ${
-                          item.label.includes("@") || item.label.startsWith("+")
-                            ? "whitespace-nowrap"
-                            : ""
-                        }`}
-                      >
-                        {item.label}
-                      </a>
-                    </li>
-                  ))}
+                  {col.links.map((item) => {
+                    const isInternalRoute = item.href.startsWith("/");
+                    const linkClass = `rounded-sm text-[13px] text-[#F4F8FF]/58 transition-colors duration-200 hover:text-[#F4F8FF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00D9FF] sm:text-[15px] ${
+                      item.label.includes("@") || item.label.startsWith("+")
+                        ? "whitespace-nowrap"
+                        : ""
+                    }`;
+                    return (
+                      <li key={item.label}>
+                        {isInternalRoute ? (
+                          <Link
+                            href={item.href}
+                            onClick={(e) => handleAnchorClick(e, item.href)}
+                            className={linkClass}
+                          >
+                            {item.label}
+                          </Link>
+                        ) : (
+                          <a
+                            href={item.href}
+                            onClick={(e) => handleAnchorClick(e, item.href)}
+                            {...(item.external
+                              ? { target: "_blank", rel: "noopener noreferrer" }
+                              : {})}
+                            className={linkClass}
+                          >
+                            {item.label}
+                          </a>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}

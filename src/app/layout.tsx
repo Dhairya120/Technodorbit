@@ -4,9 +4,22 @@ import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Techno Dorbit — Websites, Apps & Digital Systems",
+  title:
+    "Techno Dorbit | Website Development Company, Custom Software, CRM, ERP & Digital Marketing",
   description:
-    "Techno Dorbit crafts high-craft websites, mobile applications, CRM/ERP platforms, SEO, graphic design, animated videos, and WordPress & Shopify stores.",
+    "Techno Dorbit is an IT and digital solutions company serving Indian and international businesses. Custom website development, WordPress & Shopify stores, CRM & ERP solutions, mobile application development, SEO services, graphic design, digital marketing and animated videos.",
+  keywords: [
+    "Website Development Company",
+    "Custom Website Development",
+    "WordPress Development Services",
+    "Shopify Development Services",
+    "CRM Development",
+    "ERP Solutions",
+    "SEO Services",
+    "Graphic Design Services",
+    "Digital Marketing Agency",
+    "Application Development",
+  ],
 };
 
 export default function RootLayout({
