@@ -1026,6 +1026,48 @@ export const ABOUT_PAGE_COPY = {
   headline: "Your reliable digital technology partner from idea to scale",
   description:
     "Techno Dorbit is an IT and digital solutions company helping startups, small and medium businesses and established enterprises across India and worldwide establish their digital presence, automate operations and grow online.",
+  visionMissionHeading: "Our vision, mission and the values behind every project",
+  visionMissionSubtitle:
+    "Every website, store, CRM, ERP system, application and marketing campaign is guided by clear purpose, dependable execution and long-term partnership.",
+  vision: {
+    label: "Our Vision",
+    headline: "Become every growing business's reliable digital partner",
+    description:
+      "To empower startups, small and medium companies and established enterprises across India and worldwide with modern technology, standout branding and sustainable online growth.",
+  },
+  mission: {
+    label: "Our Mission",
+    headline: "Deliver engineering, creative design and marketing under one roof",
+    description:
+      "To build fast websites, Shopify and WordPress platforms, CRM & ERP workflows, mobile apps, SEO, graphic branding, digital ads and 2D animated videos with clarity and accountability.",
+  },
+  valuesHeading: "Core Values We Work By",
+  values: [
+    {
+      number: "01",
+      title: "Business-First Clarity",
+      description:
+        "We listen first, skip unnecessary technical jargon and recommend solutions aligned with how your business actually operates.",
+    },
+    {
+      number: "02",
+      title: "Dependable Execution",
+      description:
+        "Every custom site, store, CRM workflow or mobile build is structured cleanly for speed, responsiveness and confident scaling.",
+    },
+    {
+      number: "03",
+      title: "Complete Transparency",
+      description:
+        "Structured milestone updates paired with 100% ownership of your codebases, creative files, domains and ad accounts.",
+    },
+    {
+      number: "04",
+      title: "Connected Collaboration",
+      description:
+        "Designers, developers, SEO specialists and campaign strategists working as one unified team for Indian and global clients.",
+    },
+  ],
   pillarsHeading: "How we help businesses move forward",
   pillars: [
     {

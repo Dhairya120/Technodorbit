@@ -20,9 +20,11 @@ export const NAV_CTA = {
 
 export const NAV_LINKS: NavLinkItem[] = [
   { id: "home", label: "Home", href: "/" },
-  { id: "services", label: "All 10 Services", href: "/services" },
-  { id: "about", label: "About Techno Dorbit", href: "/about" },
-  { id: "how-it-works", label: "How We Work", href: "/#how-it-works" },
-  { id: "faq", label: "FAQ", href: "/#faq" },
-  { id: "contact", label: "Start a Project", href: "/contact" },
+  { id: "about", label: "About", href: "/about" },
+  { id: "services", label: "Services", href: "/services" },
+  { id: "solutions", label: "Solutions", href: "/solutions" },
+  { id: "industries", label: "Industries", href: "/industries" },
+  { id: "projects", label: "Projects", href: "/projects" },
+  { id: "insights", label: "Insights", href: "/insights" },
+  { id: "contact", label: "Contact", href: "/contact" },
 ];

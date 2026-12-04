@@ -80,8 +80,8 @@ export function ClosingCtaSection() {
       aria-labelledby="cta-title"
       className={
         reducedMotion
-          ? "relative overflow-hidden bg-[#070B13] py-28 text-[#F4F8FF]"
-          : "relative h-[185svh] bg-[#070B13] text-[#F4F8FF]"
+          ? "relative overflow-hidden bg-td-bg py-28 text-td-ink"
+          : "relative h-[185svh] bg-td-bg text-td-ink"
       }
     >
       {/* Direct anchor at the resting bottom viewport where Closing CTA is centered */}
@@ -105,13 +105,13 @@ export function ClosingCtaSection() {
         {/* Smooth top vignette so aurora merges seamlessly from the FAQ section above */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[34svh] bg-gradient-to-b from-[#070B13] via-[#070B13]/78 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[34svh] bg-gradient-to-b from-td-bg via-td-bg/78 to-transparent"
         />
 
         {/* Smooth bottom vignette so aurora & chassis dissolve seamlessly into the Footer */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[36svh] bg-gradient-to-t from-[#070B13] via-[#070B13]/85 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[36svh] bg-gradient-to-t from-td-bg via-td-bg/85 to-transparent"
         />
 
         {/* Photorealistic Techno Dorbit Laptop settling smoothly shut as CTA rises */}
@@ -139,19 +139,19 @@ export function ClosingCtaSection() {
         >
           <h2
             id="cta-title"
-            className="max-w-[16ch] text-balance text-[clamp(2.25rem,4.4vw,4.75rem)] leading-[1.08] font-normal tracking-[-0.04em] text-[#F4F8FF]"
+            className="max-w-[16ch] text-balance text-[clamp(2.25rem,4.4vw,4.75rem)] leading-[1.08] font-normal tracking-[-0.04em] text-td-ink"
           >
             {CLOSING_CTA_COPY.heading}
           </h2>
 
-          <p className="mt-6 max-w-[28rem] text-[15px] leading-relaxed text-pretty text-[#F4F8FF]/84 sm:mt-7 sm:text-[16px]">
+          <p className="mt-6 max-w-[28rem] text-[15px] leading-relaxed text-pretty text-td-ink/84 sm:mt-7 sm:text-[16px]">
             {CLOSING_CTA_COPY.subtitle}
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:mt-11 sm:flex-row">
             <a
               href={CLOSING_CTA_COPY.primaryHref}
-              className="group inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#F4F8FF] px-6 text-[15px] leading-none font-medium whitespace-nowrap text-[#070B13] shadow-[0_14px_34px_rgba(3,7,18,0.45)] transition-[background-color,transform] duration-200 hover:bg-[#F4F8FF]/88 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D9FF] active:scale-[0.98]"
+              className="group inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-td-ink px-6 text-[15px] leading-none font-medium whitespace-nowrap text-td-btn-ink shadow-[0_14px_34px_rgba(3,7,18,0.28)] transition-[background-color,transform] duration-200 hover:bg-td-ink/88 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-td-cyan active:scale-[0.98]"
             >
               <span>{CLOSING_CTA_COPY.primaryLabel}</span>
               <ArrowRight
@@ -163,9 +163,9 @@ export function ClosingCtaSection() {
 
             <a
               href={CLOSING_CTA_COPY.secondaryHref}
-              className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full border border-[#F4F8FF]/18 bg-[#F4F8FF]/[0.08] px-6 text-[15px] leading-none font-medium whitespace-nowrap text-[#F4F8FF] backdrop-blur-md transition-[background-color,border-color,transform] duration-200 hover:border-[#00D9FF]/40 hover:bg-[#F4F8FF]/[0.14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D9FF] active:scale-[0.98]"
+              className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full border border-td-ink/18 bg-td-ink/[0.08] px-6 text-[15px] leading-none font-medium whitespace-nowrap text-td-ink backdrop-blur-md transition-[background-color,border-color,transform] duration-200 hover:border-td-cyan/40 hover:bg-td-ink/[0.14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-td-cyan active:scale-[0.98]"
             >
-              <Phone className="size-4 text-[#00E6B8]" strokeWidth={1.7} aria-hidden="true" />
+              <Phone className="size-4 text-td-aqua" strokeWidth={1.7} aria-hidden="true" />
               <span>{CLOSING_CTA_COPY.secondaryLabel}</span>
             </a>
           </div>

@@ -23,35 +23,39 @@ export function InnerPageHero({
   aside?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-[#070B13] pt-28 pb-16 sm:pt-36 sm:pb-20">
+    <section className="relative overflow-hidden bg-td-bg pt-28 pb-16 sm:pt-36 sm:pb-20">
       {/* Signature ambient aurora glow behind inner hero */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[440px] bg-[radial-gradient(ellipse_70%_70%_at_50%_0%,rgba(0,217,255,0.16)_0%,rgba(23,107,255,0.10)_42%,rgba(7,11,19,0)_76%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[440px]"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 70% at 50% 0%, rgba(var(--td-cyan-rgb), 0.16) 0%, rgba(var(--td-orbit-rgb), 0.10) 42%, transparent 76%)",
+        }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#00D9FF]/22 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-td-cyan/25 to-transparent"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex flex-wrap items-center gap-1.5 text-[13px] text-[#F4F8FF]/55">
+            <ol className="flex flex-wrap items-center gap-1.5 text-[13px] text-td-ink/55">
               {breadcrumbs.map((crumb, idx) => (
                 <li key={`${crumb.label}-${idx}`} className="inline-flex items-center gap-1.5">
                   {idx > 0 && (
-                    <ChevronRight className="size-3.5 text-[#F4F8FF]/35" aria-hidden="true" />
+                    <ChevronRight className="size-3.5 text-td-ink/35" aria-hidden="true" />
                   )}
                   {crumb.href ? (
                     <Link
                       href={crumb.href}
-                      className="transition-colors duration-200 hover:text-[#00D9FF]"
+                      className="transition-colors duration-200 hover:text-td-cyan"
                     >
                       {crumb.label}
                     </Link>
                   ) : (
-                    <span className="text-[#F4F8FF]/85">{crumb.label}</span>
+                    <span className="text-td-ink/85">{crumb.label}</span>
                   )}
                 </li>
               ))}
@@ -67,16 +71,16 @@ export function InnerPageHero({
           }
         >
           <div>
-            <span className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-[#F4F8FF]/14 bg-[#0B1220]/85 px-3.5 py-1 text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#00D9FF] sm:text-[11.5px]">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#00E6B8]" aria-hidden="true" />
+            <span className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-td-ink/14 bg-td-panel/85 px-3.5 py-1 text-[10.5px] font-medium uppercase tracking-[0.12em] text-td-cyan sm:text-[11.5px]">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-td-aqua" aria-hidden="true" />
               <span>{eyebrow}</span>
             </span>
 
-            <h1 className="text-balance text-[34px] font-normal leading-[1.08] tracking-[-0.035em] text-[#F4F8FF] sm:text-[46px] lg:text-[54px]">
+            <h1 className="text-balance text-[34px] font-normal leading-[1.08] tracking-[-0.035em] text-td-ink sm:text-[46px] lg:text-[54px]">
               {title}
             </h1>
 
-            <p className="mt-5 max-w-[680px] text-[15.5px] leading-[1.68] text-[#F4F8FF]/74 sm:text-[17px]">
+            <p className="mt-5 max-w-[680px] text-[15.5px] leading-[1.68] text-td-ink/74 sm:text-[17px]">
               {description}
             </p>
 

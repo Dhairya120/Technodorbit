@@ -144,8 +144,8 @@ export function FeatureShowcase() {
       aria-labelledby="features-heading"
       className={
         isDesktop && !reducedMotion
-          ? "relative bg-[#070B13] text-[#F4F8FF] lg:h-[340svh]"
-          : "relative bg-[#070B13] py-20 text-[#F4F8FF] lg:py-28"
+          ? "relative bg-td-bg text-td-ink lg:h-[340svh]"
+          : "relative bg-td-bg py-20 text-td-ink lg:py-28"
       }
     >
       {/* Desktop Sticky 2-Column Showcase */}
@@ -163,7 +163,7 @@ export function FeatureShowcase() {
               <h2
                 id="features-heading"
                 ref={headingRef}
-                className="text-[48px] font-normal leading-[1.06] tracking-[-0.04em] text-[#F4F8FF] xl:text-[60px]"
+                className="text-[48px] font-normal leading-[1.06] tracking-[-0.04em] text-td-ink xl:text-[60px]"
               >
                 {FEATURE_SHOWCASE_COPY.heading}
               </h2>
@@ -183,8 +183,8 @@ export function FeatureShowcase() {
                         <span
                           className={`mt-1 w-4 shrink-0 text-[13px] font-medium tabular-nums transition-colors duration-200 ${
                             active
-                              ? "text-[#00E6B8]"
-                              : "text-[#F4F8FF]/32 group-hover:text-[#F4F8FF]/60"
+                              ? "text-td-aqua"
+                              : "text-td-ink/35 group-hover:text-td-ink/62"
                           }`}
                         >
                           {item.number}
@@ -193,8 +193,8 @@ export function FeatureShowcase() {
                           <h3
                             className={`text-[18.5px] tracking-[-0.02em] transition-colors duration-200 xl:text-[20px] ${
                               active
-                                ? "font-medium text-[#F4F8FF]"
-                                : "font-normal text-[#F4F8FF]/38 group-hover:text-[#F4F8FF]/72"
+                                ? "font-medium text-td-ink"
+                                : "font-normal text-td-ink/42 group-hover:text-td-ink/74"
                             }`}
                           >
                             {item.title}
@@ -220,7 +220,7 @@ export function FeatureShowcase() {
                                 }}
                                 className="overflow-hidden"
                               >
-                                <p className="pt-2.5 pr-4 text-[14.5px] font-normal leading-[1.6] text-[#F4F8FF]/62">
+                                <p className="pt-2.5 pr-4 text-[14.5px] font-normal leading-[1.6] text-td-ink/66">
                                   {item.description}
                                 </p>
                               </motion.div>
@@ -274,7 +274,7 @@ export function FeatureShowcase() {
           <h2
             id="features-heading"
             ref={headingRef}
-            className="text-[34px] font-normal leading-[1.06] tracking-[-0.04em] text-[#F4F8FF] sm:text-[44px]"
+            className="text-[34px] font-normal leading-[1.06] tracking-[-0.04em] text-td-ink sm:text-[44px]"
           >
             {FEATURE_SHOWCASE_COPY.heading}
           </h2>
@@ -299,14 +299,14 @@ export function FeatureShowcase() {
                 </div>
                 <div className="mt-5">
                   <div className="flex items-center gap-2.5">
-                    <span className="text-[12.5px] font-medium tabular-nums text-[#00E6B8]">
+                    <span className="text-[12.5px] font-medium tabular-nums text-td-aqua">
                       {item.number}
                     </span>
-                    <h3 className="text-[20px] font-medium tracking-[-0.02em] text-[#F4F8FF]">
+                    <h3 className="text-[20px] font-medium tracking-[-0.02em] text-td-ink">
                       {item.title}
                     </h3>
                   </div>
-                  <p className="mt-2 text-[14.5px] leading-[1.6] text-[#F4F8FF]/65">
+                  <p className="mt-2 text-[14.5px] leading-[1.6] text-td-ink/66">
                     {item.description}
                   </p>
                 </div>

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, type MutableRefObject } from "react";
+import { getAccentPreset } from "@/lib/theme";
+import { useSiteTheme } from "@/components/ThemeProvider";
 
 interface StreakParticle {
   angle: number;
@@ -9,7 +11,7 @@ interface StreakParticle {
   length: number;
   thickness: number;
   alpha: number;
-  tint: [number, number, number];
+  tintIndex: number;
   glow: boolean;
 }
 
@@ -18,13 +20,6 @@ interface HeroCanvasProps {
   reducedMotion: boolean;
 }
 
-const STREAK_COLORS: [number, number, number][] = [
-  [244, 248, 255],
-  [0, 217, 255],
-  [0, 230, 184],
-  [23, 107, 255],
-];
-
 const VERTEX_SHADER = `
   attribute vec2 a_pos;
   void main() {
@@ -32,14 +27,19 @@ const VERTEX_SHADER = `
   }
 `;
 
-// Domain-warped FBM aurora shader inspired by reference emerald silk stage,
-// mapped strictly into Techno Dorbit Midnight Black / Deep Navy / Orbit Blue / Cyan / Aqua tones.
+// Domain-warped FBM aurora shader supporting dynamic accent themes and light/dark mode
 const FRAGMENT_SHADER = `
   precision highp float;
 
   uniform vec2 u_res;
   uniform float u_time;
   uniform float u_progress;
+  uniform vec3 u_bg;
+  uniform vec3 u_surface;
+  uniform vec3 u_orbit;
+  uniform vec3 u_primary;
+  uniform vec3 u_secondary;
+  uniform float u_is_light;
 
   float hash(vec2 p) {
     p = fract(p * vec2(123.34, 456.21));
@@ -98,22 +98,23 @@ const FRAGMENT_SHADER = `
 
     float openLift = mix(1.0, 1.24, smoothstep(0.05, 0.75, u_progress));
 
-    // Brand color palette
-    vec3 cMidnight = vec3(0.027, 0.043, 0.075);   // #070B13
-    vec3 cNavy     = vec3(0.055, 0.095, 0.168);   // #101A2C
-    vec3 cOrbit    = vec3(0.058, 0.235, 0.550);   // Deep Orbit Blue veil
-    vec3 cCyan     = vec3(0.000, 0.680, 0.840);   // Electric Cyan silk
-    vec3 cAqua     = vec3(0.000, 0.780, 0.640);   // Aqua Green shimmer
+    // Dynamic palette uniforms driven by active Accent + Light/Dark theme
+    vec3 col = mix(u_bg, u_surface, smoothstep(0.15, 0.85, ribbon) * field);
+    vec3 silkTone = mix(u_primary, u_secondary, smoothstep(0.25, 0.82, q.x));
 
-    vec3 col = mix(cMidnight, cNavy, smoothstep(0.15, 0.85, ribbon) * field);
-    col += cOrbit * pow(ribbon, 1.7) * (0.28 + 0.18 * q.x) * field * openLift;
+    if (u_is_light > 0.5) {
+      // Airy tinted daylight silk veil over pale alabaster canvas
+      vec3 lightVeil = mix(u_orbit, silkTone, 0.55);
+      col = mix(col, mix(u_bg, u_orbit, 0.22), pow(ribbon, 1.5) * 0.42 * field);
+      col = mix(col, mix(u_bg, lightVeil, 0.34), (ridge * 0.45 + pow(ribbon, 2.2) * 0.28) * field * openLift);
+    } else {
+      col += u_orbit * pow(ribbon, 1.7) * (0.28 + 0.18 * q.x) * field * openLift;
+      col += silkTone * (ridge * 0.34 + pow(ribbon, 2.6) * 0.22) * field * openLift;
+    }
 
-    vec3 silkTone = mix(cCyan, cAqua, smoothstep(0.25, 0.82, q.x));
-    col += silkTone * (ridge * 0.34 + pow(ribbon, 2.6) * 0.22) * field * openLift;
-
-    // Deep dark vignette floor so lower keyboard deck melts into #070B13 seamlessly
+    // Smooth vignette floor so lower keyboard deck melts into surface background seamlessly
     float bottomFloor = smoothstep(0.10, 0.40, uv.y);
-    col = mix(cMidnight, col, bottomFloor);
+    col = mix(u_bg, col, bottomFloor);
 
     // Subtle per-pixel dither eliminates gradient banding
     col += (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) / 255.0;
@@ -139,6 +140,10 @@ function compileShader(
 }
 
 export function HeroCanvas({ progressRef, reducedMotion }: HeroCanvasProps) {
+  const { accent, mode } = useSiteTheme();
+  const themeRef = useRef({ accent, mode });
+  themeRef.current = { accent, mode };
+
   const containerRef = useRef<HTMLDivElement | null>(null);
   const glCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const streakCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -183,6 +188,12 @@ export function HeroCanvas({ progressRef, reducedMotion }: HeroCanvasProps) {
     let uRes: WebGLUniformLocation | null = null;
     let uTime: WebGLUniformLocation | null = null;
     let uProgress: WebGLUniformLocation | null = null;
+    let uBg: WebGLUniformLocation | null = null;
+    let uSurface: WebGLUniformLocation | null = null;
+    let uOrbit: WebGLUniformLocation | null = null;
+    let uPrimary: WebGLUniformLocation | null = null;
+    let uSecondary: WebGLUniformLocation | null = null;
+    let uIsLight: WebGLUniformLocation | null = null;
 
     if (gl && gl instanceof WebGLRenderingContext) {
       const vs = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
@@ -209,6 +220,12 @@ export function HeroCanvas({ progressRef, reducedMotion }: HeroCanvasProps) {
             uRes = gl.getUniformLocation(program, "u_res");
             uTime = gl.getUniformLocation(program, "u_time");
             uProgress = gl.getUniformLocation(program, "u_progress");
+            uBg = gl.getUniformLocation(program, "u_bg");
+            uSurface = gl.getUniformLocation(program, "u_surface");
+            uOrbit = gl.getUniformLocation(program, "u_orbit");
+            uPrimary = gl.getUniformLocation(program, "u_primary");
+            uSecondary = gl.getUniformLocation(program, "u_secondary");
+            uIsLight = gl.getUniformLocation(program, "u_is_light");
           } else {
             program = null;
           }
@@ -233,7 +250,7 @@ export function HeroCanvas({ progressRef, reducedMotion }: HeroCanvasProps) {
         length: 26 + (i % 6) * 20,
         thickness: i % 5 === 0 ? 2 : i % 2 === 0 ? 1.4 : 0.95,
         alpha: 0.34 + (i % 5) * 0.14,
-        tint: STREAK_COLORS[i % STREAK_COLORS.length],
+        tintIndex: i % 4,
         glow: i % 3 === 0,
       };
     });
@@ -260,12 +277,28 @@ export function HeroCanvas({ progressRef, reducedMotion }: HeroCanvasProps) {
       if (!sctx) return;
       sctx.clearRect(0, 0, width, height);
 
+      const currentTheme = themeRef.current;
+      const preset = getAccentPreset(currentTheme.accent);
+      const isLight = currentTheme.mode === "light";
+      const shaderColors = isLight ? preset.shader.light : preset.shader.dark;
+      const toRgb255 = (c: [number, number, number]): [number, number, number] => [
+        Math.round(c[0] * 255),
+        Math.round(c[1] * 255),
+        Math.round(c[2] * 255),
+      ];
+      const streakPalette: [number, number, number][] = [
+        isLight ? [11, 18, 32] : [244, 248, 255],
+        toRgb255(shaderColors.primary),
+        toRgb255(shaderColors.secondary),
+        toRgb255(shaderColors.orbit),
+      ];
+
       // Fallback silky wash if WebGL unavailable
       if (!program) {
         const g = sctx.createLinearGradient(0, 0, width, height);
-        g.addColorStop(0, "#070B13");
-        g.addColorStop(0.5, "#101A2C");
-        g.addColorStop(1, "#070B13");
+        g.addColorStop(0, isLight ? "#F5F7FC" : "#070B13");
+        g.addColorStop(0.5, isLight ? "#E3ECF8" : "#101A2C");
+        g.addColorStop(1, isLight ? "#F5F7FC" : "#070B13");
         sctx.fillStyle = g;
         sctx.fillRect(0, 0, width, height);
       }
@@ -299,15 +332,17 @@ export function HeroCanvas({ progressRef, reducedMotion }: HeroCanvasProps) {
         const alpha = Math.min(1, s.alpha * visibility * edgeFade);
         if (alpha <= 0.015) continue;
 
-        const [r, g, b] = s.tint;
+        const [r, g, b] = streakPalette[s.tintIndex % streakPalette.length];
+        const [pr, pg, pb] = streakPalette[1];
+        const [tr, tg, tb] = isLight ? [11, 18, 32] : [244, 248, 255];
         const grad = sctx.createLinearGradient(x1, y1, x2, y2);
         grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0)`);
         grad.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, ${(alpha * 0.55).toFixed(3)})`);
-        grad.addColorStop(1, `rgba(244, 248, 255, ${alpha.toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${tr}, ${tg}, ${tb}, ${alpha.toFixed(3)})`);
 
         if (s.glow) {
           sctx.save();
-          sctx.shadowColor = `rgba(0, 217, 255, ${(alpha * 0.85).toFixed(3)})`;
+          sctx.shadowColor = `rgba(${pr}, ${pg}, ${pb}, ${(alpha * 0.85).toFixed(3)})`;
           sctx.shadowBlur = 10;
           sctx.strokeStyle = grad;
           sctx.lineWidth = s.thickness;
@@ -331,9 +366,26 @@ export function HeroCanvas({ progressRef, reducedMotion }: HeroCanvasProps) {
 
     const drawShaderFrame = (timeSec: number, p: number) => {
       if (gl && gl instanceof WebGLRenderingContext && program) {
+        const currentTheme = themeRef.current;
+        const preset = getAccentPreset(currentTheme.accent);
+        const isLight = currentTheme.mode === "light";
+        const shaderColors = isLight ? preset.shader.light : preset.shader.dark;
+
         gl.uniform2f(uRes, glCanvas.width, glCanvas.height);
         gl.uniform1f(uTime, timeSec);
         gl.uniform1f(uProgress, p);
+        gl.uniform3fv(
+          uBg,
+          isLight ? [0.961, 0.969, 0.988] : [0.027, 0.043, 0.075]
+        );
+        gl.uniform3fv(
+          uSurface,
+          isLight ? [0.89, 0.925, 0.973] : [0.055, 0.095, 0.168]
+        );
+        gl.uniform3fv(uOrbit, shaderColors.orbit);
+        gl.uniform3fv(uPrimary, shaderColors.primary);
+        gl.uniform3fv(uSecondary, shaderColors.secondary);
+        gl.uniform1f(uIsLight, isLight ? 1.0 : 0.0);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
     };
@@ -383,7 +435,7 @@ export function HeroCanvas({ progressRef, reducedMotion }: HeroCanvasProps) {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden bg-[#070B13]"
+      className="pointer-events-none absolute inset-0 overflow-hidden bg-td-bg"
     >
       {/* WebGL Domain-Warped Aurora Silk Backdrop */}
       <canvas ref={glCanvasRef} className="absolute inset-0 size-full" />
@@ -400,7 +452,8 @@ export function HeroCanvas({ progressRef, reducedMotion }: HeroCanvasProps) {
           cy="520"
           rx="540"
           ry="440"
-          stroke="rgba(244, 248, 255, 0.045)"
+          stroke="var(--td-ink)"
+          strokeOpacity="0.06"
           strokeWidth="1"
         />
         <ellipse
@@ -408,7 +461,8 @@ export function HeroCanvas({ progressRef, reducedMotion }: HeroCanvasProps) {
           cy="520"
           rx="800"
           ry="620"
-          stroke="rgba(0, 217, 255, 0.04)"
+          stroke="var(--td-cyan)"
+          strokeOpacity="0.08"
           strokeWidth="1"
         />
       </svg>
@@ -419,11 +473,11 @@ export function HeroCanvas({ progressRef, reducedMotion }: HeroCanvasProps) {
       {/* Matte tactile film-grain layer eliminating flat banding */}
       <div
         ref={grainRef}
-        className="pointer-events-none absolute inset-0 bg-repeat opacity-65 mix-blend-soft-light"
+        className="pointer-events-none absolute inset-0 bg-repeat opacity-45 mix-blend-soft-light"
       />
 
-      {/* Seamless floor fade into #070B13 */}
-      <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#070B13] via-[#070B13]/80 to-transparent" />
+      {/* Seamless floor fade into page background */}
+      <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-td-bg via-td-bg/80 to-transparent" />
     </div>
   );
 }

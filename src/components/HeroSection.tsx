@@ -154,8 +154,8 @@ export function HeroSection() {
       aria-labelledby="hero-heading"
       className={
         reducedMotion
-          ? "relative bg-[#070B13] pt-28 pb-20 text-[#F4F8FF]"
-          : "relative h-[220svh] bg-[#070B13] text-[#F4F8FF]"
+          ? "relative bg-td-bg pt-28 pb-20 text-td-ink"
+          : "relative h-[220svh] bg-td-bg text-td-ink"
       }
     >
       <div
@@ -168,10 +168,10 @@ export function HeroSection() {
       >
         <HeroCanvas progressRef={progressRef} reducedMotion={reducedMotion} />
 
-        {/* Soft floor vignette ensuring lower keyboard silhouette blends into #070B13 */}
+        {/* Soft floor vignette ensuring lower keyboard silhouette blends cleanly */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[28svh] bg-gradient-to-t from-[#070B13] via-[#070B13]/82 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[28svh] bg-gradient-to-t from-td-bg via-td-bg/82 to-transparent"
         />
 
         {/* Hero Copy Block (Fades upward cleanly as scroll opens laptop) */}
@@ -187,15 +187,15 @@ export function HeroSection() {
                 }
           }
         >
-          <span className="mb-4 inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#F4F8FF]/14 bg-[#070B13]/65 px-3 py-1 text-[9.5px] font-medium uppercase tracking-[0.07em] text-[#00D9FF] backdrop-blur-md sm:mb-5 sm:gap-2 sm:px-3.5 sm:text-[11.5px] sm:tracking-[0.14em]">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#00E6B8]" aria-hidden="true" />
+          <span className="mb-4 inline-flex max-w-full items-center gap-1.5 rounded-full border border-td-ink/14 bg-td-bg/75 px-3 py-1 text-[9.5px] font-medium uppercase tracking-[0.07em] text-td-cyan backdrop-blur-md sm:mb-5 sm:gap-2 sm:px-3.5 sm:text-[11.5px] sm:tracking-[0.14em]">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-td-aqua" aria-hidden="true" />
             <span className="whitespace-nowrap">{HERO_COPY.eyebrow}</span>
           </span>
 
           <h1
             id="hero-heading"
             ref={headingRef}
-            className="max-w-[860px] text-balance text-[32px] font-normal leading-[1.1] tracking-[-0.035em] text-[#F4F8FF] sm:text-[44px] lg:text-[52px]"
+            className="max-w-[860px] text-balance text-[32px] font-normal leading-[1.1] tracking-[-0.035em] text-td-ink sm:text-[44px] lg:text-[52px]"
           >
             {HERO_COPY.headline}
           </h1>
@@ -208,7 +208,7 @@ export function HeroSection() {
               delay: reducedMotion ? 0 : 0.22,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mt-4 max-w-[660px] text-[14.5px] font-normal leading-[1.62] text-pretty text-[#F4F8FF]/84 sm:mt-6 sm:text-[15.5px]"
+            className="mt-4 max-w-[660px] text-[14.5px] font-normal leading-[1.62] text-pretty text-td-ink/82 sm:mt-6 sm:text-[15.5px]"
           >
             {HERO_COPY.subheadline}
           </motion.p>
@@ -232,14 +232,14 @@ export function HeroSection() {
               onPointerLeave={handleCtaPointerLeave}
               style={reducedMotion ? undefined : { x: smoothX, y: smoothY }}
               whileTap={reducedMotion ? undefined : { scale: 0.97 }}
-              className="group relative inline-flex h-[48px] cursor-pointer items-center justify-center overflow-hidden rounded-full bg-[#F4F8FF] px-6 text-[15px] font-medium tracking-[-0.01em] text-[#070B13] shadow-[0_14px_34px_rgba(3,7,18,0.45)] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(0,217,255,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
+              className="group relative inline-flex h-[48px] cursor-pointer items-center justify-center overflow-hidden rounded-full bg-td-ink px-6 text-[15px] font-medium tracking-[-0.01em] text-td-btn-ink shadow-[0_14px_34px_rgba(3,7,18,0.28)] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(var(--td-cyan-rgb),0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-td-cyan"
             >
-              {/* Animated Cyan-Aqua fill sweep */}
+              {/* Animated Accent fill sweep */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 translate-y-full rounded-full bg-gradient-to-r from-[#00D9FF] via-[#00E6B8] to-[#00D9FF] opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100"
+                className="pointer-events-none absolute inset-0 translate-y-full rounded-full bg-gradient-to-r from-td-cyan via-td-aqua to-td-cyan opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100"
               />
-              <span className="relative z-10 flex items-center gap-2.5">
+              <span className="relative z-10 flex items-center gap-2.5 transition-colors duration-250 group-hover:text-td-btn-ink">
                 <span>{HERO_COPY.ctaLabel}</span>
                 <ArrowDown
                   className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0.5"
@@ -254,7 +254,7 @@ export function HeroSection() {
         {/* Scroll Cue (centered cleanly above peeking laptop edge) */}
         {!reducedMotion && (
           <div
-            className="pointer-events-none absolute inset-x-0 bottom-[14.5svh] z-30 flex items-center justify-center gap-2 text-[13px] font-normal tracking-[-0.01em] text-[#F4F8FF]/78 sm:bottom-[15svh]"
+            className="pointer-events-none absolute inset-x-0 bottom-[14.5svh] z-30 flex items-center justify-center gap-2 text-[13px] font-normal tracking-[-0.01em] text-td-ink/78 sm:bottom-[15svh]"
             style={{
               opacity: "var(--copy-opacity, 1)",
               transform: "translate3d(0, var(--copy-y, 0px), 0)",
@@ -270,7 +270,7 @@ export function HeroSection() {
               }}
               aria-hidden="true"
             >
-              <ArrowDown className="h-3.5 w-3.5 text-[#00D9FF]" strokeWidth={1.75} />
+              <ArrowDown className="h-3.5 w-3.5 text-td-cyan" strokeWidth={1.75} />
             </motion.span>
             <span>{HERO_COPY.scrollCueSuffix}</span>
           </div>

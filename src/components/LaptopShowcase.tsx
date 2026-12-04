@@ -142,7 +142,13 @@ function KeyboardDeck() {
         }}
       >
         {/* Subtle ambient display screen glow reflecting off dark aluminum & top keys */}
-        <div className="pointer-events-none absolute inset-x-[12%] top-0 h-20 bg-[radial-gradient(ellipse_at_top,rgba(0,217,255,0.18),rgba(0,230,184,0.06)_48%,transparent_75%)]" />
+        <div
+          className="pointer-events-none absolute inset-x-[12%] top-0 h-20"
+          style={{
+            background:
+              "radial-gradient(ellipse at top, rgba(var(--td-cyan-rgb), 0.2), rgba(var(--td-aqua-rgb), 0.07) 48%, transparent 75%)",
+          }}
+        />
 
         {/* Speaker Grilles + Deep Recessed Keyboard Well */}
         <div className="relative z-10 mx-auto flex w-full max-w-[94%] items-stretch gap-2 sm:gap-2.5">
@@ -237,7 +243,7 @@ function StudioScreenUI() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 100% 82% at 50% 18%, rgba(22, 114, 146, 0.72) 0%, rgba(15, 48, 86, 0.92) 48%, #070B13 100%)",
+            "radial-gradient(ellipse 100% 82% at 50% 18%, rgba(var(--td-cyan-rgb), 0.36) 0%, rgba(var(--td-orbit-rgb), 0.42) 48%, #070B13 100%)",
         }}
       />
       <div
@@ -245,7 +251,7 @@ function StudioScreenUI() {
         className="pointer-events-none absolute -left-[10%] -bottom-[14%] h-[64%] w-[78%] rounded-[50%] blur-2xl"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(0, 230, 184, 0.44) 0%, rgba(0, 217, 255, 0.22) 48%, transparent 75%)",
+            "radial-gradient(ellipse at center, rgba(var(--td-aqua-rgb), 0.44) 0%, rgba(var(--td-cyan-rgb), 0.22) 48%, transparent 75%)",
         }}
       />
       <div
@@ -253,7 +259,7 @@ function StudioScreenUI() {
         className="pointer-events-none absolute -right-[6%] -bottom-[10%] h-[60%] w-[68%] rounded-[50%] blur-xl"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(0, 217, 255, 0.42) 0%, rgba(23, 107, 255, 0.30) 48%, transparent 76%)",
+            "radial-gradient(ellipse at center, rgba(var(--td-cyan-rgb), 0.42) 0%, rgba(var(--td-orbit-rgb), 0.30) 48%, transparent 76%)",
         }}
       />
 
@@ -266,20 +272,20 @@ function StudioScreenUI() {
       >
         <defs>
           <linearGradient id="tdWave1" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#00E6B8" stopOpacity="0.42" />
-            <stop offset="55%" stopColor="#00D9FF" stopOpacity="0.28" />
+            <stop offset="0%" stopColor="var(--td-aqua)" stopOpacity="0.42" />
+            <stop offset="55%" stopColor="var(--td-cyan)" stopOpacity="0.28" />
             <stop offset="100%" stopColor="#0B192E" stopOpacity="0.95" />
           </linearGradient>
           <linearGradient id="tdWave2" x1="0.2" y1="0" x2="0.9" y2="1">
-            <stop offset="0%" stopColor="#176BFF" stopOpacity="0.38" />
-            <stop offset="50%" stopColor="#00D9FF" stopOpacity="0.36" />
+            <stop offset="0%" stopColor="var(--td-orbit)" stopOpacity="0.38" />
+            <stop offset="50%" stopColor="var(--td-cyan)" stopOpacity="0.36" />
             <stop offset="100%" stopColor="#060A12" stopOpacity="0.98" />
           </linearGradient>
           <linearGradient id="tdRimLight" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#00E6B8" stopOpacity="0" />
-            <stop offset="32%" stopColor="#00E6B8" stopOpacity="0.58" />
-            <stop offset="72%" stopColor="#00D9FF" stopOpacity="0.62" />
-            <stop offset="100%" stopColor="#176BFF" stopOpacity="0" />
+            <stop offset="0%" stopColor="var(--td-aqua)" stopOpacity="0" />
+            <stop offset="32%" stopColor="var(--td-aqua)" stopOpacity="0.58" />
+            <stop offset="72%" stopColor="var(--td-cyan)" stopOpacity="0.62" />
+            <stop offset="100%" stopColor="var(--td-orbit)" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path
@@ -311,10 +317,10 @@ function StudioScreenUI() {
         {/* Subtle Left Navigation Rail */}
         <div className="hidden w-8 shrink-0 flex-col items-center justify-between border-r border-[#F4F8FF]/8 bg-[#0A111D]/78 py-2.5 sm:flex">
           <div className="flex flex-col items-center gap-2">
-            <span className="flex h-4.5 w-4.5 items-center justify-center rounded-[5px] bg-gradient-to-br from-[#00D9FF] to-[#176BFF] text-[8px] font-bold text-[#070B13]">
+            <span className="flex h-4.5 w-4.5 items-center justify-center rounded-[5px] bg-gradient-to-br from-td-cyan to-td-orbit text-[8px] font-bold text-[#070B13]">
               TD
             </span>
-            <span className="mt-0.5 flex h-5 w-5 items-center justify-center rounded-[5px] bg-[#101A2C] text-[#00E6B8]">
+            <span className="mt-0.5 flex h-5 w-5 items-center justify-center rounded-[5px] bg-[#101A2C] text-td-aqua">
               <Sparkles className="h-3 w-3" strokeWidth={1.8} />
             </span>
             <span className="flex h-5 w-5 items-center justify-center rounded-[5px] text-[#F4F8FF]/40">
@@ -327,7 +333,7 @@ function StudioScreenUI() {
               <Layers className="h-3 w-3" strokeWidth={1.6} />
             </span>
           </div>
-          <span className="h-3.5 w-3.5 rounded-full bg-[#101A2C] ring-1 ring-[#00D9FF]/35" />
+          <span className="h-3.5 w-3.5 rounded-full bg-[#101A2C] ring-1 ring-td-cyan/35" />
         </div>
 
         {/* Main Workspace Content */}
@@ -336,7 +342,7 @@ function StudioScreenUI() {
             <div>
               <p className="text-[10.5px] font-medium tracking-[-0.02em] text-[#F4F8FF] sm:text-[13px]">
                 Good morning,{" "}
-                <span className="text-[#00D9FF]">Techno Dorbit</span>
+                <span className="text-td-cyan">Techno Dorbit</span>
               </p>
               <p className="text-[7.5px] text-[#F4F8FF]/55 sm:text-[9px]">
                 10 core digital solutions ready for your business
@@ -367,7 +373,7 @@ function StudioScreenUI() {
                       fIdx === 3 ? "hidden sm:block" : ""
                     } ${
                       active
-                        ? "border-[#00D9FF]/35 bg-[#101A2C]/92 shadow-[inset_0_1px_0_rgba(244,248,255,0.08)]"
+                        ? "border-td-cyan/40 bg-[#101A2C]/92 shadow-[inset_0_1px_0_rgba(244,248,255,0.08)]"
                         : "border-transparent bg-[#F4F8FF]/[0.025] hover:bg-[#101A2C]/55"
                     }`}
                   >
@@ -375,7 +381,7 @@ function StudioScreenUI() {
                       <span className="truncate text-[8.5px] font-medium text-[#F4F8FF] sm:text-[9.5px]">
                         {item.title}
                       </span>
-                      <span className="shrink-0 rounded-full bg-[#00E6B8]/15 px-1.5 py-[1px] text-[6.5px] font-medium text-[#00E6B8] sm:text-[7.5px]">
+                      <span className="shrink-0 rounded-full bg-td-aqua/18 px-1.5 py-[1px] text-[6.5px] font-medium text-td-aqua sm:text-[7.5px]">
                         {item.status}
                       </span>
                     </div>
@@ -414,10 +420,10 @@ function StudioScreenUI() {
                           style={{
                             backgroundColor:
                               d % 3 === 0
-                                ? "#00D9FF"
+                                ? "var(--td-cyan)"
                                 : d % 3 === 1
-                                ? "#00E6B8"
-                                : "#176BFF",
+                                ? "var(--td-aqua)"
+                                : "var(--td-orbit)",
                           }}
                         />
                       ))}
@@ -431,7 +437,7 @@ function StudioScreenUI() {
                     >
                       <path
                         d="M2 13 C18 11, 26 9, 40 10 C55 11, 66 5, 88 2"
-                        stroke="#00E6B8"
+                        stroke="var(--td-aqua)"
                         strokeWidth="1.5"
                         strokeLinecap="round"
                       />
@@ -443,7 +449,7 @@ function StudioScreenUI() {
                         <span
                           key={b}
                           style={{ height: `${h}%` }}
-                          className="w-1.5 rounded-t-[1px] bg-gradient-to-t from-[#176BFF] to-[#00D9FF]"
+                          className="w-1.5 rounded-t-[1px] bg-gradient-to-t from-td-orbit to-td-cyan"
                         />
                       ))}
                     </div>
@@ -458,7 +464,7 @@ function StudioScreenUI() {
             <span className="truncate text-[7.5px] text-[#F4F8FF]/55 sm:text-[8.5px]">
               Selected: {selectedItem.category} — {selectedItem.title}
             </span>
-            <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#00D9FF] to-[#00E6B8] text-[#070B13]">
+            <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-td-cyan to-td-aqua text-[#070B13]">
               <ArrowUp className="h-2.5 w-2.5" strokeWidth={2.5} />
             </span>
           </div>
@@ -471,7 +477,7 @@ function StudioScreenUI() {
         className="relative z-20 flex items-center justify-between border-t border-[#F4F8FF]/[0.06] bg-[#04070D]/80 px-3 py-1 backdrop-blur-md sm:px-4 sm:py-1.5"
       >
         <div className="flex items-center gap-1.5 text-[6.5px] text-[#F4F8FF]/45 sm:text-[7.5px]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#00E6B8]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-td-aqua" />
           <span>India &amp; Global Delivery</span>
         </div>
 
@@ -485,7 +491,7 @@ function StudioScreenUI() {
           <span className="flex h-3.5 w-3.5 items-center justify-center rounded-[4px] bg-[#101A2C]/90 text-[#F4F8FF]/55 sm:h-4 sm:w-4">
             <Folder className="h-2 w-2" strokeWidth={1.75} />
           </span>
-          <span className="flex h-4 w-4 items-center justify-center rounded-[4px] bg-gradient-to-br from-[#00D9FF] to-[#00E6B8] text-[#070B13] shadow-[0_0_8px_rgba(0,217,255,0.4)] sm:h-4.5 sm:w-4.5">
+          <span className="flex h-4 w-4 items-center justify-center rounded-[4px] bg-gradient-to-br from-td-cyan to-td-aqua text-[#070B13] shadow-[0_0_8px_rgba(var(--td-cyan-rgb),0.4)] sm:h-4.5 sm:w-4.5">
             <Sparkles className="h-2.5 w-2.5" strokeWidth={2} />
           </span>
           <span className="flex h-3.5 w-3.5 items-center justify-center rounded-[4px] bg-[#101A2C]/90 text-[#F4F8FF]/55 sm:h-4 sm:w-4">
@@ -546,7 +552,7 @@ export function LaptopShowcase({ reducedMotion }: LaptopShowcaseProps) {
               }
         }
       >
-        <span className="bg-gradient-to-b from-[#F4F8FF]/95 via-[#00D9FF]/68 to-[#00E6B8]/10 bg-clip-text pb-2 text-[clamp(32px,5.6vw,78px)] font-medium leading-[0.9] tracking-[-0.04em] text-transparent whitespace-nowrap select-none">
+        <span className="bg-gradient-to-b from-td-ink/95 via-td-cyan/72 to-td-aqua/15 bg-clip-text pb-2 text-[clamp(32px,5.6vw,78px)] font-medium leading-[0.9] tracking-[-0.04em] text-transparent whitespace-nowrap select-none">
           {HERO_COPY.backdropBrand}
         </span>
       </div>
@@ -563,7 +569,7 @@ export function LaptopShowcase({ reducedMotion }: LaptopShowcaseProps) {
             reducedMotion
               ? {
                   boxShadow:
-                    "inset 0 1px 0 rgba(244,248,255,0.22), inset 0 0 0 1px rgba(244,248,255,0.08), 0 -14px 48px rgba(0,217,255,0.14), 0 26px 68px rgba(2,5,12,0.92)",
+                    "inset 0 1px 0 rgba(244,248,255,0.22), inset 0 0 0 1px rgba(244,248,255,0.08), 0 -14px 48px rgba(var(--td-cyan-rgb), 0.16), 0 26px 68px rgba(2,5,12,0.55)",
                 }
               : {
                   transformOrigin: "bottom center",
@@ -571,7 +577,7 @@ export function LaptopShowcase({ reducedMotion }: LaptopShowcaseProps) {
                     "rotateX(calc(-74deg * (1 - var(--lid-open, 0))))",
                   transformStyle: "preserve-3d",
                   boxShadow:
-                    "inset 0 1px 0 rgba(244,248,255,0.22), inset 0 0 0 1px rgba(244,248,255,0.08), 0 -14px 48px rgba(0,217,255,0.14), 0 26px 68px rgba(2,5,12,0.92)",
+                    "inset 0 1px 0 rgba(244,248,255,0.22), inset 0 0 0 1px rgba(244,248,255,0.08), 0 -14px 48px rgba(var(--td-cyan-rgb), 0.16), 0 26px 68px rgba(2,5,12,0.55)",
                 }
           }
         >

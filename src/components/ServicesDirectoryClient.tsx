@@ -22,7 +22,7 @@ export function ServicesDirectoryClient() {
   return (
     <section
       aria-label="All Techno Dorbit services"
-      className="relative bg-[#070B13] py-16 sm:py-24"
+      className="relative bg-td-bg py-16 sm:py-24"
     >
       <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
         {/* Category Filter Tabs */}
@@ -42,8 +42,8 @@ export function ServicesDirectoryClient() {
                 onClick={() => setSelectedCategory(category)}
                 className={`h-10 cursor-pointer rounded-full px-4.5 text-[13.5px] font-medium transition-all duration-200 ${
                   active
-                    ? "bg-[#F4F8FF] text-[#070B13] shadow-[0_8px_24px_rgba(244,248,255,0.18)]"
-                    : "border border-[#F4F8FF]/12 bg-[#0B1220] text-[#F4F8FF]/70 hover:border-[#00D9FF]/40 hover:text-[#F4F8FF]"
+                    ? "bg-td-ink text-td-btn-ink shadow-[0_8px_24px_rgba(3,7,18,0.18)]"
+                    : "border border-td-ink/12 bg-td-panel text-td-ink/72 hover:border-td-cyan/45 hover:text-td-ink"
                 }`}
               >
                 {category}
@@ -57,42 +57,42 @@ export function ServicesDirectoryClient() {
           {visibleServices.map((service) => (
             <article
               key={service.slug}
-              className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[24px] border border-[#F4F8FF]/[0.08] bg-[#0B1220] p-6 transition-all duration-300 hover:border-[#00D9FF]/35 hover:bg-[#0D1627] sm:p-8"
+              className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[24px] border border-td-ink/[0.1] bg-td-panel p-6 shadow-[var(--td-card-shadow)] transition-all duration-300 hover:border-td-cyan/40 hover:bg-td-navy-alt sm:p-8"
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#00D9FF]/45 to-transparent"
+                className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-td-cyan/45 to-transparent"
               />
 
               <div>
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-center gap-3.5">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#F4F8FF]/12 bg-[#070B13] p-2.5 shadow-[inset_0_1px_0_rgba(244,248,255,0.06)]">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-td-ink/12 bg-td-bg p-2.5 shadow-[inset_0_1px_0_rgba(244,248,255,0.06)]">
                       <ServiceLogoMark id={service.logoId} className="size-full" />
                     </span>
                     <div>
-                      <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#00D9FF]">
+                      <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-td-cyan">
                         {service.number} &middot; {service.category}
                       </span>
-                      <h2 className="mt-0.5 text-[21px] font-normal tracking-[-0.025em] text-[#F4F8FF] sm:text-[23px]">
+                      <h2 className="mt-0.5 text-[21px] font-normal tracking-[-0.025em] text-td-ink sm:text-[23px]">
                         {service.name}
                       </h2>
                     </div>
                   </div>
                 </div>
 
-                <p className="mt-4 text-[15px] leading-[1.65] text-[#F4F8FF]/72">
+                <p className="mt-4 text-[15px] leading-[1.65] text-td-ink/72">
                   {service.summary}
                 </p>
 
-                <ul className="mt-5 grid gap-2 border-t border-[#F4F8FF]/[0.06] pt-5 sm:grid-cols-2">
+                <ul className="mt-5 grid gap-2 border-t border-td-ink/[0.08] pt-5 sm:grid-cols-2">
                   {service.deliverables.map((item) => (
                     <li
                       key={item.title}
-                      className="flex items-start gap-2 text-[13.5px] text-[#F4F8FF]/82"
+                      className="flex items-start gap-2 text-[13.5px] text-td-ink/84"
                     >
                       <Check
-                        className="mt-0.5 size-4 shrink-0 text-[#00E6B8]"
+                        className="mt-0.5 size-4 shrink-0 text-td-aqua"
                         strokeWidth={2}
                         aria-hidden="true"
                       />
@@ -102,10 +102,10 @@ export function ServicesDirectoryClient() {
                 </ul>
               </div>
 
-              <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#F4F8FF]/[0.06] pt-5">
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-td-ink/[0.08] pt-5">
                 <Link
                   href={`/services/${service.slug}`}
-                  className="inline-flex items-center gap-2 text-[14.5px] font-medium text-[#00D9FF] transition-colors duration-200 hover:text-[#00E6B8]"
+                  className="inline-flex items-center gap-2 text-[14.5px] font-medium text-td-cyan transition-colors duration-200 hover:text-td-aqua"
                 >
                   <span>Explore {service.shortName}</span>
                   <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -113,7 +113,7 @@ export function ServicesDirectoryClient() {
 
                 <Link
                   href={`/contact?service=${encodeURIComponent(service.name)}`}
-                  className="inline-flex items-center rounded-full border border-[#F4F8FF]/12 bg-[#070B13] px-3.5 py-1.5 text-[12.5px] font-medium text-[#F4F8FF]/82 transition-colors duration-200 hover:border-[#00E6B8]/45 hover:text-[#00E6B8]"
+                  className="inline-flex items-center rounded-full border border-td-ink/14 bg-td-bg px-3.5 py-1.5 text-[12.5px] font-medium text-td-ink/84 transition-colors duration-200 hover:border-td-aqua/50 hover:text-td-aqua"
                 >
                   Request Scope
                 </Link>

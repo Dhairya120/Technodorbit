@@ -59,21 +59,19 @@ export const FOOTER_COLUMNS: readonly FooterColumnGroup[] = [
     links: [
       { label: "Graphic Design & Branding", href: "/services/graphic-design-branding" },
       { label: "Animated Videos", href: "/services/animated-videos-motion-graphics" },
-      { label: "All 10 Services", href: "/services" },
-      { label: "About Techno Dorbit", href: "/about" },
+      { label: "All Services", href: "/services" },
+      { label: "Solutions", href: "/solutions" },
+      { label: "Industries", href: "/industries" },
     ],
   },
   {
-    title: "Connect",
+    title: "Explore & Connect",
     links: [
-      { label: "Start a Project", href: "/contact" },
-      { label: "+91 96875 67294", href: "tel:+919687567294" },
+      { label: "About", href: "/about" },
+      { label: "Projects", href: "/projects" },
+      { label: "Insights & FAQ", href: "/insights" },
+      { label: "Contact", href: "/contact" },
       { label: "technodorbit@gmail.com", href: "mailto:technodorbit@gmail.com" },
-      {
-        label: "Instagram (@technodorbit)",
-        href: "https://www.instagram.com/technodorbit/",
-        external: true,
-      },
     ],
   },
 ] as const;

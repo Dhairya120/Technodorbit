@@ -18,37 +18,41 @@ export function InnerCtaBanner({
   return (
     <section
       aria-label="Start a project"
-      className="relative overflow-hidden bg-[#070B13] py-20 sm:py-28"
+      className="relative overflow-hidden bg-td-bg py-20 sm:py-28"
     >
       <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
-        <div className="relative overflow-hidden rounded-[28px] border border-[#00D9FF]/20 bg-gradient-to-b from-[#0E1728]/95 to-[#090F1C]/98 px-6 py-12 text-center shadow-[0_28px_80px_rgba(3,7,18,0.75)] sm:px-12 sm:py-16">
+        <div className="relative overflow-hidden rounded-[28px] border border-td-cyan/22 bg-gradient-to-b from-td-navy-alt/95 to-td-panel/98 px-6 py-12 text-center shadow-[var(--td-card-shadow)] sm:px-12 sm:py-16">
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-[#00D9FF]/60 to-transparent"
+            className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-td-cyan/60 to-transparent"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_50%_0%,rgba(0,217,255,0.12)_0%,transparent_70%)]"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 60% 70% at 50% 0%, rgba(var(--td-cyan-rgb), 0.12) 0%, transparent 70%)",
+            }}
           />
 
           <div className="relative z-10 mx-auto max-w-[740px]">
-            <h2 className="text-balance text-[28px] font-normal leading-[1.12] tracking-[-0.03em] text-[#F4F8FF] sm:text-[38px] lg:text-[42px]">
+            <h2 className="text-balance text-[28px] font-normal leading-[1.12] tracking-[-0.03em] text-td-ink sm:text-[38px] lg:text-[42px]">
               {heading}
             </h2>
-            <p className="mt-4 text-[15px] leading-[1.65] text-[#F4F8FF]/68 sm:text-[16.5px]">
+            <p className="mt-4 text-[15px] leading-[1.65] text-td-ink/68 sm:text-[16.5px]">
               {subtitle}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
               <Link
                 href={contactHref}
-                className="group relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-full bg-[#F4F8FF] px-6 text-[15px] font-medium text-[#070B13] shadow-[0_14px_34px_rgba(3,7,18,0.45)] transition-all duration-300 hover:shadow-[0_16px_40px_rgba(0,217,255,0.28)]"
+                className="group relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-full bg-td-ink px-6 text-[15px] font-medium text-td-btn-ink shadow-[0_14px_34px_rgba(3,7,18,0.28)] transition-all duration-300 hover:shadow-[0_16px_40px_rgba(var(--td-cyan-rgb),0.28)]"
               >
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 translate-y-full rounded-full bg-gradient-to-r from-[#00D9FF] via-[#00E6B8] to-[#00D9FF] opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+                  className="pointer-events-none absolute inset-0 translate-y-full rounded-full bg-gradient-to-r from-td-cyan via-td-aqua to-td-cyan opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
                 />
-                <span className="relative z-10 flex items-center gap-2">
+                <span className="relative z-10 flex items-center gap-2 transition-colors group-hover:text-td-btn-ink">
                   <span>Start a Project</span>
                   <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </span>
@@ -56,15 +60,15 @@ export function InnerCtaBanner({
 
               <a
                 href={FOOTER_BRAND.emailHref}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[#F4F8FF]/14 bg-[#0B1220] px-5 text-[14.5px] font-medium text-[#F4F8FF] transition-colors duration-200 hover:border-[#00D9FF]/45 hover:text-[#00D9FF]"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-td-ink/14 bg-td-panel px-5 text-[14.5px] font-medium text-td-ink transition-colors duration-200 hover:border-td-cyan/45 hover:text-td-cyan"
               >
-                <Mail className="size-4 text-[#00D9FF]" aria-hidden="true" />
+                <Mail className="size-4 text-td-cyan" aria-hidden="true" />
                 <span>{FOOTER_BRAND.email}</span>
               </a>
 
               <a
                 href={FOOTER_BRAND.phoneHref}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[#F4F8FF]/14 bg-[#0B1220] px-5 text-[14.5px] font-medium text-[#00E6B8] transition-colors duration-200 hover:border-[#00E6B8]/45"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-td-ink/14 bg-td-panel px-5 text-[14.5px] font-medium text-td-aqua transition-colors duration-200 hover:border-td-aqua/45"
               >
                 <Phone className="size-4" aria-hidden="true" />
                 <span>{FOOTER_BRAND.phone}</span>

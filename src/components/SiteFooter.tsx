@@ -77,7 +77,7 @@ export function SiteFooter() {
   return (
     <footer
       id="site-footer"
-      className="relative z-10 overflow-hidden bg-[#070B13] pt-16 text-[#F4F8FF] sm:pt-20"
+      className="relative z-10 overflow-hidden bg-td-bg pt-16 text-td-ink sm:pt-20"
     >
       <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
         {/* Upper Brand Column + 4-Column Link Directory */}
@@ -86,20 +86,20 @@ export function SiteFooter() {
             <Link
               href="/"
               onClick={(e) => handleAnchorClick(e, "/")}
-              className="inline-flex items-center gap-2.5 rounded-full pr-2 text-[17px] leading-none font-medium tracking-[-0.03em] text-[#F4F8FF] transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00D9FF]"
+              className="td-logo-frame inline-flex items-center gap-2.5 rounded-full pr-2 text-[17px] leading-none font-medium tracking-[-0.03em] text-td-ink transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-td-cyan"
             >
               <FooterBrandMark />
               <span>{FOOTER_BRAND.name}</span>
             </Link>
 
-            <p className="mt-5 max-w-[265px] text-[15px] leading-relaxed text-[#F4F8FF]/58">
+            <p className="mt-5 max-w-[265px] text-[15px] leading-relaxed text-td-ink/60">
               {FOOTER_BRAND.description}
             </p>
 
             <div className="mt-5 flex flex-wrap gap-2">
               <a
                 href={FOOTER_BRAND.phoneHref}
-                className="inline-flex items-center gap-2 rounded-full border border-[#F4F8FF]/[0.08] bg-[#0B1220] px-3.5 py-1.5 text-[13px] font-medium text-[#00E6B8] transition-colors duration-200 hover:border-[#00E6B8]/40 hover:bg-[#101A2C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E6B8]"
+                className="inline-flex items-center gap-2 rounded-full border border-td-ink/[0.1] bg-td-panel px-3.5 py-1.5 text-[13px] font-medium text-td-aqua transition-colors duration-200 hover:border-td-aqua/45 hover:bg-td-navy-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-td-aqua"
               >
                 <Phone className="size-3.5 shrink-0" strokeWidth={1.7} aria-hidden="true" />
                 <span>{FOOTER_BRAND.phone}</span>
@@ -107,7 +107,7 @@ export function SiteFooter() {
 
               <a
                 href={FOOTER_BRAND.emailHref}
-                className="inline-flex items-center gap-2 rounded-full border border-[#F4F8FF]/[0.08] bg-[#0B1220] px-3.5 py-1.5 text-[13px] font-medium text-[#00D9FF] transition-colors duration-200 hover:border-[#00D9FF]/40 hover:bg-[#101A2C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D9FF]"
+                className="inline-flex items-center gap-2 rounded-full border border-td-ink/[0.1] bg-td-panel px-3.5 py-1.5 text-[13px] font-medium text-td-cyan transition-colors duration-200 hover:border-td-cyan/45 hover:bg-td-navy-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-td-cyan"
               >
                 <Mail className="size-3.5 shrink-0" strokeWidth={1.7} aria-hidden="true" />
                 <span>{FOOTER_BRAND.email}</span>
@@ -121,11 +121,11 @@ export function SiteFooter() {
           >
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title}>
-                <p className="text-sm font-medium text-[#F4F8FF]">{col.title}</p>
+                <p className="text-sm font-medium text-td-ink">{col.title}</p>
                 <ul className="mt-4 flex flex-col gap-3">
                   {col.links.map((item) => {
                     const isInternalRoute = item.href.startsWith("/");
-                    const linkClass = `rounded-sm text-[13px] text-[#F4F8FF]/58 transition-colors duration-200 hover:text-[#F4F8FF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00D9FF] sm:text-[15px] ${
+                    const linkClass = `rounded-sm text-[13px] text-td-ink/60 transition-colors duration-200 hover:text-td-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-td-cyan sm:text-[15px] ${
                       item.label.includes("@") || item.label.startsWith("+")
                         ? "whitespace-nowrap"
                         : ""
@@ -162,8 +162,8 @@ export function SiteFooter() {
         </div>
 
         {/* Legal Row + Action Buttons */}
-        <div className="mt-16 flex flex-col-reverse gap-6 border-t border-[#F4F8FF]/[0.06] pt-8 sm:mt-20 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-[#F4F8FF]/50">{FOOTER_BRAND.copyright}</p>
+        <div className="mt-16 flex flex-col-reverse gap-6 border-t border-td-ink/[0.08] pt-8 sm:mt-20 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-td-ink/50">{FOOTER_BRAND.copyright}</p>
 
           <div className="flex items-center gap-2">
             <a
@@ -171,21 +171,21 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Techno Dorbit on Instagram"
-              className="flex size-10 items-center justify-center rounded-full border border-[#F4F8FF]/[0.08] bg-[#0B1220] text-[#F4F8FF]/68 transition-colors duration-200 hover:border-[#00D9FF]/35 hover:text-[#00D9FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D9FF]"
+              className="flex size-10 items-center justify-center rounded-full border border-td-ink/[0.1] bg-td-panel text-td-ink/68 transition-colors duration-200 hover:border-td-cyan/45 hover:text-td-cyan focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-td-cyan"
             >
               <InstagramGlyph className="size-4" />
             </a>
             <a
               href={FOOTER_BRAND.phoneHref}
               aria-label="Call Techno Dorbit"
-              className="flex size-10 items-center justify-center rounded-full border border-[#F4F8FF]/[0.08] bg-[#0B1220] text-[#F4F8FF]/68 transition-colors duration-200 hover:border-[#00E6B8]/35 hover:text-[#00E6B8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E6B8]"
+              className="flex size-10 items-center justify-center rounded-full border border-td-ink/[0.1] bg-td-panel text-td-ink/68 transition-colors duration-200 hover:border-td-aqua/45 hover:text-td-aqua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-td-aqua"
             >
               <Phone className="size-4" strokeWidth={1.6} aria-hidden="true" />
             </a>
             <a
               href={FOOTER_BRAND.emailHref}
               aria-label="Email Techno Dorbit"
-              className="flex size-10 items-center justify-center rounded-full border border-[#F4F8FF]/[0.08] bg-[#0B1220] text-[#F4F8FF]/68 transition-colors duration-200 hover:border-[#00D9FF]/35 hover:text-[#00D9FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D9FF]"
+              className="flex size-10 items-center justify-center rounded-full border border-td-ink/[0.1] bg-td-panel text-td-ink/68 transition-colors duration-200 hover:border-td-cyan/45 hover:text-td-cyan focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-td-cyan"
             >
               <Mail className="size-4" strokeWidth={1.6} aria-hidden="true" />
             </a>
@@ -193,7 +193,7 @@ export function SiteFooter() {
               href="#top"
               onClick={(e) => handleAnchorClick(e, "#top")}
               aria-label="Back to top"
-              className="flex size-10 items-center justify-center rounded-full border border-[#F4F8FF]/[0.08] bg-[#0B1220] text-[#F4F8FF]/68 transition-colors duration-200 hover:border-[#00D9FF]/35 hover:text-[#00D9FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D9FF]"
+              className="flex size-10 items-center justify-center rounded-full border border-td-ink/[0.1] bg-td-panel text-td-ink/68 transition-colors duration-200 hover:border-td-cyan/45 hover:text-td-cyan focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-td-cyan"
             >
               <ArrowUp className="size-4" strokeWidth={1.6} aria-hidden="true" />
             </a>
@@ -204,7 +204,7 @@ export function SiteFooter() {
       {/* Monumental Gradient Brand Wordmark */}
       <p
         aria-hidden="true"
-        className="mt-10 -mb-[0.18em] bg-gradient-to-b from-[#F4F8FF]/[0.13] to-[#F4F8FF]/0 bg-clip-text text-center text-[clamp(3.3rem,13.4vw,12.5rem)] leading-[0.82] font-medium tracking-[-0.06em] whitespace-nowrap text-transparent select-none sm:mt-14"
+        className="mt-10 -mb-[0.18em] bg-gradient-to-b from-td-ink/[0.13] to-td-ink/0 bg-clip-text text-center text-[clamp(3.3rem,13.4vw,12.5rem)] leading-[0.82] font-medium tracking-[-0.06em] whitespace-nowrap text-transparent select-none sm:mt-14"
       >
         {FOOTER_BRAND.name}
       </p>

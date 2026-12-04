@@ -83,30 +83,34 @@ function AssuranceTiltCard({
           ref={cardRef}
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
-          className="relative flex h-full flex-col overflow-hidden rounded-[28px] border border-[#F4F8FF]/[0.08] bg-[#0B1220] p-7 [transform:rotateX(var(--tilt-x,0deg))_rotateY(var(--tilt-y,0deg))] shadow-[0_24px_60px_-28px_rgba(2,6,14,0.85)] transition-[transform,border-color] duration-300 ease-out will-change-transform hover:border-[#00D9FF]/30"
+          className="relative flex h-full flex-col overflow-hidden rounded-[28px] border border-td-ink/[0.1] bg-td-panel p-7 [transform:rotateX(var(--tilt-x,0deg))_rotateY(var(--tilt-y,0deg))] shadow-[var(--td-card-shadow)] transition-[transform,border-color] duration-300 ease-out will-change-transform hover:border-td-cyan/35"
         >
-          {/* Top hairline gleam matching reference obsidian bento cards */}
+          {/* Top hairline gleam matching active theme cards */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#00D9FF]/70 to-transparent"
+            className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-td-cyan/70 to-transparent"
           />
 
-          <span className="flex size-12 items-center justify-center rounded-full bg-[#00E6B8]/12 text-[#00E6B8] ring-1 ring-[#00D9FF]/20">
+          <span className="flex size-12 items-center justify-center rounded-full bg-td-aqua/12 text-td-aqua ring-1 ring-td-cyan/25">
             <PillarIcon id={pillar.icon} />
           </span>
 
-          <h3 className="mt-14 text-[20px] leading-tight font-medium tracking-[-0.02em] text-[#F4F8FF] lg:mt-20">
+          <h3 className="mt-14 text-[20px] leading-tight font-medium tracking-[-0.02em] text-td-ink lg:mt-20">
             {pillar.title}
           </h3>
-          <p className="mt-2.5 text-[15px] leading-[1.6] text-[#F4F8FF]/62">
+          <p className="mt-2.5 text-[15px] leading-[1.6] text-td-ink/66">
             {pillar.description}
           </p>
 
           {/* Radial pointer-tracked glare highlight */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300 [background:radial-gradient(360px_circle_at_var(--glare-x,50%)_var(--glare-y,50%),rgba(0,217,255,0.12),transparent_62%)]"
-            style={{ opacity: "var(--glare, 0)" }}
+            className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300"
+            style={{
+              opacity: "var(--glare, 0)",
+              background:
+                "radial-gradient(360px circle at var(--glare-x,50%) var(--glare-y,50%), rgba(var(--td-cyan-rgb), 0.12), transparent 62%)",
+            }}
           />
         </div>
       </div>
@@ -185,7 +189,7 @@ export function EngineeringAssurance() {
       id="privacy"
       ref={sectionRef}
       aria-labelledby="assurance-title"
-      className="relative scroll-mt-24 bg-[#070B13] pb-24 text-[#F4F8FF] sm:pb-36"
+      className="relative scroll-mt-24 bg-td-bg pb-24 text-td-ink sm:pb-36"
     >
       <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-x-16">
@@ -193,7 +197,7 @@ export function EngineeringAssurance() {
             <h2
               id="assurance-title"
               ref={headingRef}
-              className="max-w-[18ch] text-[34px] font-normal leading-[1.06] tracking-[-0.04em] text-[#F4F8FF] sm:text-[44px] lg:text-[clamp(46px,4.1vw,58px)]"
+              className="max-w-[18ch] text-[34px] font-normal leading-[1.06] tracking-[-0.04em] text-td-ink sm:text-[44px] lg:text-[clamp(46px,4.1vw,58px)]"
             >
               {ASSURANCE_COPY.heading}
             </h2>
@@ -201,7 +205,7 @@ export function EngineeringAssurance() {
           <div>
             <p
               ref={copyRef}
-              className="max-w-[490px] text-[17px] leading-[1.62] text-[#F4F8FF]/62 lg:pb-1.5"
+              className="max-w-[490px] text-[17px] leading-[1.62] text-td-ink/66 lg:pb-1.5"
             >
               {ASSURANCE_COPY.description}
             </p>

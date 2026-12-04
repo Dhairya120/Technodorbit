@@ -104,23 +104,23 @@ export function ContactConsultationForm() {
     <form
       onSubmit={handleOpenEmail}
       noValidate
-      className="relative overflow-hidden rounded-[26px] border border-[#00D9FF]/20 bg-[#0B1220] p-6 shadow-[0_24px_60px_rgba(3,7,18,0.75)] sm:p-8"
+      className="relative overflow-hidden rounded-[26px] border border-td-cyan/24 bg-td-panel p-6 shadow-[var(--td-card-shadow)] sm:p-8"
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#00D9FF]/55 to-transparent"
+        className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-td-cyan/55 to-transparent"
       />
 
-      <h2 className="text-[22px] font-medium tracking-[-0.02em] text-[#F4F8FF] sm:text-[26px]">
+      <h2 className="text-[22px] font-medium tracking-[-0.02em] text-td-ink sm:text-[26px]">
         Share your project brief
       </h2>
-      <p className="mt-1.5 text-[14px] leading-[1.6] text-[#F4F8FF]/62">
+      <p className="mt-1.5 text-[14px] leading-[1.6] text-td-ink/64">
         Select the services you need and send directly via Email or WhatsApp.
       </p>
 
       {/* Services multi-select chips */}
       <div className="mt-6">
-        <label className="block text-[13px] font-medium text-[#F4F8FF]/84">
+        <label className="block text-[13px] font-medium text-td-ink/84">
           Services you are looking for
         </label>
         <div className="mt-2.5 flex flex-wrap gap-2">
@@ -134,8 +134,8 @@ export function ContactConsultationForm() {
                 onClick={() => toggleService(service.name)}
                 className={`cursor-pointer rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition-all duration-200 ${
                   active
-                    ? "border border-[#00D9FF]/60 bg-[#00D9FF]/15 text-[#00D9FF]"
-                    : "border border-[#F4F8FF]/12 bg-[#070B13] text-[#F4F8FF]/70 hover:border-[#F4F8FF]/30 hover:text-[#F4F8FF]"
+                    ? "border border-td-cyan/60 bg-td-cyan/15 text-td-cyan"
+                    : "border border-td-ink/12 bg-td-bg text-td-ink/72 hover:border-td-ink/30 hover:text-td-ink"
                 }`}
               >
                 {service.shortName}
@@ -147,10 +147,10 @@ export function ContactConsultationForm() {
 
       {/* Location selector */}
       <div className="mt-5">
-        <label className="block text-[13px] font-medium text-[#F4F8FF]/84">
+        <label className="block text-[13px] font-medium text-td-ink/84">
           Business region
         </label>
-        <div className="mt-2 inline-flex rounded-full border border-[#F4F8FF]/12 bg-[#070B13] p-1">
+        <div className="mt-2 inline-flex rounded-full border border-td-ink/12 bg-td-bg p-1">
           {(["India", "International"] as const).map((loc) => {
             const active = region === loc;
             return (
@@ -160,8 +160,8 @@ export function ContactConsultationForm() {
                 onClick={() => setRegion(loc)}
                 className={`cursor-pointer rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors duration-200 ${
                   active
-                    ? "bg-[#F4F8FF] text-[#070B13]"
-                    : "text-[#F4F8FF]/65 hover:text-[#F4F8FF]"
+                    ? "bg-td-ink text-td-btn-ink"
+                    : "text-td-ink/65 hover:text-td-ink"
                 }`}
               >
                 {loc}
@@ -176,7 +176,7 @@ export function ContactConsultationForm() {
         <div>
           <label
             htmlFor="contact-name"
-            className="block text-[13px] font-medium text-[#F4F8FF]/84"
+            className="block text-[13px] font-medium text-td-ink/84"
           >
             Your Name *
           </label>
@@ -186,14 +186,14 @@ export function ContactConsultationForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g. Aarav Patel"
-            className="mt-1.5 h-11 w-full rounded-xl border border-[#F4F8FF]/12 bg-[#070B13] px-3.5 text-[14.5px] text-[#F4F8FF] placeholder:text-[#F4F8FF]/35 focus:border-[#00D9FF] focus:outline-none"
+            className="mt-1.5 h-11 w-full rounded-xl border border-td-ink/12 bg-td-bg px-3.5 text-[14.5px] text-td-ink placeholder:text-td-ink/40 focus:border-td-cyan focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="contact-company"
-            className="block text-[13px] font-medium text-[#F4F8FF]/84"
+            className="block text-[13px] font-medium text-td-ink/84"
           >
             Business / Company Name
           </label>
@@ -203,14 +203,14 @@ export function ContactConsultationForm() {
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             placeholder="Optional"
-            className="mt-1.5 h-11 w-full rounded-xl border border-[#F4F8FF]/12 bg-[#070B13] px-3.5 text-[14.5px] text-[#F4F8FF] placeholder:text-[#F4F8FF]/35 focus:border-[#00D9FF] focus:outline-none"
+            className="mt-1.5 h-11 w-full rounded-xl border border-td-ink/12 bg-td-bg px-3.5 text-[14.5px] text-td-ink placeholder:text-td-ink/40 focus:border-td-cyan focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="contact-email"
-            className="block text-[13px] font-medium text-[#F4F8FF]/84"
+            className="block text-[13px] font-medium text-td-ink/84"
           >
             Email Address
           </label>
@@ -220,14 +220,14 @@ export function ContactConsultationForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@company.com"
-            className="mt-1.5 h-11 w-full rounded-xl border border-[#F4F8FF]/12 bg-[#070B13] px-3.5 text-[14.5px] text-[#F4F8FF] placeholder:text-[#F4F8FF]/35 focus:border-[#00D9FF] focus:outline-none"
+            className="mt-1.5 h-11 w-full rounded-xl border border-td-ink/12 bg-td-bg px-3.5 text-[14.5px] text-td-ink placeholder:text-td-ink/40 focus:border-td-cyan focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="contact-phone"
-            className="block text-[13px] font-medium text-[#F4F8FF]/84"
+            className="block text-[13px] font-medium text-td-ink/84"
           >
             Phone / WhatsApp Number
           </label>
@@ -237,7 +237,7 @@ export function ContactConsultationForm() {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+91 ..."
-            className="mt-1.5 h-11 w-full rounded-xl border border-[#F4F8FF]/12 bg-[#070B13] px-3.5 text-[14.5px] text-[#F4F8FF] placeholder:text-[#F4F8FF]/35 focus:border-[#00D9FF] focus:outline-none"
+            className="mt-1.5 h-11 w-full rounded-xl border border-td-ink/12 bg-td-bg px-3.5 text-[14.5px] text-td-ink placeholder:text-td-ink/40 focus:border-td-cyan focus:outline-none"
           />
         </div>
       </div>
@@ -245,7 +245,7 @@ export function ContactConsultationForm() {
       <div className="mt-4">
         <label
           htmlFor="contact-details"
-          className="block text-[13px] font-medium text-[#F4F8FF]/84"
+          className="block text-[13px] font-medium text-td-ink/84"
         >
           Project Details &amp; Goals
         </label>
@@ -255,14 +255,14 @@ export function ContactConsultationForm() {
           value={details}
           onChange={(e) => setDetails(e.target.value)}
           placeholder="Tell us briefly what you want to build, redesign or promote..."
-          className="mt-1.5 w-full rounded-xl border border-[#F4F8FF]/12 bg-[#070B13] p-3.5 text-[14.5px] leading-[1.6] text-[#F4F8FF] placeholder:text-[#F4F8FF]/35 focus:border-[#00D9FF] focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-td-ink/12 bg-td-bg p-3.5 text-[14.5px] leading-[1.6] text-td-ink placeholder:text-td-ink/40 focus:border-td-cyan focus:outline-none"
         />
       </div>
 
       {errorMsg && (
         <p
           role="alert"
-          className="mt-4 rounded-xl border border-amber-400/35 bg-amber-500/10 px-4 py-2.5 text-[13.5px] text-amber-200"
+          className="mt-4 rounded-xl border border-amber-500/40 bg-amber-500/15 px-4 py-2.5 text-[13.5px] text-amber-600 dark:text-amber-200"
         >
           {errorMsg}
         </p>
@@ -272,7 +272,7 @@ export function ContactConsultationForm() {
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <button
           type="submit"
-          className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F4F8FF] px-6 text-[14.5px] font-medium text-[#070B13] shadow-[0_12px_30px_rgba(3,7,18,0.45)] transition-colors duration-200 hover:bg-[#00D9FF]"
+          className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-td-ink px-6 text-[14.5px] font-medium text-td-btn-ink shadow-[0_12px_30px_rgba(3,7,18,0.22)] transition-colors duration-200 hover:bg-td-cyan hover:text-td-btn-ink"
         >
           <Mail className="size-4" aria-hidden="true" />
           <span>Send via Email App</span>
@@ -281,7 +281,7 @@ export function ContactConsultationForm() {
         <button
           type="button"
           onClick={handleOpenWhatsApp}
-          className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#00E6B8]/40 bg-[#00E6B8]/10 px-5 text-[14.5px] font-medium text-[#00E6B8] transition-colors duration-200 hover:bg-[#00E6B8]/20"
+          className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-td-aqua/45 bg-td-aqua/10 px-5 text-[14.5px] font-medium text-td-aqua transition-colors duration-200 hover:bg-td-aqua/20"
         >
           <MessageSquare className="size-4" aria-hidden="true" />
           <span>Send on WhatsApp</span>
@@ -290,12 +290,12 @@ export function ContactConsultationForm() {
         <button
           type="button"
           onClick={handleCopyBrief}
-          className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#F4F8FF]/14 bg-[#070B13] px-4.5 text-[13.5px] font-medium text-[#F4F8FF]/82 transition-colors duration-200 hover:border-[#00D9FF]/40 hover:text-[#F4F8FF]"
+          className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-td-ink/14 bg-td-bg px-4.5 text-[13.5px] font-medium text-td-ink/84 transition-colors duration-200 hover:border-td-cyan/45 hover:text-td-ink"
         >
           {copied ? (
             <>
-              <Check className="size-4 text-[#00E6B8]" aria-hidden="true" />
-              <span className="text-[#00E6B8]">Brief Copied</span>
+              <Check className="size-4 text-td-aqua" aria-hidden="true" />
+              <span className="text-td-aqua">Brief Copied</span>
             </>
           ) : (
             <>

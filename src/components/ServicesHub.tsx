@@ -76,8 +76,8 @@ function CircuitTraceSvg({
             x2={trace.grad.x2}
             y2={trace.grad.y2}
           >
-            <stop offset="0" stopColor="#00E6B8" stopOpacity="0.24" />
-            <stop offset="1" stopColor="#00D9FF" stopOpacity="0.88" />
+            <stop offset="0" stopColor="var(--td-aqua)" stopOpacity="0.24" />
+            <stop offset="1" stopColor="var(--td-cyan)" stopOpacity="0.88" />
           </linearGradient>
         ))}
       </defs>
@@ -100,7 +100,7 @@ function CircuitTraceSvg({
           <path
             d={trace.d}
             strokeWidth={1.8}
-            stroke="#00D9FF"
+            stroke="var(--td-cyan)"
             className={`transition-opacity duration-300 ${
               activeBranch === idx ? "opacity-100" : "opacity-0"
             }`}
@@ -115,7 +115,7 @@ function CircuitTraceSvg({
                 strokeDasharray={`${layer.dash} 3`}
                 strokeWidth={layer.width}
                 strokeLinecap="round"
-                stroke="#00D9FF"
+                stroke="var(--td-cyan)"
                 opacity={layer.opacity}
                 style={
                   {
@@ -176,10 +176,10 @@ function ServiceNodeTile({
         onClick={onActivate}
         aria-label={`${node.name}: ${node.tagline}`}
         aria-pressed={!showLabel ? isHighlighted : undefined}
-        className={`relative flex cursor-pointer items-center justify-center border bg-[#0B1220] shadow-[0_18px_36px_-22px_rgba(0,0,0,0.75)] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] ${
+        className={`relative flex cursor-pointer items-center justify-center border bg-td-panel shadow-[var(--td-card-shadow)] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-td-cyan ${
           isHighlighted
-            ? "border-[#00D9FF]/75 shadow-[0_0_28px_rgba(0,217,255,0.28)]"
-            : "border-[#F4F8FF]/[0.09] group-hover:border-[#00D9FF]/60"
+            ? "border-td-cyan/75 shadow-[0_0_28px_rgba(var(--td-cyan-rgb),0.28)]"
+            : "border-td-ink/[0.1] group-hover:border-td-cyan/60"
         }`}
         style={{
           width: `calc(var(--u) * ${tileU})`,
@@ -189,12 +189,12 @@ function ServiceNodeTile({
       >
         <span
           aria-hidden="true"
-          className="absolute inset-0 rounded-[inherit] bg-gradient-to-b from-[#F4F8FF]/[0.07] to-transparent"
+          className="absolute inset-0 rounded-[inherit] bg-gradient-to-b from-td-ink/[0.06] to-transparent"
         />
         {/* Periodic glowing box flash matching signal arrival */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-px rounded-[inherit] border border-[#00D9FF]/80 shadow-[0_0_26px_-6px_rgba(0,217,255,0.85)]"
+          className="pointer-events-none absolute -inset-px rounded-[inherit] border border-td-cyan/80 shadow-[0_0_26px_-6px_rgba(var(--td-cyan-rgb),0.85)]"
           style={{
             animation:
               revealed && !reducedMotion
@@ -218,8 +218,8 @@ function ServiceNodeTile({
         <span
           className={`pointer-events-none absolute top-full left-1/2 mt-2.5 -translate-x-1/2 whitespace-nowrap text-[12px] leading-none transition-colors duration-300 ${
             isHighlighted
-              ? "text-[#F4F8FF]"
-              : "text-[#F4F8FF]/55 group-hover:text-[#F4F8FF]"
+              ? "text-td-ink"
+              : "text-td-ink/60 group-hover:text-td-ink"
           }`}
         >
           {node.name}
@@ -259,7 +259,7 @@ function CenterHubNode({
       >
         <span
           aria-hidden="true"
-          className="absolute border border-[#00D9FF]"
+          className="absolute border border-td-cyan"
           style={{
             inset: "calc(var(--u) * -16)",
             borderRadius: "calc(var(--u) * 46)",
@@ -268,7 +268,7 @@ function CenterHubNode({
         />
         <span
           aria-hidden="true"
-          className="absolute border border-[#00D9FF]"
+          className="absolute border border-td-cyan"
           style={{
             inset: "calc(var(--u) * -32)",
             borderRadius: "calc(var(--u) * 62)",
@@ -278,7 +278,7 @@ function CenterHubNode({
         {revealed && !reducedMotion && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute border border-[#00D9FF]"
+            className="pointer-events-none absolute border border-td-cyan"
             style={{
               animation:
                 "td-ripple 4.4s cubic-bezier(0.2, 0.6, 0.3, 1) 3.7s infinite both",
@@ -286,16 +286,20 @@ function CenterHubNode({
           />
         )}
         <span
-          className="relative flex size-full items-center justify-center overflow-hidden border border-[#00D9FF]/45 bg-[#070B13] shadow-[0_0_70px_-16px_rgba(0,217,255,0.68)]"
+          className="relative flex size-full items-center justify-center overflow-hidden border border-td-cyan/45 bg-[#070B13] shadow-[0_0_70px_-16px_rgba(var(--td-cyan-rgb),0.55)]"
           style={{ borderRadius: `calc(var(--u) * 30)` }}
         >
           <span
             aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(circle_at_50%_125%,rgba(0,230,184,0.38),transparent_72%)]"
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(circle at 50% 125%, rgba(var(--td-aqua-rgb), 0.38), transparent 72%)",
+            }}
           />
           <span
             aria-hidden="true"
-            className="absolute inset-x-[22%] top-0 h-px bg-gradient-to-r from-transparent via-[#00D9FF] to-transparent"
+            className="absolute inset-x-[22%] top-0 h-px bg-gradient-to-r from-transparent via-td-cyan to-transparent"
           />
           <img
             src="/logo.png"
@@ -315,8 +319,8 @@ function CenterHubNode({
           aria-hidden="true"
           className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full transition-colors duration-300 ${
             activeBranch === pIdx
-              ? "bg-[#F4F8FF] shadow-[0_0_12px_#00D9FF]"
-              : "bg-[#00D9FF]"
+              ? "bg-td-ink shadow-[0_0_12px_var(--td-cyan)]"
+              : "bg-td-cyan"
           }`}
           style={{
             left: pin.left,
@@ -328,7 +332,7 @@ function CenterHubNode({
           {revealed && !reducedMotion && (
             <span
               aria-hidden="true"
-              className="absolute -inset-[70%] rounded-full bg-[#00D9FF]/65 blur-[3px]"
+              className="absolute -inset-[70%] rounded-full bg-td-cyan/65 blur-[3px]"
               style={{
                 animation: `td-flash ${pin.pulseDurationSec}s linear ${pin.flashDelaySec}s infinite both`,
               }}
@@ -448,7 +452,7 @@ export function ServicesHub() {
       id="integrations"
       ref={sectionRef}
       aria-labelledby="services-hub-title"
-      className="relative scroll-mt-24 bg-[#070B13] pt-16 pb-24 text-[#F4F8FF] sm:pt-20 sm:pb-36"
+      className="relative scroll-mt-24 bg-td-bg pt-16 pb-24 text-td-ink sm:pt-20 sm:pb-36"
     >
       <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
         {/* Two-Column Editorial Heading & Summary */}
@@ -457,7 +461,7 @@ export function ServicesHub() {
             <h2
               id="services-hub-title"
               ref={headingRef}
-              className="max-w-[17ch] text-[34px] font-normal leading-[1.06] tracking-[-0.04em] text-[#F4F8FF] sm:text-[44px] lg:text-[clamp(48px,4.2vw,60px)]"
+              className="max-w-[17ch] text-[34px] font-normal leading-[1.06] tracking-[-0.04em] text-td-ink sm:text-[44px] lg:text-[clamp(48px,4.2vw,60px)]"
             >
               {SERVICES_HUB_COPY.heading}
             </h2>
@@ -465,7 +469,7 @@ export function ServicesHub() {
           <div>
             <p
               ref={copyRef}
-              className="max-w-[490px] text-[17px] leading-[1.62] text-[#F4F8FF]/62 lg:pb-1.5"
+              className="max-w-[490px] text-[17px] leading-[1.62] text-td-ink/66 lg:pb-1.5"
             >
               {SERVICES_HUB_COPY.description}
             </p>
@@ -572,23 +576,23 @@ export function ServicesHub() {
             </div>
 
             {/* Active Mobile Service Readout Card (shows name & description on tap without cluttering circuit diagram) */}
-            <div className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-[#F4F8FF]/10 bg-[#0D1627]/85 px-4 py-3 text-left">
+            <div className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-td-ink/12 bg-td-panel/90 px-4 py-3 text-left shadow-[var(--td-card-shadow)]">
               <div className="flex min-w-0 items-center gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#00D9FF]/30 bg-[#070B13] p-1.5">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-td-cyan/30 bg-td-bg p-1.5">
                   <ServiceLogoMark id={activeService.id} className="size-full" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[14px] font-medium text-[#F4F8FF]">
+                  <p className="text-[14px] font-medium text-td-ink">
                     {activeService.name}
                   </p>
-                  <p className="truncate text-[12px] text-[#F4F8FF]/62">
+                  <p className="truncate text-[12px] text-td-ink/64">
                     {activeService.tagline}
                   </p>
                 </div>
               </div>
               <Link
                 href={`/services/${SERVICE_HUB_NODE_SLUGS[activeService.id]}`}
-                className="shrink-0 text-[12px] font-medium text-[#00D9FF] hover:text-[#00E6B8]"
+                className="shrink-0 text-[12px] font-medium text-td-cyan hover:text-td-aqua"
               >
                 Details &rarr;
               </Link>
@@ -597,14 +601,14 @@ export function ServicesHub() {
         </div>
 
         {/* Desktop Interactive Caption Bar (subtle selected service tagline above CTA) */}
-        <p className="mt-8 hidden text-center text-[13px] text-[#F4F8FF]/55 md:block">
-          <span className="font-medium text-[#00D9FF]">
+        <p className="mt-8 hidden text-center text-[13px] text-td-ink/60 md:block">
+          <span className="font-medium text-td-cyan">
             {activeService.name}
           </span>{" "}
           — {activeService.tagline}{" "}
           <Link
             href={`/services/${SERVICE_HUB_NODE_SLUGS[activeService.id]}`}
-            className="ml-1.5 font-medium text-[#00E6B8] underline underline-offset-4 transition-colors hover:text-[#00D9FF]"
+            className="ml-1.5 font-medium text-td-aqua underline underline-offset-4 transition-colors hover:text-td-cyan"
           >
             View service details &rarr;
           </Link>
@@ -614,13 +618,13 @@ export function ServicesHub() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 sm:mt-10">
           <Link
             href="/contact"
-            className="group relative inline-flex h-12 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full bg-[#F4F8FF] px-6 text-[15px] leading-none font-medium whitespace-nowrap text-[#070B13] shadow-[0_14px_34px_rgba(3,7,18,0.45)] transition-all duration-300 hover:shadow-[0_16px_40px_rgba(0,217,255,0.28)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
+            className="group relative inline-flex h-12 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full bg-td-ink px-6 text-[15px] leading-none font-medium whitespace-nowrap text-td-btn-ink shadow-[0_14px_34px_rgba(3,7,18,0.28)] transition-all duration-300 hover:shadow-[0_16px_40px_rgba(var(--td-cyan-rgb),0.28)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-td-cyan"
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 translate-y-full rounded-full bg-gradient-to-r from-[#00D9FF] via-[#00E6B8] to-[#00D9FF] opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100"
+              className="pointer-events-none absolute inset-0 translate-y-full rounded-full bg-gradient-to-r from-td-cyan via-td-aqua to-td-cyan opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100"
             />
-            <span className="relative z-10 flex items-center gap-2">
+            <span className="relative z-10 flex items-center gap-2 transition-colors group-hover:text-td-btn-ink">
               <span>{SERVICES_HUB_COPY.ctaLabel}</span>
               <ArrowRight
                 className="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
@@ -632,7 +636,7 @@ export function ServicesHub() {
 
           <Link
             href="/services"
-            className="inline-flex h-12 shrink-0 items-center justify-center rounded-full border border-[#F4F8FF]/14 bg-[#0B1220] px-5 text-[14.5px] font-medium whitespace-nowrap text-[#F4F8FF]/86 transition-colors duration-200 hover:border-[#00D9FF]/45 hover:text-[#00D9FF]"
+            className="inline-flex h-12 shrink-0 items-center justify-center rounded-full border border-td-ink/14 bg-td-panel px-5 text-[14.5px] font-medium whitespace-nowrap text-td-ink/86 transition-colors duration-200 hover:border-td-cyan/45 hover:text-td-cyan"
           >
             Explore All 10 Services
           </Link>

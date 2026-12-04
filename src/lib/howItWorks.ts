@@ -38,9 +38,9 @@ export const PROCESS_STEPS: ProcessStepItem[] = [
 ];
 
 export const LAYER_INDEX_NODES = [
-  { left: "18%", top: "22%", tint: "#00D9FF" },
-  { left: "46%", top: "58%", tint: "#00E6B8" },
-  { left: "70%", top: "30%", tint: "#00D9FF" },
-  { left: "84%", top: "66%", tint: "#00E6B8" },
-  { left: "30%", top: "74%", tint: "#00D9FF" },
+  { left: "18%", top: "22%", tint: "var(--td-cyan)" },
+  { left: "46%", top: "58%", tint: "var(--td-aqua)" },
+  { left: "70%", top: "30%", tint: "var(--td-cyan)" },
+  { left: "84%", top: "66%", tint: "var(--td-aqua)" },
+  { left: "30%", top: "74%", tint: "var(--td-cyan)" },
 ] as const;

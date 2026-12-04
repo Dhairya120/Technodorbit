@@ -17,32 +17,32 @@ gsap.registerPlugin(ScrollTrigger);
 function accentBadgeClass(accent: TestimonialItem["accent"]) {
   switch (accent) {
     case "cyan":
-      return "border-[#00D9FF]/30 bg-[#00D9FF]/10 text-[#00D9FF]";
+      return "border-td-cyan/35 bg-td-cyan/10 text-td-cyan";
     case "aqua":
-      return "border-[#00E6B8]/30 bg-[#00E6B8]/10 text-[#00E6B8]";
+      return "border-td-aqua/35 bg-td-aqua/10 text-td-aqua";
     case "blue":
-      return "border-[#176BFF]/40 bg-[#176BFF]/14 text-[#78ADFF]";
+      return "border-td-orbit/40 bg-td-orbit/14 text-td-cyan";
   }
 }
 
 function avatarRingGradient(accent: TestimonialItem["accent"]) {
   switch (accent) {
     case "cyan":
-      return "from-[#00D9FF]/35 to-[#176BFF]/35 text-[#00D9FF] ring-[#00D9FF]/35";
+      return "from-td-cyan/35 to-td-orbit/35 text-td-cyan ring-td-cyan/35";
     case "aqua":
-      return "from-[#00E6B8]/35 to-[#00D9FF]/30 text-[#00E6B8] ring-[#00E6B8]/35";
+      return "from-td-aqua/35 to-td-cyan/30 text-td-aqua ring-td-aqua/35";
     case "blue":
-      return "from-[#176BFF]/40 to-[#00D9FF]/30 text-[#F4F8FF] ring-[#176BFF]/40";
+      return "from-td-orbit/40 to-td-cyan/30 text-td-ink ring-td-orbit/40";
   }
 }
 
 function TestimonialCard({ item }: { item: TestimonialItem }) {
   return (
-    <article className="relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-[#F4F8FF]/[0.08] bg-[#0B1220] p-6 shadow-[0_20px_48px_-24px_rgba(2,6,14,0.85)] transition-colors duration-300 hover:border-[#00D9FF]/35 sm:p-7">
-      {/* Subtle cyan top rim highlight matching obsidian Bento deck */}
+    <article className="relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-td-ink/[0.1] bg-td-panel p-6 shadow-[var(--td-card-shadow)] transition-colors duration-300 hover:border-td-cyan/40 sm:p-7">
+      {/* Subtle accent top rim highlight */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#00D9FF]/45 to-transparent"
+        className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-td-cyan/45 to-transparent"
       />
 
       <div>
@@ -56,19 +56,19 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
           </span>
           <span
             aria-hidden="true"
-            className="flex items-center gap-1.5 text-[11px] font-medium text-[#00E6B8]"
+            className="flex items-center gap-1.5 text-[11px] font-medium text-td-aqua"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-current opacity-90" />
             <span>Core Solution</span>
           </span>
         </div>
 
-        <p className="mt-5 text-[15px] leading-[1.65] font-normal text-[#F4F8FF]/88 sm:text-[15.5px]">
+        <p className="mt-5 text-[15px] leading-[1.65] font-normal text-td-ink/88 sm:text-[15.5px]">
           {item.quote}
         </p>
       </div>
 
-      <footer className="mt-6 flex items-center gap-3 border-t border-[#F4F8FF]/[0.06] pt-4">
+      <footer className="mt-6 flex items-center gap-3 border-t border-td-ink/[0.08] pt-4">
         <span
           aria-hidden="true"
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-[12px] font-semibold tracking-tight ring-1 ${avatarRingGradient(
@@ -78,10 +78,10 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
           {item.initials}
         </span>
         <div className="min-w-0">
-          <p className="truncate text-[14px] font-medium text-[#F4F8FF]">
+          <p className="truncate text-[14px] font-medium text-td-ink">
             {item.author}
           </p>
-          <p className="truncate text-[12.5px] text-[#F4F8FF]/55">
+          <p className="truncate text-[12.5px] text-td-ink/58">
             {item.role} &middot; {item.company}
           </p>
         </div>
@@ -227,7 +227,7 @@ export function TestimonialsSection() {
       id="customers"
       ref={sectionRef}
       aria-labelledby="testimonials-title"
-      className="relative scroll-mt-24 bg-[#070B13] pb-24 text-[#F4F8FF] sm:pb-36"
+      className="relative scroll-mt-24 bg-td-bg pb-24 text-td-ink sm:pb-36"
     >
       <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
         {/* Two-Column Editorial Header */}
@@ -236,7 +236,7 @@ export function TestimonialsSection() {
             <h2
               id="testimonials-title"
               ref={headingRef}
-              className="max-w-[18ch] text-[34px] font-normal leading-[1.06] tracking-[-0.04em] text-[#F4F8FF] sm:text-[44px] lg:text-[clamp(46px,4.1vw,58px)]"
+              className="max-w-[18ch] text-[34px] font-normal leading-[1.06] tracking-[-0.04em] text-td-ink sm:text-[44px] lg:text-[clamp(46px,4.1vw,58px)]"
             >
               {TESTIMONIALS_COPY.heading}
             </h2>
@@ -244,7 +244,7 @@ export function TestimonialsSection() {
           <div>
             <p
               ref={copyRef}
-              className="max-w-[490px] text-[17px] leading-[1.62] text-[#F4F8FF]/62 lg:pb-1.5"
+              className="max-w-[490px] text-[17px] leading-[1.62] text-td-ink/66 lg:pb-1.5"
             >
               {TESTIMONIALS_COPY.description}
             </p>

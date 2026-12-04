@@ -12,10 +12,10 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 export default function HomePage() {
   return (
-    <main id="top" className="relative min-h-screen bg-[#070B13] text-[#F4F8FF]">
+    <main id="top" className="relative min-h-screen bg-td-bg text-td-ink">
       <Navbar />
       <HeroSection />
-      <div className="relative z-10 overflow-x-clip bg-[#070B13]">
+      <div className="relative z-10 overflow-x-clip bg-td-bg">
         <LogoMarquee />
         <FeatureShowcase />
         <HowItWorks />

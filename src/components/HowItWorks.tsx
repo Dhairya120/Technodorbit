@@ -17,10 +17,10 @@ gsap.registerPlugin(ScrollTrigger);
 const DESKTOP_STEP_SCROLL_TARGETS = [0.06, 0.48, 0.88] as const;
 
 function layerCardSurfaceClass(isActive: boolean) {
-  return `absolute inset-0 rounded-[26px] border bg-[#0A111F]/92 p-5 backdrop-blur-md transition-[border-color,box-shadow] duration-700 sm:rounded-[30px] sm:p-6 ${
+  return `absolute inset-0 rounded-[26px] border bg-td-panel/94 p-5 backdrop-blur-md transition-[border-color,box-shadow] duration-700 sm:rounded-[30px] sm:p-6 ${
     isActive
-      ? "border-[#00D9FF]/60 shadow-[0_0_72px_-16px_rgba(0,217,255,0.68),inset_0_1px_0_rgba(244,248,255,0.14)]"
-      : "border-[#F4F8FF]/11 shadow-[0_18px_40px_rgba(3,7,18,0.65),inset_0_1px_0_rgba(244,248,255,0.06)]"
+      ? "border-td-cyan/60 shadow-[0_0_72px_-16px_rgba(var(--td-cyan-rgb),0.55),inset_0_1px_0_rgba(244,248,255,0.12)]"
+      : "border-td-ink/12 shadow-[var(--td-card-shadow),inset_0_1px_0_rgba(244,248,255,0.06)]"
   }`;
 }
 
@@ -148,8 +148,8 @@ export function HowItWorks() {
       aria-labelledby="steps-title"
       className={
         isDesktop && !reducedMotion
-          ? "relative bg-[#070B13] text-[#F4F8FF] lg:h-[250svh]"
-          : "relative bg-[#070B13] pt-24 pb-16 text-[#F4F8FF] sm:py-24 lg:py-28"
+          ? "relative bg-td-bg text-td-ink lg:h-[250svh]"
+          : "relative bg-td-bg pt-24 pb-16 text-td-ink sm:py-24 lg:py-28"
       }
     >
       <div
@@ -185,14 +185,14 @@ export function HowItWorks() {
                         key={cellIdx}
                         className={`h-11 rounded-xl sm:h-14 ${
                           highlighted
-                            ? "bg-gradient-to-br from-[#00D9FF]/32 to-[#00E6B8]/26 ring-1 ring-[#00D9FF]/30"
-                            : "bg-[#F4F8FF]/[0.07]"
+                            ? "bg-gradient-to-br from-td-cyan/32 to-td-aqua/26 ring-1 ring-td-cyan/30"
+                            : "bg-td-ink/[0.08]"
                         }`}
                       />
                     );
                   })}
                 </div>
-                <span className="absolute bottom-4 left-5 text-[13px] font-medium tracking-[-0.01em] text-[#F4F8FF]/92 sm:bottom-5 sm:left-6 sm:text-[14px]">
+                <span className="absolute bottom-4 left-5 text-[13px] font-medium tracking-[-0.01em] text-td-ink/92 sm:bottom-5 sm:left-6 sm:text-[14px]">
                   {PROCESS_STEPS[0].layerLabel}
                 </span>
               </div>
@@ -211,7 +211,7 @@ export function HowItWorks() {
                     className="absolute inset-0 opacity-28"
                     style={{
                       backgroundImage:
-                        "radial-gradient(circle, rgba(244,248,255,0.8) 1px, transparent 1.6px)",
+                        "radial-gradient(circle, rgba(var(--td-cyan-rgb),0.5) 1px, transparent 1.6px)",
                       backgroundSize: "20px 20px",
                     }}
                   />
@@ -229,7 +229,7 @@ export function HowItWorks() {
                     />
                   ))}
                 </div>
-                <span className="absolute bottom-4 left-5 text-[13px] font-medium tracking-[-0.01em] text-[#F4F8FF]/92 sm:bottom-5 sm:left-6 sm:text-[14px]">
+                <span className="absolute bottom-4 left-5 text-[13px] font-medium tracking-[-0.01em] text-td-ink/92 sm:bottom-5 sm:left-6 sm:text-[14px]">
                   {PROCESS_STEPS[1].layerLabel}
                 </span>
               </div>
@@ -243,14 +243,14 @@ export function HowItWorks() {
                 }}
               >
                 <div className="flex flex-col gap-2.5 sm:gap-3">
-                  <span className="h-3 w-2/5 rounded-full bg-gradient-to-r from-[#00D9FF]/85 to-[#00E6B8]/80" />
-                  <span className="h-2.5 w-full rounded-full bg-[#F4F8FF]/11" />
-                  <span className="h-2.5 w-11/12 rounded-full bg-[#F4F8FF]/11" />
-                  <span className="h-2.5 w-4/5 rounded-full bg-[#F4F8FF]/11" />
-                  <span className="h-2.5 w-full rounded-full bg-[#F4F8FF]/11" />
-                  <span className="h-2.5 w-3/5 rounded-full bg-[#F4F8FF]/11" />
+                  <span className="h-3 w-2/5 rounded-full bg-gradient-to-r from-td-cyan/85 to-td-aqua/80" />
+                  <span className="h-2.5 w-full rounded-full bg-td-ink/12" />
+                  <span className="h-2.5 w-11/12 rounded-full bg-td-ink/12" />
+                  <span className="h-2.5 w-4/5 rounded-full bg-td-ink/12" />
+                  <span className="h-2.5 w-full rounded-full bg-td-ink/12" />
+                  <span className="h-2.5 w-3/5 rounded-full bg-td-ink/12" />
                 </div>
-                <span className="absolute bottom-4 left-5 text-[13px] font-medium tracking-[-0.01em] text-[#F4F8FF]/92 sm:bottom-5 sm:left-6 sm:text-[14px]">
+                <span className="absolute bottom-4 left-5 text-[13px] font-medium tracking-[-0.01em] text-td-ink/92 sm:bottom-5 sm:left-6 sm:text-[14px]">
                   {PROCESS_STEPS[2].layerLabel}
                 </span>
               </div>
@@ -262,7 +262,7 @@ export function HowItWorks() {
             <h2
               id="steps-title"
               ref={headingRef}
-              className="max-w-[15ch] text-[34px] font-normal leading-[1.06] tracking-[-0.04em] text-[#F4F8FF] sm:text-[44px] lg:text-[clamp(48px,4.15vw,60px)]"
+              className="max-w-[15ch] text-[34px] font-normal leading-[1.06] tracking-[-0.04em] text-td-ink sm:text-[44px] lg:text-[clamp(48px,4.15vw,60px)]"
             >
               {HOW_IT_WORKS_COPY.heading}
             </h2>
@@ -277,23 +277,23 @@ export function HowItWorks() {
                       onClick={() => handleStepSelect(idx)}
                       aria-current={active ? "step" : undefined}
                       className={`group flex w-full cursor-pointer gap-5 text-left transition-opacity duration-500 focus-visible:outline-none ${
-                        active ? "opacity-100" : "opacity-38 hover:opacity-70"
+                        active ? "opacity-100" : "opacity-42 hover:opacity-75"
                       }`}
                     >
                       <span
                         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[14px] font-medium tabular-nums transition-colors duration-500 ${
                           active
-                            ? "bg-gradient-to-br from-[#00D9FF] to-[#00E6B8] text-[#070B13] shadow-[0_0_24px_rgba(0,217,255,0.45)]"
-                            : "bg-[#101A2C] text-[#F4F8FF]/78 ring-1 ring-[#F4F8FF]/10"
+                            ? "bg-gradient-to-br from-td-cyan to-td-aqua text-td-btn-ink shadow-[0_0_24px_rgba(var(--td-cyan-rgb),0.45)]"
+                            : "bg-td-navy text-td-ink/78 ring-1 ring-td-ink/12"
                         }`}
                       >
                         {step.number}
                       </span>
                       <div>
-                        <h3 className="text-[19px] leading-9 font-medium tracking-[-0.02em] text-[#F4F8FF] sm:text-[20px]">
+                        <h3 className="text-[19px] leading-9 font-medium tracking-[-0.02em] text-td-ink sm:text-[20px]">
                           {step.title}
                         </h3>
-                        <p className="mt-1 max-w-[40ch] text-[15px] leading-[1.6] text-[#F4F8FF]/68">
+                        <p className="mt-1 max-w-[40ch] text-[15px] leading-[1.6] text-td-ink/68">
                           {step.description}
                         </p>
                       </div>

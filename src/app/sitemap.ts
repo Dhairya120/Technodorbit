@@ -6,8 +6,12 @@ const BASE_URL = "https://technodorbit.vercel.app";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: BASE_URL, lastModified: new Date(), priority: 1.0 },
+    { url: `${BASE_URL}/about`, lastModified: new Date(), priority: 0.9 },
     { url: `${BASE_URL}/services`, lastModified: new Date(), priority: 0.9 },
-    { url: `${BASE_URL}/about`, lastModified: new Date(), priority: 0.8 },
+    { url: `${BASE_URL}/solutions`, lastModified: new Date(), priority: 0.85 },
+    { url: `${BASE_URL}/industries`, lastModified: new Date(), priority: 0.85 },
+    { url: `${BASE_URL}/projects`, lastModified: new Date(), priority: 0.85 },
+    { url: `${BASE_URL}/insights`, lastModified: new Date(), priority: 0.8 },
     { url: `${BASE_URL}/contact`, lastModified: new Date(), priority: 0.8 },
   ];
 

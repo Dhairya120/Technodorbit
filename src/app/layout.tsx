@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import { ThemeCustomizerWidget } from "@/components/ThemeCustomizerWidget";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -28,12 +30,30 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={GeistSans.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={GeistSans.variable}
+      data-theme="dark"
+      data-accent="orbit"
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var a=localStorage.getItem('td-accent'),m=localStorage.getItem('td-theme'),r=document.documentElement;if(a)r.dataset.accent=a;if(m==='light'||m==='dark'){r.dataset.theme=m;r.style.colorScheme=m;}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body
-        className="min-h-screen bg-[#070B13] text-[#F4F8FF] antialiased"
+        className="min-h-screen bg-td-bg text-td-ink antialiased"
         suppressHydrationWarning
       >
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        <ThemeProvider>
+          <SmoothScrollProvider>
+            {children}
+            <ThemeCustomizerWidget />
+          </SmoothScrollProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
