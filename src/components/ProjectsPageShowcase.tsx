@@ -2,17 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
-  ArrowDown,
   ArrowRight,
-  ArrowUpRight,
-  CheckCircle2,
+  BookOpen,
   ChevronRight,
-  Layers,
+  Globe,
+  Maximize2,
+  Palette,
+  X,
 } from "lucide-react";
+import { BrochureFlipbook } from "@/components/BrochureFlipbook";
 import { HeroCanvas } from "@/components/HeroCanvas";
 import {
   ClosingConsultBanner,
@@ -20,174 +22,188 @@ import {
   SplitHeading,
   TiltGlassCard,
 } from "@/components/KineticPrimitives";
-import { ServiceLogoMark } from "@/components/ServiceLogos";
-import type { ServiceLogoId } from "@/lib/services";
+import {
+  AROMINES_BROCHURE,
+  FEATURED_PROJECTS,
+  GRAPHIC_DESIGN_LOGOS,
+  PORTFOLIO_FILTERS,
+  type FeaturedProject,
+  type PortfolioFilter,
+} from "@/lib/projects";
 import { useReducedMotionPreference } from "@/lib/useReducedMotionPreference";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type BlueprintCategory =
-  | "All"
-  | "Web & Commerce"
-  | "CRM, ERP & Apps"
-  | "Brand, SEO & Ads";
-
-interface ProjectBlueprint {
-  id: string;
-  number: string;
-  category: Exclude<BlueprintCategory, "All">;
-  logoId: ServiceLogoId;
-  title: string;
-  summary: string;
-  scopeTags: readonly string[];
-  deliverables: readonly string[];
-  serviceHref: string;
+function getFilterCount(filter: PortfolioFilter): number {
+  switch (filter) {
+    case "Websites":
+      return FEATURED_PROJECTS.length;
+    case "Brochure & Print":
+      return 1;
+    case "Brand Logos":
+      return GRAPHIC_DESIGN_LOGOS.length;
+    default:
+      return FEATURED_PROJECTS.length + 1 + GRAPHIC_DESIGN_LOGOS.length;
+  }
 }
 
-const BLUEPRINT_CATEGORIES: readonly BlueprintCategory[] = [
-  "All",
-  "Web & Commerce",
-  "CRM, ERP & Apps",
-  "Brand, SEO & Ads",
-];
+function getWebsitesGridClass(total: number): string {
+  if (total === 5) {
+    return "grid grid-cols-1 gap-6 md:grid-cols-4 lg:grid-cols-6 lg:gap-7";
+  }
+  if (total === 3 || total === 6) {
+    return "grid grid-cols-1 gap-6 md:grid-cols-2 md:auto-rows-fr xl:grid-cols-3 lg:gap-7";
+  }
+  return "grid grid-cols-1 gap-6 md:grid-cols-2 md:auto-rows-fr lg:gap-8";
+}
 
-const PROJECT_BLUEPRINTS: readonly ProjectBlueprint[] = [
-  {
-    id: "custom-web-app",
-    number: "01",
-    category: "Web & Commerce",
-    logoId: "websites",
-    title: "Custom Corporate & Service Web Architecture",
-    summary:
-      "Bespoke Next.js & responsive web build engineered for clear positioning, fast global loading and high-intent inquiry capture.",
-    scopeTags: ["Custom Code", "Responsive UI", "SEO Schema"],
-    deliverables: [
-      "Tailored multi-page UI architecture & clean navigation",
-      "WhatsApp, email & structured lead inquiry capture",
-      "Mobile optimization, clean URLs & on-page SEO readiness",
-    ],
-    serviceHref: "/services/custom-website-development",
-  },
-  {
-    id: "shopify-storefront",
-    number: "02",
-    category: "Web & Commerce",
-    logoId: "shopify",
-    title: "Shopify D2C Storefront & Checkout Setup",
-    summary:
-      "Conversion-oriented online store build with structured product collections, fast mobile filters and localized payment setup.",
-    scopeTags: ["Shopify Themes", "Razorpay & UPI", "Conversion Ready"],
-    deliverables: [
-      "Custom storefront sections & collection merchandising",
-      "Shipping zones, UPI/Razorpay & international payments",
-      "Product structured data & Meta Pixel / GA4 event tracking",
-    ],
-    serviceHref: "/services/shopify-development",
-  },
-  {
-    id: "wordpress-cms",
-    number: "03",
-    category: "Web & Commerce",
-    logoId: "wordpress",
-    title: "WordPress Corporate Portal & Landing System",
-    summary:
-      "Cleanly structured WordPress platform enabling marketing teams to update service pages and blog articles smoothly in-house.",
-    scopeTags: ["WordPress CMS", "Landing Pages", "Easy Editing"],
-    deliverables: [
-      "Modular page blocks with brand typography & colors",
-      "Role-controlled admin access for effortless updates",
-      "Clean caching, security hardening & speed optimization",
-    ],
-    serviceHref: "/services/wordpress-development",
-  },
-  {
-    id: "crm-lead-pipeline",
-    number: "04",
-    category: "CRM, ERP & Apps",
-    logoId: "crm",
-    title: "Custom CRM Lead Pipeline & Follow-Up Hub",
-    summary:
-      "Tailored customer & lead management application routing inbound website and ad inquiries into organized sales stages.",
-    scopeTags: ["CRM Software", "Lead Tracking", "Follow-Up Flows"],
-    deliverables: [
-      "Stage-by-stage lead board with notes & reminders",
-      "Automated routing from contact forms & paid ads",
-      "Role-based visibility for sales executives & managers",
-    ],
-    serviceHref: "/services/crm-development",
-  },
-  {
-    id: "erp-operations-desk",
-    number: "05",
-    category: "CRM, ERP & Apps",
-    logoId: "erp",
-    title: "Integrated ERP Inventory & Workflow Console",
-    summary:
-      "Unified internal system connecting stock control, vendor orders, dispatch tracking and billing without disconnected spreadsheets.",
-    scopeTags: ["Custom ERP", "Inventory Sync", "Automation"],
-    deliverables: [
-      "Real-time inventory ledgers & low-stock alerts",
-      "Approval workflows across purchase & dispatch teams",
-      "Structured company database with organized backups",
-    ],
-    serviceHref: "/services/erp-development",
-  },
-  {
-    id: "business-mobile-app",
-    number: "06",
-    category: "CRM, ERP & Apps",
-    logoId: "mobile",
-    title: "Cross-Platform Mobile & Field Application",
-    summary:
-      "Scalable Android/iOS business companion connecting customers, field staff and internal managers in real time.",
-    scopeTags: ["Mobile Apps", "API Connected", "Role Access"],
-    deliverables: [
-      "Intuitive mobile screens tailored for fast daily tasks",
-      "Push updates, HTTPS API sync & user authentication",
-      "Store deployment readiness & post-launch upgrades",
-    ],
-    serviceHref: "/services/application-development",
-  },
-  {
-    id: "seo-paid-funnel",
-    number: "07",
-    category: "Brand, SEO & Ads",
-    logoId: "marketing",
-    title: "Search Visibility, Google Ads & Meta Ads Funnel",
-    summary:
-      "Coordinated technical SEO improvements combined with targeted search and social acquisition campaigns focused on qualified leads.",
-    scopeTags: ["SEO Services", "Google Ads", "Meta Ads"],
-    deliverables: [
-      "On-page, off-page & technical search engine optimization",
-      "High-intent Google Search & targeted Meta lead campaigns",
-      "Landing page alignment & transparent conversion reporting",
-    ],
-    serviceHref: "/services/digital-marketing",
-  },
-  {
-    id: "brand-print-motion",
-    number: "08",
-    category: "Brand, SEO & Ads",
-    logoId: "motion",
-    title: "Complete Brand Identity, Print & 2D Explainer Pack",
-    summary:
-      "Consistent brand presence combining custom logo design, brochures, pamphlets, flyers, social creatives and 2D animated videos.",
-    scopeTags: ["Brand Identity", "Print Collateral", "2D Animation"],
-    deliverables: [
-      "Primary logo marks, typography & visual color kit",
-      "Print-ready brochures, pamphlets, flyers & social templates",
-      "Custom 2D animated explainer & promotional marketing video",
-    ],
-    serviceHref: "/services/animated-videos-motion-graphics",
-  },
-];
+function getWebsiteCardSlotClass(idx: number, total: number): string {
+  if (total !== 5) return "";
+  if (idx === 3) return "md:col-span-2 lg:col-span-3";
+  if (idx === 4) return "md:col-span-4 lg:col-span-3";
+  return "md:col-span-2 lg:col-span-2";
+}
+
+function ProjectBrowserPreview({
+  project,
+  onExpand,
+  widePreview = false,
+  eager = true,
+}: {
+  project: FeaturedProject;
+  onExpand: (project: FeaturedProject) => void;
+  widePreview?: boolean;
+  eager?: boolean;
+}) {
+  const topChrome = (
+    <div className="flex items-center justify-between gap-3 border-b border-td-ink/10 bg-td-panel/90 px-3.5 py-2">
+      <div className="flex items-center gap-1.5" aria-hidden="true">
+        <span className="h-2 w-2 rounded-full bg-td-ink/20" />
+        <span className="h-2 w-2 rounded-full bg-td-ink/20" />
+        <span className="h-2 w-2 rounded-full bg-td-cyan/60" />
+      </div>
+
+      <span className="truncate text-[11px] font-medium tracking-[0.02em] text-td-ink/70">
+        {project.name}
+      </span>
+
+      {project.previewImage ? (
+        <Maximize2
+          className="size-3.5 shrink-0 text-td-cyan transition-transform duration-200 group-hover/preview:scale-110"
+          aria-hidden="true"
+        />
+      ) : (
+        <span className="text-[10.5px] font-medium text-td-cyan/80">
+          UI Showcase
+        </span>
+      )}
+    </div>
+  );
+
+  if (project.previewImage) {
+    return (
+      <button
+        type="button"
+        onClick={() => onExpand(project)}
+        aria-label={`Expand preview of ${project.name}`}
+        className="group/preview relative flex w-full cursor-pointer flex-col overflow-hidden rounded-[18px] border border-td-ink/12 bg-td-bg text-left shadow-[0_14px_36px_rgba(3,7,18,0.2)] transition-all duration-300 hover:border-td-aqua/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-td-cyan"
+      >
+        {topChrome}
+        <div
+          className={`relative w-full overflow-hidden bg-td-bg ${
+            widePreview ? "aspect-[16/10] lg:aspect-[21/10]" : "aspect-[16/10]"
+          }`}
+        >
+          <img
+            src={project.previewImage}
+            alt={project.previewAlt}
+            loading={eager ? "eager" : "lazy"}
+            decoding="async"
+            style={
+              project.previewObjectPosition
+                ? { objectPosition: project.previewObjectPosition }
+                : undefined
+            }
+            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover/preview:scale-[1.02]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-td-ink/10"
+          />
+        </div>
+      </button>
+    );
+  }
+
+  return (
+    <div className="relative flex w-full flex-col overflow-hidden rounded-[18px] border border-td-ink/12 bg-td-bg shadow-[0_14px_36px_rgba(3,7,18,0.2)]">
+      {topChrome}
+      <div className="relative min-h-[218px] w-full overflow-hidden bg-td-bg sm:aspect-[16/10] sm:min-h-0">
+        <div className="relative flex h-full min-h-[218px] w-full flex-col justify-between overflow-hidden bg-td-bg p-3.5 sm:min-h-0 sm:p-4">
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${project.previewFrame.accentClass}`}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(var(--td-cyan-rgb),0.2)_1px,transparent_1px)] [background-size:20px_20px] opacity-30"
+          />
+
+          <div className="relative z-10 flex items-center justify-between gap-2 border-b border-td-ink/10 pb-1.5">
+            <span className="truncate text-[12px] font-semibold tracking-[-0.02em] text-td-ink">
+              {project.name}
+            </span>
+            <span className="shrink-0 rounded-full border border-td-cyan/35 bg-td-panel/80 px-2 py-0.5 text-[9.5px] font-medium text-td-cyan">
+              {project.industry}
+            </span>
+          </div>
+
+          <div className="relative z-10 my-auto py-1.5">
+            <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-td-cyan/30 bg-td-panel/85 px-2 py-0.5 text-[8.5px] font-medium uppercase tracking-[0.09em] text-td-cyan">
+              <span
+                className="h-1.5 w-1.5 shrink-0 rounded-full bg-td-aqua"
+                aria-hidden="true"
+              />
+              <span className="truncate">{project.previewFrame.eyebrow}</span>
+            </span>
+
+            <p className="mt-1.5 line-clamp-2 text-[14.5px] font-medium leading-[1.22] tracking-[-0.025em] text-td-ink sm:text-[15.5px]">
+              {project.previewFrame.headline}
+            </p>
+
+            <div className="mt-2.5 flex flex-wrap gap-1">
+              {project.previewFrame.pills.map((pill) => (
+                <span
+                  key={pill}
+                  className="rounded-full border border-td-ink/12 bg-td-panel/85 px-2 py-0.5 text-[9.5px] font-medium text-td-ink/82 backdrop-blur-sm"
+                >
+                  {pill}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="relative z-10 flex items-center justify-between gap-2 pt-1 text-[10.5px] text-td-ink/65">
+            <span className="truncate">{project.region}</span>
+            <span className="shrink-0 font-medium text-td-aqua">
+              {project.deliverableTags[0]}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function ProjectsPageShowcase() {
   const reducedMotion = useReducedMotionPreference();
   const progressRef = useRef<number>(0.42);
   const heroWrapRef = useRef<HTMLElement | null>(null);
-  const [selectedCategory, setSelectedCategory] =
-    useState<BlueprintCategory>("All");
+  const [activeFilter, setActiveFilter] =
+    useState<PortfolioFilter>("All Works");
+  const [expandedProject, setExpandedProject] =
+    useState<FeaturedProject | null>(null);
+  const [isTallExpandedPreview, setIsTallExpandedPreview] = useState(false);
 
   useEffect(() => {
     const heroEl = heroWrapRef.current;
@@ -208,28 +224,42 @@ export function ProjectsPageShowcase() {
     return () => ctx.revert();
   }, [reducedMotion]);
 
-  const visibleBlueprints =
-    selectedCategory === "All"
-      ? PROJECT_BLUEPRINTS
-      : PROJECT_BLUEPRINTS.filter((b) => b.category === selectedCategory);
+  useEffect(() => {
+    if (!expandedProject) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setExpandedProject(null);
+        setIsTallExpandedPreview(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [expandedProject]);
+
+  const showWebsites =
+    activeFilter === "All Works" || activeFilter === "Websites";
+  const showBrochure =
+    activeFilter === "All Works" || activeFilter === "Brochure & Print";
+  const showLogos =
+    activeFilter === "All Works" || activeFilter === "Brand Logos";
 
   return (
     <div className="relative overflow-x-clip bg-td-bg text-td-ink">
-      {/* 1. WebGL Aurora Hero */}
+      {/* 1. Focused Portfolio Hero */}
       <section
         ref={heroWrapRef}
         aria-labelledby="projects-hero-heading"
-        className="relative overflow-hidden bg-td-bg pt-32 pb-20 sm:pt-40 sm:pb-28"
+        className="relative overflow-hidden bg-td-bg pt-26 pb-10 sm:pt-30 sm:pb-12 xl:pt-36 xl:pb-16"
       >
         <HeroCanvas progressRef={progressRef} reducedMotion={reducedMotion} />
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-36 bg-gradient-to-t from-td-bg via-td-bg/85 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-32 bg-gradient-to-t from-td-bg via-td-bg/85 to-transparent"
         />
 
         <div className="relative z-20 mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <nav aria-label="Breadcrumb" className="mb-8 flex justify-center">
+          <nav aria-label="Breadcrumb" className="mb-4 flex justify-center xl:mb-6">
             <ol className="flex flex-wrap items-center gap-1.5 text-[13px] text-td-ink/60">
               <li className="inline-flex items-center gap-1.5">
                 <Link href="/" className="transition-colors hover:text-td-cyan">
@@ -237,133 +267,78 @@ export function ProjectsPageShowcase() {
                 </Link>
               </li>
               <li className="inline-flex items-center gap-1.5">
-                <ChevronRight className="size-3.5 text-td-ink/38" aria-hidden="true" />
+                <ChevronRight
+                  className="size-3.5 text-td-ink/38"
+                  aria-hidden="true"
+                />
                 <span className="text-td-ink/88">Projects</span>
               </li>
             </ol>
           </nav>
 
-          <div className="mx-auto flex max-w-[920px] flex-col items-center text-center">
-            <span className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-td-ink/14 bg-td-bg/75 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-td-cyan backdrop-blur-md sm:text-[12px]">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-td-aqua" aria-hidden="true" />
-              <span>ARCHITECTURE &amp; PROJECT BLUEPRINTS</span>
+          <div className="mx-auto flex max-w-[860px] flex-col items-center text-center">
+            <span className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-td-ink/14 bg-td-bg/75 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-td-cyan backdrop-blur-md sm:text-[12px]">
+              <span
+                className="h-1.5 w-1.5 shrink-0 rounded-full bg-td-aqua"
+                aria-hidden="true"
+              />
+              <span>OUR WORK &amp; CLIENT PORTFOLIO</span>
             </span>
 
             <SplitHeading
               id="projects-hero-heading"
               as="h1"
               reducedMotion={reducedMotion}
-              className="text-balance text-[36px] font-normal leading-[1.06] tracking-[-0.038em] text-td-ink sm:text-[54px] lg:text-[62px]"
+              className="text-balance text-[34px] font-normal leading-[1.06] tracking-[-0.038em] text-td-ink sm:text-[52px] lg:text-[60px]"
             >
-              What we design, build and launch for growing companies
+              Websites, print brochures and brand identities
             </SplitHeading>
 
             <motion.p
-              initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: reducedMotion ? 0 : 0.72,
-                delay: reducedMotion ? 0 : 0.2,
-                ease: EASE_OUT_EXPO,
-              }}
-              className="mt-6 max-w-[700px] text-[16px] leading-[1.7] text-td-ink/78 sm:text-[18.5px]"
-            >
-              Explore real implementation blueprints across custom websites, Shopify &amp; WordPress storefronts, CRM &amp; ERP software, mobile apps, SEO, paid campaigns, branding and 2D animated videos.
-            </motion.p>
-
-            <motion.div
               initial={reducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: reducedMotion ? 0 : 0.55,
-                delay: reducedMotion ? 0 : 0.25,
+                duration: reducedMotion ? 0 : 0.65,
+                delay: reducedMotion ? 0 : 0.16,
                 ease: EASE_OUT_EXPO,
               }}
-              className="mt-9 flex flex-wrap items-center justify-center gap-3.5"
+              className="mt-5 max-w-[660px] text-[15.5px] leading-[1.68] text-td-ink/76 sm:text-[18px]"
             >
-              <Link
-                href="/contact"
-                className="group relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-full bg-td-ink px-7 text-[15px] font-medium text-td-btn-ink shadow-[0_14px_34px_rgba(3,7,18,0.28)] transition-all duration-300 hover:shadow-[0_16px_40px_rgba(var(--td-cyan-rgb),0.28)]"
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 translate-y-full rounded-full bg-gradient-to-r from-td-cyan via-td-aqua to-td-cyan opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
-                />
-                <span className="relative z-10 flex items-center gap-2 transition-colors group-hover:text-td-btn-ink">
-                  <span>Start a Project</span>
-                  <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </span>
-              </Link>
+              Selected projects delivered by Techno Dorbit — featuring client web flagships, interactive multi-page print catalogues and bespoke logo marks.
+            </motion.p>
 
-              <Link
-                href="/services"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-td-ink/14 bg-td-panel/85 px-7 text-[14.5px] font-medium text-td-ink/86 backdrop-blur-md transition-colors duration-200 hover:border-td-cyan/45 hover:text-td-cyan"
-              >
-                Explore All 10 Services
-              </Link>
-            </motion.div>
-
-            <motion.a
-              href="#blueprint-gallery"
-              animate={reducedMotion ? undefined : { y: [0, 5, 0] }}
-              transition={
-                reducedMotion
-                  ? undefined
-                  : { duration: 2.8, repeat: Infinity, ease: "easeInOut" }
-              }
-              className="mt-10 inline-flex items-center gap-2 text-[11.5px] font-medium uppercase tracking-[0.14em] text-td-ink/52 transition-colors hover:text-td-cyan"
-            >
-              <span>Browse Solution Blueprints</span>
-              <ArrowDown className="size-3.5 text-td-cyan" />
-            </motion.a>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Interactive Filterable Solution Blueprints Grid */}
-      <section
-        id="blueprint-gallery"
-        aria-label="Project blueprints by discipline"
-        className="relative border-t border-td-ink/[0.08] bg-td-bg py-20 sm:py-28"
-      >
-        <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <span className="inline-flex items-center gap-2 text-[11.5px] font-medium uppercase tracking-[0.14em] text-td-cyan">
-                <Layers className="size-3.5 text-td-aqua" />
-                <span>Capability Showcases</span>
-              </span>
-              <SplitHeading
-                reducedMotion={reducedMotion}
-                className="mt-3 max-w-[19ch] text-[32px] font-normal leading-[1.08] tracking-[-0.035em] text-td-ink sm:text-[44px]"
-              >
-                Modular project builds ready to adapt for your business
-              </SplitHeading>
-            </div>
-
-            <div
+            {/* Filter Dock */}
+            <motion.div
+              initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: reducedMotion ? 0 : 0.5,
+                delay: reducedMotion ? 0 : 0.22,
+                ease: EASE_OUT_EXPO,
+              }}
               role="tablist"
-              aria-label="Filter project blueprints"
-              className="flex flex-wrap items-center gap-2 rounded-[22px] border border-td-ink/[0.08] bg-td-panel/75 p-2 backdrop-blur-md"
+              aria-label="Filter projects by discipline"
+              className="mt-8 grid w-full max-w-[440px] grid-cols-2 gap-1.5 rounded-[22px] border border-td-ink/[0.1] bg-td-panel/80 p-1.5 backdrop-blur-md sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center"
             >
-              {BLUEPRINT_CATEGORIES.map((category) => {
-                const active = selectedCategory === category;
+              {PORTFOLIO_FILTERS.map((filter) => {
+                const active = activeFilter === filter;
+                const count = getFilterCount(filter);
                 return (
                   <button
-                    key={category}
+                    key={filter}
                     type="button"
                     role="tab"
                     aria-selected={active}
-                    onClick={() => setSelectedCategory(category)}
-                    className={`relative cursor-pointer rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-td-cyan ${
+                    onClick={() => setActiveFilter(filter)}
+                    className={`relative flex cursor-pointer items-center justify-center rounded-full px-3 py-2 text-[12.5px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-td-cyan sm:px-4 sm:text-[13px] ${
                       active
                         ? "text-td-btn-ink"
-                        : "text-td-ink/68 hover:text-td-ink"
+                        : "text-td-ink/70 hover:text-td-ink"
                     }`}
                   >
                     {active && (
                       <motion.span
-                        layoutId="blueprintFilterPill"
+                        layoutId="portfolioTabPill"
                         transition={{
                           duration: reducedMotion ? 0 : 0.28,
                           ease: EASE_OUT_EXPO,
@@ -371,45 +346,212 @@ export function ProjectsPageShowcase() {
                         className="absolute inset-0 rounded-full bg-td-ink shadow-[0_8px_22px_rgba(3,7,18,0.2)]"
                       />
                     )}
-                    <span className="relative z-10">{category}</span>
+                    <span className="relative z-10 flex items-center gap-1.5">
+                      <span>{filter}</span>
+                      <span
+                        className={`text-[11px] ${
+                          active ? "text-td-btn-ink/70" : "text-td-ink/45"
+                        }`}
+                      >
+                        ({count})
+                      </span>
+                    </span>
                   </button>
                 );
               })}
-            </div>
+            </motion.div>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
-            {visibleBlueprints.map((bp, idx) => (
-              <TiltGlassCard
-                key={bp.id}
-                layout
-                delay={(idx % 2) * 0.06}
-                reducedMotion={reducedMotion}
-                className="group justify-between sm:p-8"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-center gap-3.5">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-td-cyan/28 bg-td-bg p-2.5">
-                        <ServiceLogoMark id={bp.logoId} className="size-full" />
-                      </span>
+      {/* 2. Unified Portfolio Showcase */}
+      <div className="relative z-10 mx-auto w-full max-w-[1360px] space-y-16 px-5 pt-4 pb-20 sm:space-y-20 sm:px-8 sm:pb-24 lg:px-12">
+        {/* A. Website Launches (2-Col Balanced Grid, Zero External Website Links) */}
+        {showWebsites && (
+          <section id="featured-works" aria-labelledby="websites-heading">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-2.5 border-b border-td-ink/[0.08] pb-3.5">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <Globe className="size-4 shrink-0 text-td-aqua" aria-hidden="true" />
+                <h2
+                  id="websites-heading"
+                  className="text-[18px] font-medium tracking-[-0.02em] text-td-ink sm:text-[21px]"
+                >
+                  Websites, CRM &amp; Digital Platforms
+                </h2>
+              </div>
+              <span className="shrink-0 text-[12px] font-medium uppercase tracking-[0.12em] text-td-cyan">
+                {String(FEATURED_PROJECTS.length).padStart(2, "0")} Projects
+              </span>
+            </div>
+
+            <div className={getWebsitesGridClass(FEATURED_PROJECTS.length)}>
+              {FEATURED_PROJECTS.map((project, idx) => {
+                const isWideRowCard =
+                  FEATURED_PROJECTS.length === 5 && idx >= 3;
+
+                return (
+                  <div
+                    key={project.id}
+                    className={getWebsiteCardSlotClass(
+                      idx,
+                      FEATURED_PROJECTS.length
+                    )}
+                  >
+                    <TiltGlassCard
+                      layout
+                      delay={(idx % 3) * 0.05}
+                      reducedMotion={reducedMotion}
+                      className="group justify-between p-5 sm:p-6"
+                    >
                       <div>
-                        <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-td-cyan">
-                          Blueprint {bp.number} &middot; {bp.category}
-                        </span>
-                        <h2 className="mt-0.5 text-[20px] font-medium tracking-[-0.025em] text-td-ink sm:text-[22px]">
-                          {bp.title}
-                        </h2>
+                        <ProjectBrowserPreview
+                          project={project}
+                          onExpand={setExpandedProject}
+                          widePreview={isWideRowCard}
+                          eager={idx < 3}
+                        />
+
+                        <div
+                          className={`${
+                            isWideRowCard ? "mt-4" : "mt-5"
+                          } flex flex-wrap items-center justify-between gap-2`}
+                        >
+                          <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-td-cyan">
+                            {project.number} &middot; {project.industry}
+                          </span>
+                          <span className="text-[12px] text-td-ink/58">
+                            {project.region}
+                          </span>
+                        </div>
+
+                        <h3 className="mt-2 text-[21px] font-medium tracking-[-0.03em] text-td-ink sm:text-[22px]">
+                          {project.name}
+                        </h3>
+
+                        <p className="mt-1.5 text-[13.5px] font-medium text-td-aqua/90">
+                          {project.tagline}
+                        </p>
+
+                        <p className="mt-2 text-[13.5px] leading-[1.6] text-td-ink/72">
+                          {project.summary}
+                        </p>
                       </div>
+
+                      <div
+                        className={`${
+                          isWideRowCard ? "mt-4 pt-3.5" : "mt-5 pt-4"
+                        } flex flex-wrap items-center gap-2 border-t border-td-ink/[0.08]`}
+                      >
+                        {project.previewImage && (
+                          <button
+                            type="button"
+                            onClick={() => setExpandedProject(project)}
+                            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-td-ink px-3.5 py-2 text-[12.5px] font-medium text-td-btn-ink transition-transform duration-200 hover:-translate-y-0.5"
+                          >
+                            <Maximize2 className="size-3.5" aria-hidden="true" />
+                            <span>Expand Preview</span>
+                          </button>
+                        )}
+
+                        <Link
+                          href={`/contact?service=${encodeURIComponent(project.inquiryTopic)}`}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-td-ink/16 bg-td-bg px-3.5 py-2 text-[12.5px] font-medium text-td-ink/88 transition-colors hover:border-td-aqua/50 hover:text-td-aqua"
+                        >
+                          <span>Build Similar</span>
+                          <ArrowRight className="size-3.5" aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </TiltGlassCard>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* B. Interactive 3D Print Brochure Booklet */}
+        {showBrochure && (
+          <section id="brochure-booklet" aria-labelledby="brochure-heading">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-2.5 border-b border-td-ink/[0.08] pb-3.5">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <BookOpen className="size-4 shrink-0 text-td-aqua" aria-hidden="true" />
+                <h2
+                  id="brochure-heading"
+                  className="text-[18px] font-medium tracking-[-0.02em] text-td-ink sm:text-[21px]"
+                >
+                  Graphic Design &middot; Interactive Brochure Booklet
+                </h2>
+              </div>
+              <span className="shrink-0 text-[12px] font-medium uppercase tracking-[0.12em] text-td-cyan">
+                {AROMINES_BROCHURE.pageCount} Pages &middot; Interactive 3D
+              </span>
+            </div>
+
+            <TiltGlassCard
+              delay={0.04}
+              reducedMotion={reducedMotion}
+              className="p-4 sm:p-6 lg:p-7"
+            >
+              <BrochureFlipbook
+                brochure={AROMINES_BROCHURE}
+                reducedMotion={reducedMotion}
+              />
+            </TiltGlassCard>
+          </section>
+        )}
+
+        {/* C. Brand Identity & Custom Logos */}
+        {showLogos && (
+          <section id="graphic-design" aria-labelledby="logos-heading">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-2.5 border-b border-td-ink/[0.08] pb-3.5">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <Palette className="size-4 shrink-0 text-td-aqua" aria-hidden="true" />
+                <h2
+                  id="logos-heading"
+                  className="text-[18px] font-medium tracking-[-0.02em] text-td-ink sm:text-[21px]"
+                >
+                  Graphic Design &middot; Brand Logos
+                </h2>
+              </div>
+              <span className="shrink-0 text-[12px] font-medium uppercase tracking-[0.12em] text-td-cyan">
+                {String(GRAPHIC_DESIGN_LOGOS.length).padStart(2, "0")} Identities
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              {GRAPHIC_DESIGN_LOGOS.map((logo, idx) => (
+                <TiltGlassCard
+                  key={logo.id}
+                  delay={idx * 0.05}
+                  reducedMotion={reducedMotion}
+                  className="group justify-between p-4 sm:p-5"
+                >
+                  <div>
+                    <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-[16px] bg-[#F8FAFC] p-6 ring-1 ring-inset ring-black/[0.06]">
+                      <img
+                        src={logo.imageSrc}
+                        alt={logo.imageAlt}
+                        loading="lazy"
+                        decoding="async"
+                        className="max-h-full max-w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                      />
+                    </div>
+
+                    <div className="mt-4">
+                      <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-td-cyan">
+                        {logo.number} &middot; {logo.category}
+                      </span>
+                      <h3 className="mt-1 text-[21px] font-medium tracking-[-0.025em] text-td-ink">
+                        {logo.clientName}
+                      </h3>
+                      <p className="mt-1 text-[13.5px] leading-[1.55] text-td-ink/70">
+                        {logo.tagline}
+                      </p>
                     </div>
                   </div>
 
-                  <p className="mt-4 text-[14.5px] leading-[1.68] text-td-ink/72">
-                    {bp.summary}
-                  </p>
-
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {bp.scopeTags.map((tag) => (
+                  <div className="mt-4 flex flex-wrap gap-1.5 border-t border-td-ink/[0.08] pt-3.5">
+                    {logo.tags.map((tag) => (
                       <span
                         key={tag}
                         className="rounded-full border border-td-ink/10 bg-td-bg/85 px-2.5 py-0.5 text-[11px] font-medium text-td-ink/75"
@@ -418,46 +560,82 @@ export function ProjectsPageShowcase() {
                       </span>
                     ))}
                   </div>
+                </TiltGlassCard>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
 
-                  <ul className="mt-5 space-y-2 border-t border-td-ink/[0.08] pt-4">
-                    {bp.deliverables.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 text-[13.5px] text-td-ink/84"
-                      >
-                        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-td-aqua" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+      {/* Lightbox Zoom Preview Modal for Website Screenshots */}
+      <AnimatePresence>
+        {expandedProject?.previewImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reducedMotion ? 0 : 0.2 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${expandedProject.name} Preview`}
+            className="fixed inset-0 z-[120] flex items-center justify-center bg-black/88 p-4 backdrop-blur-md sm:p-8"
+            onClick={() => {
+              setExpandedProject(null);
+              setIsTallExpandedPreview(false);
+            }}
+          >
+            <div
+              className="relative flex max-h-full w-full max-w-[980px] flex-col"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-3 text-white">
+                <div className="flex items-center gap-3">
+                  <span className="text-[14px] font-medium text-white/90">
+                    {expandedProject.name} &middot; {expandedProject.industry}
+                  </span>
+                  {isTallExpandedPreview && (
+                    <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-[11px] text-white/80">
+                      Scroll to explore full page
+                    </span>
+                  )}
                 </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setExpandedProject(null);
+                    setIsTallExpandedPreview(false);
+                  }}
+                  aria-label="Close project preview"
+                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
 
-                <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-td-ink/[0.08] pt-5">
-                  <Link
-                    href={bp.serviceHref}
-                    className="inline-flex items-center gap-2 text-[14px] font-medium text-td-cyan transition-colors hover:text-td-aqua"
-                  >
-                    <span>Explore Service Scope</span>
-                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
-
-                  <Link
-                    href={`/contact?service=${encodeURIComponent(bp.title)}`}
-                    className="inline-flex items-center gap-1 rounded-full border border-td-ink/14 bg-td-bg px-3.5 py-1.5 text-[12.5px] font-medium text-td-ink/84 transition-colors hover:border-td-aqua/50 hover:text-td-aqua"
-                  >
-                    <span>Request Walkthrough</span>
-                    <ArrowUpRight className="size-3.5" />
-                  </Link>
-                </div>
-              </TiltGlassCard>
-            ))}
-          </div>
-        </div>
-      </section>
+              <div className="max-h-[calc(100vh-132px)] overflow-y-auto overscroll-contain rounded-xl border border-white/15 bg-td-bg shadow-2xl sm:max-h-[78vh]">
+                <img
+                  src={
+                    expandedProject.expandedPreviewImage ??
+                    expandedProject.previewImage
+                  }
+                  alt={expandedProject.previewAlt}
+                  onLoad={(e) => {
+                    const img = e.currentTarget;
+                    setIsTallExpandedPreview(
+                      img.naturalHeight > img.naturalWidth * 1.15
+                    );
+                  }}
+                  className="block h-auto w-full"
+                />
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <ClosingConsultBanner
-        heading="Want a custom walkthrough tailored to your business?"
-        subtitle="Share your requirements and our team will outline exact architecture, milestones and scope for your website, store, CRM, ERP, app or campaign."
+        heading="Have a website, brochure or brand identity in mind?"
+        subtitle="Share your goals with Techno Dorbit and let us design and build a standout flagship for your business."
       />
     </div>
   );

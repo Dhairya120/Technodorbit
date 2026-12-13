@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Check, Copy, Mail, MessageSquare } from "lucide-react";
 import { SERVICE_DETAIL_PAGES } from "@/lib/innerPages";
@@ -10,7 +11,10 @@ const WHATSAPP_URL_BASE = "https://wa.me/919687567294?text=";
 
 export function ContactConsultationForm() {
   const searchParams = useSearchParams();
-  const initialService = searchParams.get("service") ?? "";
+  const rawService = searchParams.get("service") ?? "";
+  const initialService = SERVICE_DETAIL_PAGES.some((s) => s.name === rawService)
+    ? rawService
+    : "";
 
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
@@ -104,7 +108,7 @@ export function ContactConsultationForm() {
     <form
       onSubmit={handleOpenEmail}
       noValidate
-      className="relative overflow-hidden rounded-[26px] border border-td-cyan/24 bg-td-panel p-6 shadow-[var(--td-card-shadow)] sm:p-8"
+      className="relative min-w-0 overflow-hidden rounded-[26px] border border-td-cyan/24 bg-td-panel p-5 shadow-[var(--td-card-shadow)] sm:p-8"
     >
       <span
         aria-hidden="true"
@@ -269,10 +273,10 @@ export function ContactConsultationForm() {
       )}
 
       {/* Action Buttons */}
-      <div className="mt-6 flex flex-wrap items-center gap-3">
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <button
           type="submit"
-          className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-td-ink px-6 text-[14.5px] font-medium text-td-btn-ink shadow-[0_12px_30px_rgba(3,7,18,0.22)] transition-colors duration-200 hover:bg-td-cyan hover:text-td-btn-ink"
+          className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-td-ink px-6 text-[14.5px] font-medium text-td-btn-ink shadow-[0_12px_30px_rgba(3,7,18,0.22)] transition-colors duration-200 hover:bg-td-cyan hover:text-td-btn-ink sm:w-auto"
         >
           <Mail className="size-4" aria-hidden="true" />
           <span>Send via Email App</span>
@@ -281,7 +285,7 @@ export function ContactConsultationForm() {
         <button
           type="button"
           onClick={handleOpenWhatsApp}
-          className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-td-aqua/45 bg-td-aqua/10 px-5 text-[14.5px] font-medium text-td-aqua transition-colors duration-200 hover:bg-td-aqua/20"
+          className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-td-aqua/45 bg-td-aqua/10 px-5 text-[14.5px] font-medium text-td-aqua transition-colors duration-200 hover:bg-td-aqua/20 sm:w-auto"
         >
           <MessageSquare className="size-4" aria-hidden="true" />
           <span>Send on WhatsApp</span>
@@ -290,7 +294,7 @@ export function ContactConsultationForm() {
         <button
           type="button"
           onClick={handleCopyBrief}
-          className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-td-ink/14 bg-td-bg px-4.5 text-[13.5px] font-medium text-td-ink/84 transition-colors duration-200 hover:border-td-cyan/45 hover:text-td-ink"
+          className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-td-ink/14 bg-td-bg px-4.5 text-[13.5px] font-medium text-td-ink/84 transition-colors duration-200 hover:border-td-cyan/45 hover:text-td-ink sm:w-auto"
         >
           {copied ? (
             <>
@@ -305,6 +309,24 @@ export function ContactConsultationForm() {
           )}
         </button>
       </div>
+
+      <p className="mt-4 text-[12.5px] leading-relaxed text-td-ink/55">
+        By sharing your brief, you acknowledge our{" "}
+        <Link
+          href="/privacy-policy"
+          className="text-td-cyan underline-offset-4 hover:underline"
+        >
+          Privacy Policy
+        </Link>{" "}
+        and{" "}
+        <Link
+          href="/terms-and-conditions"
+          className="text-td-cyan underline-offset-4 hover:underline"
+        >
+          Terms &amp; Conditions
+        </Link>
+        .
+      </p>
     </form>
   );
 }

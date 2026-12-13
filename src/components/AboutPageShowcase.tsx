@@ -33,6 +33,7 @@ import {
 } from "@/components/KineticPrimitives";
 import { ASSURANCE_PILLARS, type AssuranceIconId } from "@/lib/assurance";
 import { FOOTER_BRAND } from "@/lib/closing";
+import { getContactPhones } from "@/lib/contactNumbers";
 import { ABOUT_PAGE_COPY } from "@/lib/innerPages";
 import { MARQUEE_PARTNERS } from "@/lib/marquee";
 import { useReducedMotionPreference } from "@/lib/useReducedMotionPreference";
@@ -138,7 +139,7 @@ export function AboutPageShowcase() {
       <section
         ref={heroWrapRef}
         aria-labelledby="about-hero-heading"
-        className="relative overflow-hidden bg-td-bg pt-32 pb-20 sm:pt-40 sm:pb-28"
+        className="relative overflow-hidden bg-td-bg pt-28 pb-14 sm:pt-30 sm:pb-16 xl:pt-38 xl:pb-24"
       >
         <HeroCanvas progressRef={progressRef} reducedMotion={reducedMotion} />
 
@@ -149,7 +150,7 @@ export function AboutPageShowcase() {
 
         <div className="relative z-20 mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
           {/* Breadcrumbs */}
-          <nav aria-label="Breadcrumb" className="mb-8 flex justify-center">
+          <nav aria-label="Breadcrumb" className="mb-4 flex justify-center sm:mb-5 xl:mb-7">
             <ol className="flex flex-wrap items-center gap-1.5 text-[13px] text-td-ink/60">
               <li className="inline-flex items-center gap-1.5">
                 <Link href="/" className="transition-colors hover:text-td-cyan">
@@ -165,7 +166,7 @@ export function AboutPageShowcase() {
 
           {/* Centered Editorial Hero Typography directly over WebGL Aurora */}
           <div className="mx-auto flex max-w-[920px] flex-col items-center text-center">
-            <span className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-td-ink/14 bg-td-bg/75 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-td-cyan backdrop-blur-md sm:text-[12px]">
+            <span className="mb-3.5 inline-flex max-w-full items-center gap-2 rounded-full border border-td-ink/14 bg-td-bg/75 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-td-cyan backdrop-blur-md sm:mb-4 sm:text-[12px] xl:mb-6">
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-td-aqua" aria-hidden="true" />
               <span>{ABOUT_PAGE_COPY.eyebrow}</span>
             </span>
@@ -174,7 +175,7 @@ export function AboutPageShowcase() {
               id="about-hero-heading"
               as="h1"
               reducedMotion={reducedMotion}
-              className="text-balance text-[36px] font-normal leading-[1.06] tracking-[-0.038em] text-td-ink sm:text-[54px] lg:text-[64px]"
+              className="text-balance text-[34px] font-normal leading-[1.06] tracking-[-0.038em] text-td-ink sm:text-[44px] lg:text-[48px] xl:text-[62px]"
             >
               {ABOUT_PAGE_COPY.headline}
             </SplitHeading>
@@ -187,7 +188,7 @@ export function AboutPageShowcase() {
                 delay: reducedMotion ? 0 : 0.2,
                 ease: EASE_OUT_EXPO,
               }}
-              className="mt-6 max-w-[700px] text-[16px] leading-[1.7] text-td-ink/78 sm:text-[18.5px]"
+              className="mt-4 max-w-[700px] text-[15.5px] leading-[1.65] text-td-ink/78 sm:text-[16.5px] xl:mt-6 xl:text-[18.5px]"
             >
               {ABOUT_PAGE_COPY.description}
             </motion.p>
@@ -201,29 +202,29 @@ export function AboutPageShowcase() {
                 delay: reducedMotion ? 0 : 0.3,
                 ease: EASE_OUT_EXPO,
               }}
-              className="mt-9 grid w-full max-w-[660px] grid-cols-3 gap-2.5 sm:gap-4"
+              className="mt-6 grid w-full max-w-[660px] grid-cols-3 gap-2 sm:gap-4 xl:mt-8"
             >
-              <div className="rounded-2xl border border-td-ink/12 bg-td-panel/78 px-3 py-3.5 backdrop-blur-md sm:px-5">
-                <p className="text-[19px] font-medium tracking-tight text-td-cyan sm:text-[24px]">
-                  10 Core
+              <div className="rounded-2xl border border-td-ink/12 bg-td-panel/78 px-2.5 py-3 backdrop-blur-md sm:px-5 sm:py-3.5">
+                <p className="whitespace-nowrap text-[15.5px] font-medium tracking-tight text-td-cyan sm:text-[24px]">
+                  Full-Stack
                 </p>
-                <p className="mt-0.5 text-[11px] text-td-ink/65 sm:text-[12px]">
-                  Integrated Services
+                <p className="mt-0.5 text-[10.5px] leading-[1.35] text-td-ink/65 sm:text-[12px]">
+                  Web, CRM &amp; Marketing
                 </p>
               </div>
-              <div className="rounded-2xl border border-td-ink/12 bg-td-panel/78 px-3 py-3.5 backdrop-blur-md sm:px-5">
-                <p className="text-[19px] font-medium tracking-tight text-td-aqua sm:text-[24px]">
+              <div className="rounded-2xl border border-td-ink/12 bg-td-panel/78 px-2.5 py-3 backdrop-blur-md sm:px-5 sm:py-3.5">
+                <p className="whitespace-nowrap text-[15.5px] font-medium tracking-tight text-td-aqua sm:text-[24px]">
                   100%
                 </p>
-                <p className="mt-0.5 text-[11px] text-td-ink/65 sm:text-[12px]">
+                <p className="mt-0.5 text-[10.5px] leading-[1.35] text-td-ink/65 sm:text-[12px]">
                   Asset Ownership
                 </p>
               </div>
-              <div className="rounded-2xl border border-td-ink/12 bg-td-panel/78 px-3 py-3.5 backdrop-blur-md sm:px-5">
-                <p className="text-[19px] font-medium tracking-tight text-td-ink sm:text-[24px]">
+              <div className="rounded-2xl border border-td-ink/12 bg-td-panel/78 px-2.5 py-3 backdrop-blur-md sm:px-5 sm:py-3.5">
+                <p className="whitespace-nowrap text-[15.5px] font-medium tracking-tight text-td-ink sm:text-[24px]">
                   Global
                 </p>
-                <p className="mt-0.5 text-[11px] text-td-ink/65 sm:text-[12px]">
+                <p className="mt-0.5 text-[10.5px] leading-[1.35] text-td-ink/65 sm:text-[12px]">
                   India &amp; Worldwide
                 </p>
               </div>
@@ -237,7 +238,7 @@ export function AboutPageShowcase() {
                 delay: reducedMotion ? 0 : 0.38,
                 ease: EASE_OUT_EXPO,
               }}
-              className="mt-9 flex flex-wrap items-center justify-center gap-3.5"
+              className="mt-6 flex flex-wrap items-center justify-center gap-3.5 xl:mt-8"
             >
               <Link
                 href="/contact"
@@ -270,7 +271,7 @@ export function AboutPageShowcase() {
                   ? undefined
                   : { duration: 2.8, repeat: Infinity, ease: "easeInOut" }
               }
-              className="mt-11 inline-flex items-center gap-2 text-[11.5px] font-medium uppercase tracking-[0.14em] text-td-ink/52 transition-colors hover:text-td-cyan"
+              className="mt-6 inline-flex items-center gap-2 text-[11.5px] font-medium uppercase tracking-[0.14em] text-td-ink/52 transition-colors hover:text-td-cyan xl:mt-10"
             >
               <span>Our Vision, Mission &amp; Values</span>
               <ArrowDown className="size-3.5 text-td-cyan" />
@@ -366,7 +367,7 @@ export function AboutPageShowcase() {
                 </p>
               </div>
 
-              <div className="mt-8 flex items-center justify-between border-t border-td-ink/[0.08] pt-4 text-[12.5px] text-td-ink/60">
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-t border-td-ink/[0.08] pt-4 text-[12.5px] text-td-ink/60">
                 <span className="inline-flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-td-cyan" />
                   <span>Serving India &amp; Global Markets</span>
@@ -399,10 +400,10 @@ export function AboutPageShowcase() {
                 </p>
               </div>
 
-              <div className="mt-8 flex items-center justify-between border-t border-td-ink/[0.08] pt-4 text-[12.5px] text-td-ink/60">
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-t border-td-ink/[0.08] pt-4 text-[12.5px] text-td-ink/60">
                 <span className="inline-flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-td-aqua" />
-                  <span>All 10 Core Integrated Services</span>
+                  <span>Integrated Digital Services</span>
                 </span>
                 <span className="font-medium text-td-aqua">One Accountable Team</span>
               </div>
@@ -730,7 +731,7 @@ export function AboutPageShowcase() {
                     }
                   }}
                   aria-expanded={active}
-                  className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-[26px] border p-5 text-left transition-[flex-grow,border-color,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-td-cyan sm:p-6 ${
+                  className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-[26px] border p-5 text-left transition-[flex-grow,border-color,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-td-cyan xl:p-6 ${
                     active
                       ? "border-td-cyan/50 bg-td-navy-alt shadow-[0_24px_56px_-14px_rgba(var(--td-cyan-rgb),0.22)] lg:flex-[2.25]"
                       : "border-td-ink/[0.09] bg-td-panel/72 hover:border-td-cyan/30 hover:bg-td-panel lg:flex-[0.88]"
@@ -902,13 +903,16 @@ export function AboutPageShowcase() {
                   <span>{FOOTER_BRAND.email}</span>
                 </a>
 
-                <a
-                  href={FOOTER_BRAND.phoneHref}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-td-ink/14 bg-td-panel px-5 text-[14.5px] font-medium text-td-aqua transition-colors duration-200 hover:border-td-aqua/45"
-                >
-                  <Phone className="size-4" aria-hidden="true" />
-                  <span>{FOOTER_BRAND.phone}</span>
-                </a>
+                {getContactPhones().map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-td-ink/14 bg-td-panel px-5 text-[14.5px] font-medium text-td-aqua transition-colors duration-200 hover:border-td-aqua/45"
+                  >
+                    <Phone className="size-4" aria-hidden="true" />
+                    <span>{item.number}</span>
+                  </a>
+                ))}
               </div>
             </div>
           </div>

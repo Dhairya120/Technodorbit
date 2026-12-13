@@ -97,7 +97,7 @@ export function ClosingCtaSection() {
         className={
           reducedMotion
             ? "relative mx-auto flex flex-col items-center px-5 py-14 text-center"
-            : "group/closing sticky top-0 flex h-[100svh] min-h-[580px] w-full flex-col justify-end overflow-hidden px-5 pt-24 pb-4 text-center sm:px-6 sm:pt-28"
+            : "group/closing sticky top-0 flex h-[100svh] min-h-[540px] w-full flex-col justify-end overflow-hidden px-5 pt-20 pb-4 text-center sm:px-6 sm:pt-24 xl:pt-28"
         }
       >
         <HeroCanvas progressRef={progressRef} reducedMotion={reducedMotion} />
@@ -126,7 +126,7 @@ export function ClosingCtaSection() {
           className={
             reducedMotion
               ? "relative z-20 mx-auto flex max-w-[780px] flex-col items-center text-center"
-              : "pointer-events-none absolute inset-x-0 top-0 z-20 flex h-[100svh] min-h-[580px] flex-col items-center justify-center px-5 text-center group-data-[cta-visible=true]/closing:pointer-events-auto"
+              : "pointer-events-none absolute inset-x-0 top-0 z-20 flex h-[100svh] min-h-[540px] flex-col items-center justify-center px-5 text-center group-data-[cta-visible=true]/closing:pointer-events-auto"
           }
           style={
             reducedMotion
@@ -144,11 +144,11 @@ export function ClosingCtaSection() {
             {CLOSING_CTA_COPY.heading}
           </h2>
 
-          <p className="mt-6 max-w-[28rem] text-[15px] leading-relaxed text-pretty text-td-ink/84 sm:mt-7 sm:text-[16px]">
+          <p className="mt-5 max-w-[28rem] text-[15px] leading-relaxed text-pretty text-td-ink/84 sm:mt-6 sm:text-[16px] xl:mt-7">
             {CLOSING_CTA_COPY.subtitle}
           </p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:mt-11 sm:flex-row">
+          <div className="mt-7 flex flex-col flex-wrap justify-center gap-3 sm:mt-8 sm:flex-row xl:mt-11">
             <a
               href={CLOSING_CTA_COPY.primaryHref}
               className="group inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-td-ink px-6 text-[15px] leading-none font-medium whitespace-nowrap text-td-btn-ink shadow-[0_14px_34px_rgba(3,7,18,0.28)] transition-[background-color,transform] duration-200 hover:bg-td-ink/88 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-td-cyan active:scale-[0.98]"
@@ -167,6 +167,14 @@ export function ClosingCtaSection() {
             >
               <Phone className="size-4 text-td-aqua" strokeWidth={1.7} aria-hidden="true" />
               <span>{CLOSING_CTA_COPY.secondaryLabel}</span>
+            </a>
+
+            <a
+              href={CLOSING_CTA_COPY.tertiaryHref}
+              className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full border border-td-ink/18 bg-td-ink/[0.08] px-6 text-[15px] leading-none font-medium whitespace-nowrap text-td-ink backdrop-blur-md transition-[background-color,border-color,transform] duration-200 hover:border-td-cyan/40 hover:bg-td-ink/[0.14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-td-cyan active:scale-[0.98]"
+            >
+              <Phone className="size-4 text-td-aqua" strokeWidth={1.7} aria-hidden="true" />
+              <span>{CLOSING_CTA_COPY.tertiaryLabel}</span>
             </a>
           </div>
         </div>

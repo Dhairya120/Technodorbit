@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUp, Mail, Phone } from "lucide-react";
 import { FOOTER_BRAND, FOOTER_COLUMNS } from "@/lib/closing";
+import { getContactPhones } from "@/lib/contactNumbers";
+import { POLICY_LINKS } from "@/lib/policies";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
 
 function InstagramGlyph({ className }: { className?: string }) {
@@ -97,13 +99,16 @@ export function SiteFooter() {
             </p>
 
             <div className="mt-5 flex flex-wrap gap-2">
-              <a
-                href={FOOTER_BRAND.phoneHref}
-                className="inline-flex items-center gap-2 rounded-full border border-td-ink/[0.1] bg-td-panel px-3.5 py-1.5 text-[13px] font-medium text-td-aqua transition-colors duration-200 hover:border-td-aqua/45 hover:bg-td-navy-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-td-aqua"
-              >
-                <Phone className="size-3.5 shrink-0" strokeWidth={1.7} aria-hidden="true" />
-                <span>{FOOTER_BRAND.phone}</span>
-              </a>
+              {getContactPhones().map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex items-center gap-2 rounded-full border border-td-ink/[0.1] bg-td-panel px-3.5 py-1.5 text-[13px] font-medium text-td-aqua transition-colors duration-200 hover:border-td-aqua/45 hover:bg-td-navy-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-td-aqua"
+                >
+                  <Phone className="size-3.5 shrink-0" strokeWidth={1.7} aria-hidden="true" />
+                  <span>{item.number}</span>
+                </a>
+              ))}
 
               <a
                 href={FOOTER_BRAND.emailHref}
@@ -162,8 +167,24 @@ export function SiteFooter() {
         </div>
 
         {/* Legal Row + Action Buttons */}
-        <div className="mt-16 flex flex-col-reverse gap-6 border-t border-td-ink/[0.08] pt-8 sm:mt-20 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-td-ink/50">{FOOTER_BRAND.copyright}</p>
+        <div className="mt-16 flex flex-col gap-6 border-t border-td-ink/[0.08] pt-8 sm:mt-20 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2">
+            <p className="text-sm text-td-ink/50">{FOOTER_BRAND.copyright}</p>
+            <nav aria-label="Legal & Policies">
+              <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-td-ink/56">
+                {POLICY_LINKS.map((policy) => (
+                  <li key={policy.slug}>
+                    <Link
+                      href={policy.href}
+                      className="rounded-sm transition-colors duration-200 hover:text-td-cyan focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-td-cyan"
+                    >
+                      {policy.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
 
           <div className="flex items-center gap-2">
             <a

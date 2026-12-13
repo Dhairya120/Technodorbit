@@ -1,18 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SplitType from "split-type";
 import {
   TESTIMONIAL_COLUMNS,
   TESTIMONIALS_COPY,
   type TestimonialColumnSpec,
   type TestimonialItem,
 } from "@/lib/testimonials";
+import { setupSplitHeadingReveal } from "@/lib/splitReveal";
 import { useReducedMotionPreference } from "@/lib/useReducedMotionPreference";
-
-gsap.registerPlugin(ScrollTrigger);
 
 function accentBadgeClass(accent: TestimonialItem["accent"]) {
   switch (accent) {
@@ -163,63 +159,16 @@ export function TestimonialsSection() {
     return () => observer.disconnect();
   }, [reducedMotion]);
 
-  // SplitType masked word/line entrance reveal + subtitle fade
+  // Masked typography entrance reveal that cleanly reverts on completion & viewport resize
   useEffect(() => {
-    const h2El = headingRef.current;
-    const pEl = copyRef.current;
-    if (!h2El || reducedMotion) return;
-
-    let split: SplitType | null = null;
-    const ctx = gsap.context(() => {
-      split = new SplitType(h2El, {
-        types: "lines,words",
-        tagName: "span",
-      });
-
-      if (split.lines) {
-        for (const line of split.lines) {
-          line.style.overflow = "hidden";
-          line.style.display = "block";
-        }
-      }
-
-      if (split.words) {
-        gsap.from(split.words, {
-          yPercent: 112,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.038,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: h2El,
-            start: "top 84%",
-            once: true,
-          },
-        });
-      }
-
-      if (pEl) {
-        gsap.from(pEl, {
-          y: 20,
-          opacity: 0,
-          duration: 0.75,
-          delay: 0.12,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: h2El,
-            start: "top 84%",
-            once: true,
-          },
-        });
-      }
-    }, sectionRef);
-
-    return () => {
-      ctx.revert();
-      split?.revert();
-    };
+    return setupSplitHeadingReveal({
+      heading: headingRef.current,
+      description: copyRef.current,
+      scope: sectionRef.current,
+      reducedMotion,
+      start: "top 84%",
+      stagger: 0.038,
+    });
   }, [reducedMotion]);
 
   return (
@@ -262,7 +211,7 @@ export function TestimonialsSection() {
           </div>
         ) : (
           <div
-            className="relative mt-12 h-[500px] overflow-hidden sm:mt-16 sm:h-[600px] lg:h-[660px]"
+            className="relative mt-10 h-[440px] overflow-hidden sm:mt-16 sm:h-[580px] lg:h-[660px]"
             style={{
               WebkitMaskImage:
                 "linear-gradient(to bottom, transparent 0%, #000 13%, #000 87%, transparent 100%)",

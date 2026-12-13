@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SplitType from "split-type";
 import {
   HOW_IT_WORKS_COPY,
   LAYER_INDEX_NODES,
   PROCESS_STEPS,
 } from "@/lib/howItWorks";
+import { setupSplitHeadingReveal } from "@/lib/splitReveal";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
 import { useReducedMotionPreference } from "@/lib/useReducedMotionPreference";
 
@@ -30,7 +30,7 @@ export function HowItWorks() {
   const headingRef = useRef<HTMLHeadingElement | null>(null);
 
   const [activeStep, setActiveStep] = useState(0);
-  const [isDesktop, setIsDesktop] = useState(true);
+  const [isDesktop, setIsDesktop] = useState(false);
 
   const reducedMotion = useReducedMotionPreference();
   const { scrollTo } = useSmoothScroll();
@@ -43,46 +43,14 @@ export function HowItWorks() {
     return () => mql.removeEventListener("change", update);
   }, []);
 
-  // SplitType masked typography entrance reveal
+  // Masked typography reveal that cleanly reverts on completion & viewport resize
   useEffect(() => {
-    const headingEl = headingRef.current;
-    if (!headingEl || reducedMotion) return;
-
-    let split: SplitType | null = null;
-    const ctx = gsap.context(() => {
-      split = new SplitType(headingEl, {
-        types: "lines,words",
-        tagName: "span",
-      });
-
-      if (split.lines) {
-        for (const line of split.lines) {
-          line.style.overflow = "hidden";
-          line.style.display = "block";
-        }
-      }
-
-      if (split.words) {
-        gsap.from(split.words, {
-          yPercent: 112,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.04,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: headingEl,
-            start: "top 84%",
-            once: true,
-          },
-        });
-      }
-    }, headingEl);
-
-    return () => {
-      ctx.revert();
-      split?.revert();
-    };
+    return setupSplitHeadingReveal({
+      heading: headingRef.current,
+      reducedMotion,
+      start: "top 84%",
+      stagger: 0.04,
+    });
   }, [reducedMotion, isDesktop]);
 
   // Desktop scroll-linked isometric Z-layer expansion (--lift) & Z-rotation (--turn)
@@ -123,7 +91,10 @@ export function HowItWorks() {
       });
     }, section);
 
+    const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
+
     return () => {
+      cancelAnimationFrame(rafId);
       ctx.revert();
     };
   }, [isDesktop, reducedMotion]);
@@ -148,20 +119,21 @@ export function HowItWorks() {
       aria-labelledby="steps-title"
       className={
         isDesktop && !reducedMotion
-          ? "relative bg-td-bg text-td-ink lg:h-[250svh]"
-          : "relative bg-td-bg pt-24 pb-16 text-td-ink sm:py-24 lg:py-28"
+          ? "relative scroll-mt-20 bg-td-bg text-td-ink lg:h-[250svh]"
+          : "relative scroll-mt-20 bg-td-bg pt-20 pb-16 text-td-ink sm:py-24 lg:py-28"
       }
     >
       <div
+        key={isDesktop ? "desktop-steps" : "mobile-steps"}
         className={
           isDesktop && !reducedMotion
-            ? "sticky top-0 flex h-[100svh] min-h-[640px] items-center overflow-hidden pt-6"
+            ? "sticky top-0 flex h-[100svh] min-h-[580px] items-center overflow-hidden pt-6 xl:min-h-[640px]"
             : "flex items-center"
         }
       >
         <div className="mx-auto grid w-full max-w-[1360px] grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-12">
           {/* Left Column: Isometric 3-Layer Stack */}
-          <div className="relative h-[390px] w-full [perspective:2000px] sm:h-[520px] lg:h-[620px]">
+          <div className="relative h-[350px] w-full [perspective:2000px] sm:h-[500px] lg:h-[620px]">
             <div
               ref={stackRef}
               className="absolute top-[65%] left-1/2 h-[215px] w-[285px] [--layer-step:112px] [transform-style:preserve-3d] sm:top-[62%] sm:h-[280px] sm:w-[390px] sm:[--layer-step:146px] lg:h-[310px] lg:w-[440px] lg:[--layer-step:162px]"

@@ -5,30 +5,40 @@ import { ArrowUpRight, Globe2, Mail, Phone } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { ContactConsultationForm } from "@/components/ContactConsultationForm";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CONTACT_PAGE_COPY } from "@/lib/innerPages";
+import { buildBreadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact & Start a Project | Techno Dorbit — India & Global",
+export const metadata: Metadata = createPageMetadata({
+  title:
+    "Contact Website, CRM & SEO Company in India | Techno Dorbit",
   description:
-    "Start your custom website, WordPress, Shopify, CRM, ERP, mobile app, SEO, graphic design, digital marketing or animated video project with Techno Dorbit.",
+    "Start your custom website, WordPress, Shopify store, CRM, ERP software, mobile app, SEO or digital marketing project across India with Techno Dorbit.",
+  path: "/contact",
   keywords: [
-    "Contact Techno Dorbit",
-    "Start a Digital Project",
-    "Website Development Company India",
-    "Digital Marketing Agency Contact",
+    "Contact Website Development Company India",
+    "Hire Web Developers India",
+    "CRM Software Consultation India",
+    "SEO Agency Contact India",
   ],
-};
+});
 
 function ChannelIcon({ id }: { id: string }) {
   if (id === "email") return <Mail className="size-5 text-td-cyan" aria-hidden="true" />;
-  if (id === "phone") return <Phone className="size-5 text-td-aqua" aria-hidden="true" />;
+  if (id.startsWith("phone")) return <Phone className="size-5 text-td-aqua" aria-hidden="true" />;
   return <Globe2 className="size-5 text-td-cyan" aria-hidden="true" />;
 }
 
 export default function ContactPage() {
   return (
     <main id="top" className="relative min-h-screen bg-td-bg text-td-ink">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ])}
+      />
       <Navbar />
 
       <InnerPageHero
@@ -42,7 +52,7 @@ export default function ContactPage() {
         <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-14">
             {/* Direct Contact Channels */}
-            <div className="flex flex-col gap-4">
+            <div className="flex min-w-0 flex-col gap-4">
               {CONTACT_PAGE_COPY.channels.map((channel) => {
                 const isExternal = channel.href.startsWith("https://");
                 return (
@@ -52,20 +62,20 @@ export default function ContactPage() {
                     {...(isExternal
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}
-                    className="group flex items-start justify-between gap-4 rounded-[22px] border border-td-ink/[0.1] bg-td-panel p-6 shadow-[var(--td-card-shadow)] transition-all duration-200 hover:border-td-cyan/45 hover:bg-td-navy-alt"
+                    className="group flex min-w-0 items-start justify-between gap-3 rounded-[22px] border border-td-ink/[0.1] bg-td-panel p-4 shadow-[var(--td-card-shadow)] transition-all duration-200 hover:border-td-cyan/45 hover:bg-td-navy-alt sm:gap-4 sm:p-6"
                   >
-                    <div className="flex items-start gap-4">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-td-ink/12 bg-td-bg">
+                    <div className="flex min-w-0 flex-1 items-start gap-3 sm:gap-4">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-td-ink/12 bg-td-bg sm:h-11 sm:w-11">
                         <ChannelIcon id={channel.id} />
                       </span>
-                      <div>
-                        <p className="text-[12px] font-medium uppercase tracking-[0.1em] text-td-ink/55">
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[11.5px] font-medium uppercase tracking-[0.1em] text-td-ink/55 sm:text-[12px]">
                           {channel.label}
                         </p>
-                        <p className="mt-1 text-[17px] font-medium text-td-ink transition-colors group-hover:text-td-cyan">
+                        <p className="mt-1 break-words text-[15.5px] font-medium text-td-ink transition-colors group-hover:text-td-cyan sm:text-[17px]">
                           {channel.value}
                         </p>
-                        <p className="mt-1 text-[13.5px] text-td-ink/60">
+                        <p className="mt-1 text-[13px] text-td-ink/60 sm:text-[13.5px]">
                           {channel.hint}
                         </p>
                       </div>
@@ -75,7 +85,7 @@ export default function ContactPage() {
                 );
               })}
 
-              <div className="mt-2 rounded-[22px] border border-td-ink/[0.1] bg-td-deep p-6">
+              <div className="mt-2 rounded-[22px] border border-td-ink/[0.1] bg-td-deep p-5 sm:p-6">
                 <h2 className="text-[17px] font-medium text-td-ink">
                   Not sure which service fits best?
                 </h2>
@@ -92,15 +102,17 @@ export default function ContactPage() {
             </div>
 
             {/* Interactive Brief Builder */}
-            <Suspense
-              fallback={
-                <div className="h-[520px] rounded-[26px] border border-td-ink/12 bg-td-panel p-8 text-td-ink/60">
-                  Loading consultation form...
-                </div>
-              }
-            >
-              <ContactConsultationForm />
-            </Suspense>
+            <div className="min-w-0">
+              <Suspense
+                fallback={
+                  <div className="h-[520px] rounded-[26px] border border-td-ink/12 bg-td-panel p-6 text-td-ink/60 sm:p-8">
+                    Loading consultation form...
+                  </div>
+                }
+              >
+                <ContactConsultationForm />
+              </Suspense>
+            </div>
           </div>
         </div>
       </section>

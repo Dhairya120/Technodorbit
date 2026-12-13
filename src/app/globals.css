@@ -207,6 +207,22 @@
     color: var(--td-ink);
     font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  select,
+  [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  img,
+  svg,
+  canvas {
+    -webkit-user-drag: none;
   }
 
   ::selection {
@@ -334,6 +350,122 @@
 
 .animate-td-caret {
   animation: td-caret 1s steps(1, end) infinite;
+}
+
+@keyframes td-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes td-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes td-loader-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  65% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-td-spin-slow {
+  animation: td-spin-slow 1.6s linear infinite;
+}
+
+.animate-td-spin-reverse {
+  animation: td-spin-reverse 2.4s linear infinite;
+}
+
+.animate-td-loader-bar {
+  animation: td-loader-bar 0.95s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Custom Techno Dorbit Orbital Cursor (replaces OS arrow cleanly on mouse devices) */
+@media (hover: hover) and (pointer: fine) {
+  html.td-custom-cursor,
+  html.td-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+.td-cursor-core {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, var(--td-cyan), var(--td-aqua));
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--td-bg-midnight) 85%, transparent),
+    0 0 14px rgba(var(--td-cyan-rgb), 0.72);
+}
+
+.td-cursor-core[data-mode="interactive"] {
+  width: 12px;
+  height: 12px;
+  background: var(--td-aqua);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--td-bg-midnight) 85%, transparent),
+    0 0 20px rgba(var(--td-cyan-rgb), 0.9);
+}
+
+.td-cursor-core[data-mode="text"] {
+  width: 2.5px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--td-cyan);
+  box-shadow: 0 0 12px rgba(var(--td-cyan-rgb), 0.75);
+}
+
+.td-cursor-ring {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(var(--td-cyan-rgb), 0.52);
+  background: radial-gradient(circle, rgba(var(--td-cyan-rgb), 0.06) 0%, transparent 72%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.td-cursor-ring[data-mode="interactive"] {
+  width: 44px;
+  height: 44px;
+  border-color: var(--td-aqua);
+  background: radial-gradient(circle, rgba(var(--td-cyan-rgb), 0.14) 0%, transparent 75%);
+}
+
+.td-cursor-sat {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--td-aqua);
+  box-shadow: 0 0 8px rgba(var(--td-cyan-rgb), 0.75);
+}
+
+.td-cursor-sat-top {
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.td-cursor-sat-bottom {
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 @media (prefers-reduced-motion: reduce) {

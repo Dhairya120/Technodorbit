@@ -22,9 +22,7 @@ export const NAV_LINKS: NavLinkItem[] = [
   { id: "home", label: "Home", href: "/" },
   { id: "about", label: "About", href: "/about" },
   { id: "services", label: "Services", href: "/services" },
-  { id: "solutions", label: "Solutions", href: "/solutions" },
   { id: "industries", label: "Industries", href: "/industries" },
   { id: "projects", label: "Projects", href: "/projects" },
-  { id: "insights", label: "Insights", href: "/insights" },
   { id: "contact", label: "Contact", href: "/contact" },
 ];

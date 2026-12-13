@@ -3,9 +3,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SplitType from "split-type";
 import {
   DESKTOP_HUB_PINS,
   DESKTOP_TRACES,
@@ -16,10 +13,9 @@ import {
   type ServiceNodeItem,
 } from "@/lib/services";
 import { SERVICE_HUB_NODE_SLUGS } from "@/lib/innerPages";
+import { setupSplitHeadingReveal } from "@/lib/splitReveal";
 import { ServiceLogoMark } from "@/components/ServiceLogos";
 import { useReducedMotionPreference } from "@/lib/useReducedMotionPreference";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface TraceSpec {
   readonly id: string;
@@ -379,63 +375,16 @@ export function ServicesHub() {
     return () => observer.disconnect();
   }, [reducedMotion]);
 
-  // SplitType masked typography entrance reveal + description fade
+  // Masked typography entrance reveal that cleanly reverts on completion & viewport resize
   useEffect(() => {
-    const h2El = headingRef.current;
-    const pEl = copyRef.current;
-    if (!h2El || reducedMotion) return;
-
-    let split: SplitType | null = null;
-    const ctx = gsap.context(() => {
-      split = new SplitType(h2El, {
-        types: "lines,words",
-        tagName: "span",
-      });
-
-      if (split.lines) {
-        for (const line of split.lines) {
-          line.style.overflow = "hidden";
-          line.style.display = "block";
-        }
-      }
-
-      if (split.words) {
-        gsap.from(split.words, {
-          yPercent: 112,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.038,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: h2El,
-            start: "top 84%",
-            once: true,
-          },
-        });
-      }
-
-      if (pEl) {
-        gsap.from(pEl, {
-          y: 20,
-          opacity: 0,
-          duration: 0.75,
-          delay: 0.12,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: h2El,
-            start: "top 84%",
-            once: true,
-          },
-        });
-      }
-    }, sectionRef);
-
-    return () => {
-      ctx.revert();
-      split?.revert();
-    };
+    return setupSplitHeadingReveal({
+      heading: headingRef.current,
+      description: copyRef.current,
+      scope: sectionRef.current,
+      reducedMotion,
+      start: "top 84%",
+      stagger: 0.038,
+    });
   }, [reducedMotion]);
 
   const activeService =
@@ -529,7 +478,7 @@ export function ServicesHub() {
           </div>
 
           {/* Mobile Vertical Circuit Board (< 768px) + Interactive Service Caption */}
-          <div className="mx-auto max-w-[400px] md:hidden">
+          <div className="mx-auto max-w-[340px] sm:max-w-[380px] md:hidden">
             <div
               className="[container-type:inline-size]"
               style={{ "--u": "calc(100cqw / 312)", padding: "calc(var(--u) * 24)" } as React.CSSProperties}
@@ -615,10 +564,10 @@ export function ServicesHub() {
         </p>
 
         {/* Bottom Primary & Services Directory CTA Pills */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 sm:mt-10">
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-3.5">
           <Link
             href="/contact"
-            className="group relative inline-flex h-12 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full bg-td-ink px-6 text-[15px] leading-none font-medium whitespace-nowrap text-td-btn-ink shadow-[0_14px_34px_rgba(3,7,18,0.28)] transition-all duration-300 hover:shadow-[0_16px_40px_rgba(var(--td-cyan-rgb),0.28)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-td-cyan"
+            className="group relative inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full bg-td-ink px-6 text-[15px] leading-none font-medium whitespace-nowrap text-td-btn-ink shadow-[0_14px_34px_rgba(3,7,18,0.28)] transition-all duration-300 hover:shadow-[0_16px_40px_rgba(var(--td-cyan-rgb),0.28)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-td-cyan sm:w-auto"
           >
             <span
               aria-hidden="true"
@@ -636,7 +585,7 @@ export function ServicesHub() {
 
           <Link
             href="/services"
-            className="inline-flex h-12 shrink-0 items-center justify-center rounded-full border border-td-ink/14 bg-td-panel px-5 text-[14.5px] font-medium whitespace-nowrap text-td-ink/86 transition-colors duration-200 hover:border-td-cyan/45 hover:text-td-cyan"
+            className="inline-flex h-12 w-full shrink-0 items-center justify-center rounded-full border border-td-ink/14 bg-td-panel px-5 text-[14.5px] font-medium whitespace-nowrap text-td-ink/86 transition-colors duration-200 hover:border-td-cyan/45 hover:text-td-cyan sm:w-auto"
           >
             Explore All 10 Services
           </Link>

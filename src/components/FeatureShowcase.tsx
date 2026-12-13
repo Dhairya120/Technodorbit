@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SplitType from "split-type";
 import { FEATURE_ITEMS, FEATURE_SHOWCASE_COPY } from "@/lib/features";
 import { FeatureWindowCard } from "@/components/FeatureShowcaseWindows";
+import { setupSplitHeadingReveal } from "@/lib/splitReveal";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
 import { useReducedMotionPreference } from "@/lib/useReducedMotionPreference";
 
@@ -18,7 +18,7 @@ export function FeatureShowcase() {
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isDesktop, setIsDesktop] = useState(true);
+  const [isDesktop, setIsDesktop] = useState(false);
 
   const reducedMotion = useReducedMotionPreference();
   const { scrollTo } = useSmoothScroll();
@@ -31,43 +31,14 @@ export function FeatureShowcase() {
     return () => mql.removeEventListener("change", update);
   }, []);
 
-  // SplitType masked word/line entrance animation for section heading
+  // Masked typography reveal that cleanly reverts on completion & viewport resize
   useEffect(() => {
-    const el = headingRef.current;
-    if (!el || reducedMotion) return;
-
-    let split: SplitType | null = null;
-    const ctx = gsap.context(() => {
-      split = new SplitType(el, { types: "lines,words", tagName: "span" });
-
-      if (split.lines) {
-        for (const line of split.lines) {
-          line.style.overflow = "hidden";
-          line.style.display = "block";
-        }
-      }
-
-      if (split.words) {
-        gsap.from(split.words, {
-          yPercent: 112,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.04,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 82%",
-            once: true,
-          },
-        });
-      }
-    }, el);
-
-    return () => {
-      ctx.revert();
-      split?.revert();
-    };
+    return setupSplitHeadingReveal({
+      heading: headingRef.current,
+      reducedMotion,
+      start: "top 82%",
+      stagger: 0.04,
+    });
   }, [reducedMotion, isDesktop]);
 
   // Desktop 3D tilted rotating deck scrubbed smoothly across scroll progress
@@ -115,7 +86,10 @@ export function FeatureShowcase() {
       });
     }, section);
 
+    const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
+
     return () => {
+      cancelAnimationFrame(rafId);
       ctx.revert();
     };
   }, [isDesktop, reducedMotion]);
@@ -144,31 +118,32 @@ export function FeatureShowcase() {
       aria-labelledby="features-heading"
       className={
         isDesktop && !reducedMotion
-          ? "relative bg-td-bg text-td-ink lg:h-[340svh]"
-          : "relative bg-td-bg py-20 text-td-ink lg:py-28"
+          ? "relative scroll-mt-20 bg-td-bg text-td-ink lg:h-[340svh]"
+          : "relative scroll-mt-20 bg-td-bg py-20 text-td-ink lg:py-28"
       }
     >
       {/* Desktop Sticky 2-Column Showcase */}
       {isDesktop ? (
         <div
+          key="desktop-features"
           className={
             reducedMotion
-              ? "mx-auto flex w-full max-w-[1360px] items-center justify-between gap-12 px-8 lg:px-12"
-              : "sticky top-0 flex h-[100svh] min-h-[680px] w-full items-center overflow-hidden"
+              ? "mx-auto flex w-full max-w-[1360px] flex-col items-center justify-between gap-12 px-8 lg:flex-row lg:px-12"
+              : "sticky top-0 flex h-[100svh] min-h-[580px] w-full items-center overflow-hidden xl:min-h-[680px]"
           }
         >
-          <div className="mx-auto flex w-full max-w-[1360px] items-center justify-between gap-12 px-8 lg:px-12 xl:gap-16">
+          <div className="mx-auto flex w-full max-w-[1360px] items-center justify-between gap-10 px-8 lg:px-12 xl:gap-16">
             {/* Left Column: Heading + 4 Interactive Numbered Steps */}
-            <div className="w-[43%] max-w-[540px] shrink-0">
+            <div className="w-full shrink-0 lg:w-[43%] lg:max-w-[540px]">
               <h2
                 id="features-heading"
                 ref={headingRef}
-                className="text-[48px] font-normal leading-[1.06] tracking-[-0.04em] text-td-ink xl:text-[60px]"
+                className="text-[40px] font-normal leading-[1.06] tracking-[-0.04em] text-td-ink xl:text-[60px]"
               >
                 {FEATURE_SHOWCASE_COPY.heading}
               </h2>
 
-              <div className="mt-10 flex flex-col">
+              <div className="mt-7 flex flex-col xl:mt-10">
                 {FEATURE_ITEMS.map((item, idx) => {
                   const active = idx === activeIndex;
                   return (
@@ -235,7 +210,7 @@ export function FeatureShowcase() {
             </div>
 
             {/* Right Column: 3D Tilted Window Stack (Static switcher if reduced motion) */}
-            <div className="relative flex w-[53%] max-w-[640px] items-center justify-center">
+            <div className="relative flex w-full items-center justify-center lg:w-[53%] lg:max-w-[640px]">
               {reducedMotion ? (
                 <div className="h-[396px] w-full">
                   <FeatureWindowCard
@@ -245,7 +220,7 @@ export function FeatureShowcase() {
                 </div>
               ) : (
                 <div
-                  className="relative flex h-[660px] w-full items-center justify-center [mask-image:linear-gradient(to_bottom,transparent_0%,black_14%,black_86%,transparent_100%)]"
+                  className="relative flex h-[540px] w-full items-center justify-center [mask-image:linear-gradient(to_bottom,transparent_0%,black_14%,black_86%,transparent_100%)] xl:h-[660px]"
                   style={{ perspective: "1200px" }}
                 >
                   {FEATURE_ITEMS.map((item, idx) => (
@@ -269,29 +244,29 @@ export function FeatureShowcase() {
           </div>
         </div>
       ) : (
-        /* Mobile & Tablet Responsive Stacked Showcase (matches rbp-features-390.png) */
-        <div className="mx-auto max-w-[680px] px-5 sm:px-8">
+        /* Mobile & Tablet Responsive Stacked Showcase */
+        <div key="mobile-features" className="mx-auto max-w-[680px] px-5 sm:px-8">
           <h2
             id="features-heading"
             ref={headingRef}
-            className="text-[34px] font-normal leading-[1.06] tracking-[-0.04em] text-td-ink sm:text-[44px]"
+            className="text-[30px] font-normal leading-[1.08] tracking-[-0.035em] text-td-ink sm:text-[42px]"
           >
             {FEATURE_SHOWCASE_COPY.heading}
           </h2>
 
-          <div className="mt-10 flex flex-col gap-14">
+          <div className="mt-8 flex flex-col gap-10 sm:mt-10 sm:gap-12">
             {FEATURE_ITEMS.map((item, idx) => (
               <motion.article
                 key={item.id}
                 initial={reducedMotion ? false : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.08 }}
                 transition={{
                   duration: reducedMotion ? 0 : 0.65,
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
-                <div className="min-h-[340px] w-full">
+                <div className="min-h-0 w-full sm:min-h-[340px]">
                   <FeatureWindowCard
                     index={idx}
                     windowTitle={item.windowTitle}

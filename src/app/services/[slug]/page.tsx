@@ -5,12 +5,19 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { InnerCtaBanner } from "@/components/InnerCtaBanner";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ServiceLogoMark } from "@/components/ServiceLogos";
 import {
   SERVICE_DETAIL_PAGES,
   getServiceBySlug,
 } from "@/lib/innerPages";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildServiceDetailJsonLd,
+  createPageMetadata,
+} from "@/lib/seo";
 
 export function generateStaticParams() {
   return SERVICE_DETAIL_PAGES.map((service) => ({
@@ -30,11 +37,12 @@ export async function generateMetadata({
       title: "Service Not Found | Techno Dorbit",
     };
   }
-  return {
+  return createPageMetadata({
     title: service.seoTitle,
     description: service.seoDescription,
+    path: `/services/${service.slug}`,
     keywords: service.keywords,
-  };
+  });
 }
 
 export default async function ServiceDetailRoute({
@@ -55,6 +63,15 @@ export default async function ServiceDetailRoute({
 
   return (
     <main id="top" className="relative min-h-screen bg-td-bg text-td-ink">
+      <JsonLd data={buildServiceDetailJsonLd(service)} />
+      <JsonLd data={buildFaqJsonLd(service.faqs)} />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+          { name: service.name, path: `/services/${service.slug}` },
+        ])}
+      />
       <Navbar />
 
       <InnerPageHero

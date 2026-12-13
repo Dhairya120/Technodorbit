@@ -1,27 +1,35 @@
 import type { MetadataRoute } from "next";
 import { SERVICE_DETAIL_PAGES } from "@/lib/innerPages";
-
-const BASE_URL = "https://technodorbit.vercel.app";
+import { POLICY_LINKS } from "@/lib/policies";
+import { SITE_URL } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
+
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: BASE_URL, lastModified: new Date(), priority: 1.0 },
-    { url: `${BASE_URL}/about`, lastModified: new Date(), priority: 0.9 },
-    { url: `${BASE_URL}/services`, lastModified: new Date(), priority: 0.9 },
-    { url: `${BASE_URL}/solutions`, lastModified: new Date(), priority: 0.85 },
-    { url: `${BASE_URL}/industries`, lastModified: new Date(), priority: 0.85 },
-    { url: `${BASE_URL}/projects`, lastModified: new Date(), priority: 0.85 },
-    { url: `${BASE_URL}/insights`, lastModified: new Date(), priority: 0.8 },
-    { url: `${BASE_URL}/contact`, lastModified: new Date(), priority: 0.8 },
+    { url: SITE_URL, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
+    { url: `${SITE_URL}/services`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/projects`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/industries`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${SITE_URL}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
   ];
 
   const serviceRoutes: MetadataRoute.Sitemap = SERVICE_DETAIL_PAGES.map(
     (service) => ({
-      url: `${BASE_URL}/services/${service.slug}`,
-      lastModified: new Date(),
-      priority: 0.85,
+      url: `${SITE_URL}/services/${service.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
     })
   );
 
-  return [...staticRoutes, ...serviceRoutes];
+  const policyRoutes: MetadataRoute.Sitemap = POLICY_LINKS.map((policy) => ({
+    url: `${SITE_URL}${policy.href}`,
+    lastModified: now,
+    changeFrequency: "yearly",
+    priority: 0.4,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...policyRoutes];
 }

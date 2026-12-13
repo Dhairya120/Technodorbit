@@ -141,9 +141,8 @@ export function PricingAuroraCanvas({
     gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
-      const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+      const w = Math.max(1, Math.round(canvas.clientWidth * 0.5));
+      const h = Math.max(1, Math.round(canvas.clientHeight * 0.5));
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
@@ -161,34 +160,42 @@ export function PricingAuroraCanvas({
     const start = performance.now();
 
     const draw = (now: number) => {
-      if (!visible) return;
+      if (!visible || document.hidden) {
+        rafId = 0;
+        return;
+      }
       gl.uniform1f(uTime, (now - start) / 1000);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       rafId = requestAnimationFrame(draw);
     };
 
+    const syncLoop = () => {
+      if (visible && !document.hidden && !rafId) {
+        rafId = requestAnimationFrame(draw);
+      } else if ((!visible || document.hidden) && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
     const io = new IntersectionObserver(
       (entries) => {
-        const nextVisible = entries.some((e) => e.isIntersecting);
-        visible = nextVisible;
-        if (nextVisible && !rafId) {
-          rafId = requestAnimationFrame(draw);
-        } else if (!nextVisible && rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = 0;
-        }
+        visible = entries.some((e) => e.isIntersecting);
+        syncLoop();
       },
       { threshold: 0.05 }
     );
     io.observe(canvas);
+    document.addEventListener("visibilitychange", syncLoop);
 
     canvas.style.opacity = "1";
-    rafId = requestAnimationFrame(draw);
+    syncLoop();
 
     return () => {
       cancelAnimationFrame(rafId);
       io.disconnect();
       ro.disconnect();
+      document.removeEventListener("visibilitychange", syncLoop);
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
       gl.deleteShader(vs);

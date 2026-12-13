@@ -2,9 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SplitType from "split-type";
 import { ArrowRight, Check } from "lucide-react";
 import {
   PRICING_COPY,
@@ -12,10 +9,9 @@ import {
   type PricingPlan,
 } from "@/lib/pricing";
 import { PricingAuroraCanvas } from "@/components/PricingAuroraCanvas";
+import { setupSplitHeadingReveal } from "@/lib/splitReveal";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
 import { useReducedMotionPreference } from "@/lib/useReducedMotionPreference";
-
-gsap.registerPlugin(ScrollTrigger);
 
 function PricingTiltCard({
   plan,
@@ -204,63 +200,18 @@ export function PricingSection() {
   const { scrollTo } = useSmoothScroll();
   const reducedMotion = useReducedMotionPreference();
 
-  // SplitType masked word/line entrance reveal + subtitle fade
+  // Masked typography entrance reveal that cleanly reverts on completion & viewport resize
   useEffect(() => {
-    const h2El = headingRef.current;
-    const pEl = copyRef.current;
-    if (!h2El || reducedMotion) return;
-
-    let split: SplitType | null = null;
-    const ctx = gsap.context(() => {
-      split = new SplitType(h2El, {
-        types: "lines,words",
-        tagName: "span",
-      });
-
-      if (split.lines) {
-        for (const line of split.lines) {
-          line.style.overflow = "hidden";
-          line.style.display = "block";
-        }
-      }
-
-      if (split.words) {
-        gsap.from(split.words, {
-          yPercent: 112,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.038,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: h2El,
-            start: "top 86%",
-            once: true,
-          },
-        });
-      }
-
-      if (pEl) {
-        gsap.from(pEl, {
-          y: 18,
-          opacity: 0,
-          duration: 0.72,
-          delay: 0.14,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: h2El,
-            start: "top 86%",
-            once: true,
-          },
-        });
-      }
+    return setupSplitHeadingReveal({
+      heading: headingRef.current,
+      description: copyRef.current,
+      reducedMotion,
+      start: "top 86%",
+      stagger: 0.038,
+      descY: 18,
+      descDuration: 0.72,
+      descDelay: 0.14,
     });
-
-    return () => {
-      ctx.revert();
-      if (split) split.revert();
-    };
   }, [reducedMotion]);
 
   const handleSelectHref = (

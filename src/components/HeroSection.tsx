@@ -4,11 +4,11 @@ import { useEffect, useRef } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SplitType from "split-type";
 import { ArrowDown } from "lucide-react";
 import { HERO_COPY } from "@/lib/hero";
 import { HeroCanvas } from "@/components/HeroCanvas";
 import { LaptopShowcase } from "@/components/LaptopShowcase";
+import { setupSplitHeadingReveal } from "@/lib/splitReveal";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
 import { useReducedMotionPreference } from "@/lib/useReducedMotionPreference";
 
@@ -31,41 +31,15 @@ export function HeroSection() {
   const smoothX = useSpring(magnetX, { stiffness: 260, damping: 22, mass: 0.4 });
   const smoothY = useSpring(magnetY, { stiffness: 260, damping: 22, mass: 0.4 });
 
-  // SplitType word-by-word masked reveal + GSAP entrance animation
+  // Word-by-word masked reveal that cleanly reverts on completion & viewport resize
   useEffect(() => {
-    const headingEl = headingRef.current;
-    if (!headingEl || reducedMotion) return;
-
-    let split: SplitType | null = null;
-    const ctx = gsap.context(() => {
-      split = new SplitType(headingEl, {
-        types: "lines,words",
-        tagName: "span",
-      });
-
-      if (split.lines) {
-        for (const line of split.lines) {
-          line.style.overflow = "hidden";
-          line.style.display = "block";
-        }
-      }
-
-      if (split.words) {
-        gsap.from(split.words, {
-          yPercent: 112,
-          opacity: 0,
-          duration: 0.85,
-          stagger: 0.036,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-        });
-      }
-    }, headingEl);
-
-    return () => {
-      ctx.revert();
-      split?.revert();
-    };
+    return setupSplitHeadingReveal({
+      heading: headingRef.current,
+      reducedMotion,
+      useScrollTrigger: false,
+      duration: 0.85,
+      stagger: 0.036,
+    });
   }, [reducedMotion]);
 
   // GSAP ScrollTrigger scrub: smoothly lifts & opens laptop while receding hero text
@@ -100,6 +74,7 @@ export function HeroSection() {
       stageEl.style.setProperty("--lid-open", lidOpen.toFixed(4));
       stageEl.style.setProperty("--lid-wake", lidWake.toFixed(4));
       stageEl.style.setProperty("--word-opacity", wordOpacity.toFixed(4));
+      stageEl.dataset.heroInteractive = copyFade > 0.15 ? "true" : "false";
     };
 
     if (reducedMotion) {
@@ -160,10 +135,11 @@ export function HeroSection() {
     >
       <div
         ref={stageRef}
+        data-hero-interactive="true"
         className={
           reducedMotion
-            ? "relative mx-auto flex flex-col items-center px-5 text-center"
-            : "sticky top-0 flex h-[100svh] min-h-[600px] w-full flex-col justify-between overflow-hidden px-5 pt-24 pb-4 text-center sm:px-6 sm:pt-28"
+            ? "group/hero relative mx-auto flex flex-col items-center px-5 text-center"
+            : "group/hero sticky top-0 flex h-[100svh] min-h-[580px] w-full flex-col justify-between overflow-hidden px-5 pt-20 pb-4 text-center sm:px-6 sm:pt-24 xl:pt-28"
         }
       >
         <HeroCanvas progressRef={progressRef} reducedMotion={reducedMotion} />
@@ -177,7 +153,7 @@ export function HeroSection() {
         {/* Hero Copy Block (Fades upward cleanly as scroll opens laptop) */}
         <div
           ref={copyBlockRef}
-          className="relative z-20 mx-auto flex max-w-[920px] flex-col items-center pt-[9svh] sm:pt-[13.5svh]"
+          className="pointer-events-none relative z-30 mx-auto flex max-w-[920px] flex-col items-center pt-[6svh] group-data-[hero-interactive=true]/hero:pointer-events-auto sm:pt-[7.5svh] xl:pt-[11.5svh]"
           style={
             reducedMotion
               ? undefined
@@ -187,7 +163,7 @@ export function HeroSection() {
                 }
           }
         >
-          <span className="mb-4 inline-flex max-w-full items-center gap-1.5 rounded-full border border-td-ink/14 bg-td-bg/75 px-3 py-1 text-[9.5px] font-medium uppercase tracking-[0.07em] text-td-cyan backdrop-blur-md sm:mb-5 sm:gap-2 sm:px-3.5 sm:text-[11.5px] sm:tracking-[0.14em]">
+          <span className="mb-3.5 inline-flex max-w-full items-center gap-1.5 rounded-full border border-td-ink/14 bg-td-bg/75 px-3 py-1 text-[9.5px] font-medium uppercase tracking-[0.07em] text-td-cyan backdrop-blur-md sm:mb-4 sm:gap-2 sm:px-3.5 sm:text-[11.5px] sm:tracking-[0.14em] xl:mb-5">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-td-aqua" aria-hidden="true" />
             <span className="whitespace-nowrap">{HERO_COPY.eyebrow}</span>
           </span>
@@ -195,7 +171,7 @@ export function HeroSection() {
           <h1
             id="hero-heading"
             ref={headingRef}
-            className="max-w-[860px] text-balance text-[32px] font-normal leading-[1.1] tracking-[-0.035em] text-td-ink sm:text-[44px] lg:text-[52px]"
+            className="max-w-[860px] text-balance text-[32px] font-normal leading-[1.08] tracking-[-0.035em] text-td-ink sm:text-[42px] lg:text-[46px] xl:text-[54px]"
           >
             {HERO_COPY.headline}
           </h1>
@@ -208,7 +184,7 @@ export function HeroSection() {
               delay: reducedMotion ? 0 : 0.22,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mt-4 max-w-[660px] text-[14.5px] font-normal leading-[1.62] text-pretty text-td-ink/82 sm:mt-6 sm:text-[15.5px]"
+            className="mt-4 max-w-[660px] text-[14.5px] font-normal leading-[1.6] text-pretty text-td-ink/82 sm:mt-4 sm:text-[15.5px] xl:mt-6"
           >
             {HERO_COPY.subheadline}
           </motion.p>
@@ -222,7 +198,7 @@ export function HeroSection() {
               delay: reducedMotion ? 0 : 0.34,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mt-6 sm:mt-9"
+            className="mt-5 sm:mt-6 xl:mt-8"
           >
             <motion.button
               ref={ctaRef}
@@ -249,39 +225,33 @@ export function HeroSection() {
               </span>
             </motion.button>
           </motion.div>
-        </div>
 
-        {/* Scroll Cue (centered cleanly above peeking laptop edge) */}
-        {!reducedMotion && (
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-[14.5svh] z-30 flex items-center justify-center gap-2 text-[13px] font-normal tracking-[-0.01em] text-td-ink/78 sm:bottom-[15svh]"
-            style={{
-              opacity: "var(--copy-opacity, 1)",
-              transform: "translate3d(0, var(--copy-y, 0px), 0)",
-            }}
-          >
-            <span>{HERO_COPY.scrollCuePrefix}</span>
-            <motion.span
-              animate={{ y: [0, 3.5, 0] }}
-              transition={{
-                duration: 2.2,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              aria-hidden="true"
-            >
-              <ArrowDown className="h-3.5 w-3.5 text-td-cyan" strokeWidth={1.75} />
-            </motion.span>
-            <span>{HERO_COPY.scrollCueSuffix}</span>
-          </div>
-        )}
+          {/* Scroll Cue (in normal flow below CTA so short laptops never overlap buttons) */}
+          {!reducedMotion && (
+            <div className="pointer-events-none mt-4 flex items-center justify-center gap-2 text-[13px] font-normal tracking-[-0.01em] text-td-ink/78 sm:mt-5 xl:mt-6">
+              <span>{HERO_COPY.scrollCuePrefix}</span>
+              <motion.span
+                animate={{ y: [0, 3.5, 0] }}
+                transition={{
+                  duration: 2.2,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                aria-hidden="true"
+              >
+                <ArrowDown className="h-3.5 w-3.5 text-td-cyan" strokeWidth={1.75} />
+              </motion.span>
+              <span>{HERO_COPY.scrollCueSuffix}</span>
+            </div>
+          )}
+        </div>
 
         {/* Centered Laptop Stage Overlay */}
         <div
           className={
             reducedMotion
               ? "relative z-20 w-full"
-              : "pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-4 pt-28 sm:pt-36"
+              : "pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-4 pt-24 sm:pt-28 xl:pt-36"
           }
         >
           <LaptopShowcase reducedMotion={reducedMotion} />

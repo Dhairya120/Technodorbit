@@ -181,8 +181,13 @@ export function HeroCanvas({ progressRef, reducedMotion }: HeroCanvasProps) {
 
     const sctx = streakCanvas.getContext("2d");
     const gl =
-      glCanvas.getContext("webgl", { alpha: false, antialias: false }) ||
-      glCanvas.getContext("experimental-webgl");
+      glCanvas.getContext("webgl", {
+        alpha: false,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        powerPreference: "low-power",
+      }) || glCanvas.getContext("experimental-webgl");
 
     let program: WebGLProgram | null = null;
     let uRes: WebGLUniformLocation | null = null;
@@ -240,6 +245,39 @@ export function HeroCanvas({ progressRef, reducedMotion }: HeroCanvasProps) {
     let isVisible = true;
     let lastScrollP = progressRef.current;
     let scrollBoost = 0;
+    let streaksCleared = true;
+
+    let cachedKey = "";
+    let cachedIsLight = false;
+    let cachedOrbit: [number, number, number] = [0, 0, 0];
+    let cachedPrimary: [number, number, number] = [0, 0, 0];
+    let cachedSecondary: [number, number, number] = [0, 0, 0];
+    let cachedStreakPalette: [number, number, number][] = [];
+
+    const syncThemeCache = () => {
+      const { accent: curAccent, mode: curMode } = themeRef.current;
+      const nextKey = `${curAccent}:${curMode}`;
+      if (nextKey === cachedKey) return;
+      cachedKey = nextKey;
+      cachedIsLight = curMode === "light";
+      const preset = getAccentPreset(curAccent);
+      const shaderColors = cachedIsLight ? preset.shader.light : preset.shader.dark;
+      cachedOrbit = shaderColors.orbit;
+      cachedPrimary = shaderColors.primary;
+      cachedSecondary = shaderColors.secondary;
+      const toRgb255 = (c: [number, number, number]): [number, number, number] => [
+        Math.round(c[0] * 255),
+        Math.round(c[1] * 255),
+        Math.round(c[2] * 255),
+      ];
+      cachedStreakPalette = [
+        cachedIsLight ? [11, 18, 32] : [244, 248, 255],
+        toRgb255(cachedPrimary),
+        toRgb255(cachedSecondary),
+        toRgb255(cachedOrbit),
+      ];
+    };
+    syncThemeCache();
 
     const particles: StreakParticle[] = Array.from({ length: 115 }, (_, i) => {
       const goldenAngle = ((i * 137.508 + (i % 5) * 11) % 360) * (Math.PI / 180);
@@ -258,10 +296,10 @@ export function HeroCanvas({ progressRef, reducedMotion }: HeroCanvasProps) {
     const resize = () => {
       width = container.clientWidth || window.innerWidth;
       height = container.clientHeight || window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
-      // Shader renders silky smooth at 1x CSS resolution for top 60fps efficiency
-      const glScale = Math.min(window.devicePixelRatio || 1, 1.5);
+      // 0.5x shader resolution renders smooth volumetric gradients with 4x lower GPU fill rate
+      const glScale = 0.5;
       glCanvas.width = Math.max(1, Math.round(width * glScale));
       glCanvas.height = Math.max(1, Math.round(height * glScale));
       if (gl && gl instanceof WebGLRenderingContext && program) {
@@ -275,41 +313,38 @@ export function HeroCanvas({ progressRef, reducedMotion }: HeroCanvasProps) {
 
     const renderStreaks = (p: number, advance: boolean) => {
       if (!sctx) return;
-      sctx.clearRect(0, 0, width, height);
+      syncThemeCache();
 
-      const currentTheme = themeRef.current;
-      const preset = getAccentPreset(currentTheme.accent);
-      const isLight = currentTheme.mode === "light";
-      const shaderColors = isLight ? preset.shader.light : preset.shader.dark;
-      const toRgb255 = (c: [number, number, number]): [number, number, number] => [
-        Math.round(c[0] * 255),
-        Math.round(c[1] * 255),
-        Math.round(c[2] * 255),
-      ];
-      const streakPalette: [number, number, number][] = [
-        isLight ? [11, 18, 32] : [244, 248, 255],
-        toRgb255(shaderColors.primary),
-        toRgb255(shaderColors.secondary),
-        toRgb255(shaderColors.orbit),
-      ];
+      const visibility = Math.max(0, Math.min(1, (p - 0.14) / 0.42));
+      if (program && visibility <= 0.01) {
+        if (!streaksCleared) {
+          sctx.clearRect(0, 0, width, height);
+          streaksCleared = true;
+        }
+        return;
+      }
+
+      sctx.clearRect(0, 0, width, height);
+      streaksCleared = false;
 
       // Fallback silky wash if WebGL unavailable
       if (!program) {
         const g = sctx.createLinearGradient(0, 0, width, height);
-        g.addColorStop(0, isLight ? "#F5F7FC" : "#070B13");
-        g.addColorStop(0.5, isLight ? "#E3ECF8" : "#101A2C");
-        g.addColorStop(1, isLight ? "#F5F7FC" : "#070B13");
+        g.addColorStop(0, cachedIsLight ? "#F5F7FC" : "#070B13");
+        g.addColorStop(0.5, cachedIsLight ? "#E3ECF8" : "#101A2C");
+        g.addColorStop(1, cachedIsLight ? "#F5F7FC" : "#070B13");
         sctx.fillStyle = g;
         sctx.fillRect(0, 0, width, height);
+        if (visibility <= 0.01) return;
       }
-
-      const visibility = Math.max(0, Math.min(1, (p - 0.14) / 0.42));
-      if (visibility <= 0.01) return;
 
       const originX = width * 0.5;
       const originY = height * 0.5;
       const maxRadius = Math.hypot(width, height) * 0.64;
+      const [pr, pg, pb] = cachedStreakPalette[1];
+      const [tr, tg, tb] = cachedIsLight ? [11, 18, 32] : [244, 248, 255];
 
+      sctx.lineCap = "round";
       for (const s of particles) {
         if (advance) {
           s.distance += s.speed * (0.55 + visibility * 1.45 + scrollBoost * 6);
@@ -332,60 +367,48 @@ export function HeroCanvas({ progressRef, reducedMotion }: HeroCanvasProps) {
         const alpha = Math.min(1, s.alpha * visibility * edgeFade);
         if (alpha <= 0.015) continue;
 
-        const [r, g, b] = streakPalette[s.tintIndex % streakPalette.length];
-        const [pr, pg, pb] = streakPalette[1];
-        const [tr, tg, tb] = isLight ? [11, 18, 32] : [244, 248, 255];
+        const [r, g, b] = cachedStreakPalette[s.tintIndex % cachedStreakPalette.length];
         const grad = sctx.createLinearGradient(x1, y1, x2, y2);
         grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0)`);
         grad.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, ${(alpha * 0.55).toFixed(3)})`);
         grad.addColorStop(1, `rgba(${tr}, ${tg}, ${tb}, ${alpha.toFixed(3)})`);
 
+        sctx.beginPath();
+        sctx.moveTo(x1, y1);
+        sctx.lineTo(x2, y2);
+
         if (s.glow) {
-          sctx.save();
-          sctx.shadowColor = `rgba(${pr}, ${pg}, ${pb}, ${(alpha * 0.85).toFixed(3)})`;
-          sctx.shadowBlur = 10;
-          sctx.strokeStyle = grad;
-          sctx.lineWidth = s.thickness;
-          sctx.lineCap = "round";
-          sctx.beginPath();
-          sctx.moveTo(x1, y1);
-          sctx.lineTo(x2, y2);
-          sctx.stroke();
-          sctx.restore();
-        } else {
-          sctx.strokeStyle = grad;
-          sctx.lineWidth = s.thickness;
-          sctx.lineCap = "round";
-          sctx.beginPath();
-          sctx.moveTo(x1, y1);
-          sctx.lineTo(x2, y2);
+          // Soft double-pass stroke avoids slow software canvas shadowBlur on every frame
+          sctx.strokeStyle = `rgba(${pr}, ${pg}, ${pb}, ${(alpha * 0.22).toFixed(3)})`;
+          sctx.lineWidth = s.thickness * 2.5;
           sctx.stroke();
         }
+
+        sctx.strokeStyle = grad;
+        sctx.lineWidth = s.thickness;
+        sctx.stroke();
       }
     };
 
     const drawShaderFrame = (timeSec: number, p: number) => {
       if (gl && gl instanceof WebGLRenderingContext && program) {
-        const currentTheme = themeRef.current;
-        const preset = getAccentPreset(currentTheme.accent);
-        const isLight = currentTheme.mode === "light";
-        const shaderColors = isLight ? preset.shader.light : preset.shader.dark;
+        syncThemeCache();
 
         gl.uniform2f(uRes, glCanvas.width, glCanvas.height);
         gl.uniform1f(uTime, timeSec);
         gl.uniform1f(uProgress, p);
         gl.uniform3fv(
           uBg,
-          isLight ? [0.961, 0.969, 0.988] : [0.027, 0.043, 0.075]
+          cachedIsLight ? [0.961, 0.969, 0.988] : [0.027, 0.043, 0.075]
         );
         gl.uniform3fv(
           uSurface,
-          isLight ? [0.89, 0.925, 0.973] : [0.055, 0.095, 0.168]
+          cachedIsLight ? [0.89, 0.925, 0.973] : [0.055, 0.095, 0.168]
         );
-        gl.uniform3fv(uOrbit, shaderColors.orbit);
-        gl.uniform3fv(uPrimary, shaderColors.primary);
-        gl.uniform3fv(uSecondary, shaderColors.secondary);
-        gl.uniform1f(uIsLight, isLight ? 1.0 : 0.0);
+        gl.uniform3fv(uOrbit, cachedOrbit);
+        gl.uniform3fv(uPrimary, cachedPrimary);
+        gl.uniform3fv(uSecondary, cachedSecondary);
+        gl.uniform1f(uIsLight, cachedIsLight ? 1.0 : 0.0);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
     };
@@ -401,32 +424,47 @@ export function HeroCanvas({ progressRef, reducedMotion }: HeroCanvasProps) {
       };
     }
 
+    const renderLoop = (now: number) => {
+      if (!isVisible || document.hidden) {
+        rafId = 0;
+        return;
+      }
+
+      const p = progressRef.current;
+      const deltaP = Math.abs(p - lastScrollP);
+      lastScrollP = p;
+      scrollBoost = Math.max(scrollBoost * 0.88, deltaP);
+
+      drawShaderFrame(now * 0.001, p);
+      renderStreaks(p, true);
+      rafId = window.requestAnimationFrame(renderLoop);
+    };
+
+    const syncLoop = () => {
+      if (isVisible && !document.hidden && !rafId) {
+        rafId = window.requestAnimationFrame(renderLoop);
+      } else if ((!isVisible || document.hidden) && rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         isVisible = entries[0]?.isIntersecting ?? true;
+        syncLoop();
       },
       { threshold: 0.01 }
     );
     observer.observe(container);
+    document.addEventListener("visibilitychange", syncLoop);
 
-    const renderLoop = (now: number) => {
-      if (isVisible) {
-        const p = progressRef.current;
-        const deltaP = Math.abs(p - lastScrollP);
-        lastScrollP = p;
-        scrollBoost = Math.max(scrollBoost * 0.88, deltaP);
-
-        drawShaderFrame(now * 0.001, p);
-        renderStreaks(p, true);
-      }
-      rafId = window.requestAnimationFrame(renderLoop);
-    };
-
-    rafId = window.requestAnimationFrame(renderLoop);
+    syncLoop();
 
     return () => {
       window.cancelAnimationFrame(rafId);
       observer.disconnect();
+      document.removeEventListener("visibilitychange", syncLoop);
       window.removeEventListener("resize", resize);
     };
   }, [progressRef, reducedMotion]);

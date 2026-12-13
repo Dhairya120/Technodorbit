@@ -28,6 +28,7 @@ import {
 } from "@/components/KineticPrimitives";
 import { ServiceLogoMark } from "@/components/ServiceLogos";
 import { FOOTER_BRAND } from "@/lib/closing";
+import { getContactPhones } from "@/lib/contactNumbers";
 import {
   SERVICE_CATEGORIES,
   SERVICE_DETAIL_PAGES,
@@ -186,7 +187,7 @@ export function ServicesPageShowcase() {
       <section
         ref={heroWrapRef}
         aria-labelledby="services-hero-heading"
-        className="relative overflow-hidden bg-td-bg pt-32 pb-18 sm:pt-40 sm:pb-24"
+        className="relative overflow-hidden bg-td-bg pt-28 pb-14 sm:pt-30 sm:pb-16 xl:pt-38 xl:pb-24"
       >
         <HeroCanvas progressRef={progressRef} reducedMotion={reducedMotion} />
 
@@ -196,7 +197,7 @@ export function ServicesPageShowcase() {
         />
 
         <div className="relative z-20 mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <nav aria-label="Breadcrumb" className="mb-8 flex justify-center">
+          <nav aria-label="Breadcrumb" className="mb-4 flex justify-center sm:mb-5 xl:mb-7">
             <ol className="flex flex-wrap items-center gap-1.5 text-[13px] text-td-ink/60">
               <li className="inline-flex items-center gap-1.5">
                 <Link href="/" className="transition-colors hover:text-td-cyan">
@@ -211,7 +212,7 @@ export function ServicesPageShowcase() {
           </nav>
 
           <div className="mx-auto flex max-w-[920px] flex-col items-center text-center">
-            <span className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-td-ink/14 bg-td-bg/75 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-td-cyan backdrop-blur-md sm:text-[12px]">
+            <span className="mb-3.5 inline-flex max-w-full items-center gap-2 rounded-full border border-td-ink/14 bg-td-bg/75 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-td-cyan backdrop-blur-md sm:mb-4 sm:text-[12px] xl:mb-6">
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-td-aqua" aria-hidden="true" />
               <span>{SERVICES_OVERVIEW_COPY.eyebrow}</span>
             </span>
@@ -220,7 +221,7 @@ export function ServicesPageShowcase() {
               id="services-hero-heading"
               as="h1"
               reducedMotion={reducedMotion}
-              className="text-balance text-[36px] font-normal leading-[1.06] tracking-[-0.038em] text-td-ink sm:text-[54px] lg:text-[64px]"
+              className="text-balance text-[34px] font-normal leading-[1.06] tracking-[-0.038em] text-td-ink sm:text-[44px] lg:text-[48px] xl:text-[62px]"
             >
               {SERVICES_OVERVIEW_COPY.headline}
             </SplitHeading>
@@ -233,7 +234,7 @@ export function ServicesPageShowcase() {
                 delay: reducedMotion ? 0 : 0.2,
                 ease: EASE_OUT_EXPO,
               }}
-              className="mt-6 max-w-[700px] text-[16px] leading-[1.7] text-td-ink/78 sm:text-[18.5px]"
+              className="mt-4 max-w-[700px] text-[15.5px] leading-[1.65] text-td-ink/78 sm:text-[16.5px] xl:mt-6 xl:text-[18.5px]"
             >
               {SERVICES_OVERVIEW_COPY.description}
             </motion.p>
@@ -247,7 +248,7 @@ export function ServicesPageShowcase() {
                 delay: reducedMotion ? 0 : 0.3,
                 ease: EASE_OUT_EXPO,
               }}
-              className="mt-9 grid w-full max-w-[1080px] grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4"
+              className="mt-6 grid w-full max-w-[1080px] grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 xl:mt-8"
             >
               {DISCIPLINE_SHORTCUTS.map((item) => {
                 const active = selectedCategory === item.category;
@@ -294,7 +295,7 @@ export function ServicesPageShowcase() {
                 delay: reducedMotion ? 0 : 0.18,
                 ease: EASE_OUT_EXPO,
               }}
-              className="mt-9 flex flex-wrap items-center justify-center gap-3.5"
+              className="mt-6 flex flex-wrap items-center justify-center gap-3.5 xl:mt-8"
             >
               <Link
                 href="/contact"
@@ -326,7 +327,7 @@ export function ServicesPageShowcase() {
                   ? undefined
                   : { duration: 2.8, repeat: Infinity, ease: "easeInOut" }
               }
-              className="mt-10 inline-flex items-center gap-2 text-[11.5px] font-medium uppercase tracking-[0.14em] text-td-ink/52 transition-colors hover:text-td-cyan"
+              className="mt-6 inline-flex items-center gap-2 text-[11.5px] font-medium uppercase tracking-[0.14em] text-td-ink/52 transition-colors hover:text-td-cyan xl:mt-10"
             >
               <span>Browse Full Service Matrix</span>
               <ArrowDown className="size-3.5 text-td-cyan" />
@@ -603,7 +604,7 @@ export function ServicesPageShowcase() {
             </div>
 
             {/* Right Interactive Architecture Stage Preview Window */}
-            <div className="relative min-w-0 overflow-hidden rounded-[26px] border border-td-ink/14 bg-td-panel shadow-[var(--td-card-shadow)] lg:sticky lg:top-28">
+            <div className="relative min-w-0 overflow-hidden rounded-[26px] border border-td-ink/14 bg-td-panel shadow-[var(--td-card-shadow)] lg:sticky lg:top-24 xl:top-28">
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-td-cyan/65 to-transparent"
@@ -788,7 +789,7 @@ export function ServicesPageShowcase() {
         className="relative overflow-hidden bg-td-bg py-20 sm:py-28"
       >
         <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <div className="relative overflow-hidden rounded-[28px] border border-td-cyan/24 bg-gradient-to-b from-td-navy-alt/95 to-td-panel/98 px-6 py-14 text-center shadow-[var(--td-card-shadow)] sm:px-12 sm:py-16">
+          <div className="relative overflow-hidden rounded-[28px] border border-td-cyan/24 bg-gradient-to-b from-td-navy-alt/95 to-td-panel/98 px-5 py-12 text-center shadow-[var(--td-card-shadow)] sm:px-12 sm:py-16">
             <span
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-td-cyan/65 to-transparent"
@@ -827,19 +828,22 @@ export function ServicesPageShowcase() {
 
                 <a
                   href={FOOTER_BRAND.emailHref}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-td-ink/14 bg-td-panel px-5 text-[14.5px] font-medium text-td-ink transition-colors duration-200 hover:border-td-cyan/45 hover:text-td-cyan"
+                  className="inline-flex h-12 max-w-full items-center justify-center gap-2 rounded-full border border-td-ink/14 bg-td-panel px-4 text-[14px] font-medium text-td-ink transition-colors duration-200 hover:border-td-cyan/45 hover:text-td-cyan sm:px-5 sm:text-[14.5px]"
                 >
                   <Mail className="size-4 text-td-cyan" aria-hidden="true" />
                   <span>{FOOTER_BRAND.email}</span>
                 </a>
 
-                <a
-                  href={FOOTER_BRAND.phoneHref}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-td-ink/14 bg-td-panel px-5 text-[14.5px] font-medium text-td-aqua transition-colors duration-200 hover:border-td-aqua/45"
-                >
-                  <Phone className="size-4" aria-hidden="true" />
-                  <span>{FOOTER_BRAND.phone}</span>
-                </a>
+                {getContactPhones().map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-td-ink/14 bg-td-panel px-5 text-[14.5px] font-medium text-td-aqua transition-colors duration-200 hover:border-td-aqua/45"
+                  >
+                    <Phone className="size-4" aria-hidden="true" />
+                    <span>{item.number}</span>
+                  </a>
+                ))}
               </div>
             </div>
           </div>

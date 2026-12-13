@@ -14,6 +14,8 @@ export const FAQ_COPY = {
   contactEmail: "technodorbit@gmail.com",
   contactPhone: "+91 96875 67294",
   contactPhoneHref: "tel:+919687567294",
+  secondaryPhone: "+91 94089 60797",
+  secondaryPhoneHref: "tel:+919408960797",
 } as const;
 
 export const FAQ_ITEMS: readonly FaqItem[] = [
@@ -54,9 +56,9 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   },
   {
     id: "support",
-    question: "Do you provide SEO, Digital Marketing and post-launch support?",
+    question: "Does Techno Dorbit provide website development, SEO and support across India?",
     answer:
-      "Yes. Whether you operate in India or internationally, our team stays available after launch for on-page, off-page and technical SEO, Google Ads and Meta Ads campaigns, social creatives and ongoing updates.",
-    sourceLabel: "India & Global Support",
+      "Yes. As a website development, CRM, ERP and SEO company serving businesses across India and worldwide, we handle complete strategy, design, development, Google/Meta Ads and ongoing search optimization with transparent milestone support.",
+    sourceLabel: "Pan-India & Global Support",
   },
 ] as const;

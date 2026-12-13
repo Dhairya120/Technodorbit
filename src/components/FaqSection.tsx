@@ -2,14 +2,10 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SplitType from "split-type";
 import { ArrowUpRight, CornerDownRight } from "lucide-react";
 import { FAQ_COPY, FAQ_ITEMS } from "@/lib/faq";
+import { setupSplitHeadingReveal } from "@/lib/splitReveal";
 import { useReducedMotionPreference } from "@/lib/useReducedMotionPreference";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function FaqSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -69,63 +65,17 @@ export function FaqSection() {
     return () => cancelAnimationFrame(frame);
   }, [activeItem.answer, inViewStarted, reducedMotion]);
 
-  // SplitType masked word/line entrance reveal + subtitle fade
+  // Masked typography entrance reveal that cleanly reverts on completion & viewport resize
   useEffect(() => {
-    const h2El = headingRef.current;
-    const pEl = copyRef.current;
-    if (!h2El || reducedMotion) return;
-
-    let split: SplitType | null = null;
-    const ctx = gsap.context(() => {
-      split = new SplitType(h2El, {
-        types: "lines,words",
-        tagName: "span",
-      });
-
-      if (split.lines) {
-        for (const line of split.lines) {
-          line.style.overflow = "hidden";
-          line.style.display = "block";
-        }
-      }
-
-      if (split.words) {
-        gsap.from(split.words, {
-          yPercent: 112,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.038,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: h2El,
-            start: "top 86%",
-            once: true,
-          },
-        });
-      }
-
-      if (pEl) {
-        gsap.from(pEl, {
-          y: 18,
-          opacity: 0,
-          duration: 0.72,
-          delay: 0.12,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: h2El,
-            start: "top 86%",
-            once: true,
-          },
-        });
-      }
+    return setupSplitHeadingReveal({
+      heading: headingRef.current,
+      description: copyRef.current,
+      reducedMotion,
+      start: "top 86%",
+      stagger: 0.038,
+      descY: 18,
+      descDuration: 0.72,
     });
-
-    return () => {
-      ctx.revert();
-      if (split) split.revert();
-    };
   }, [reducedMotion]);
 
   const handleSelectQuestion = (idx: number) => {
@@ -315,6 +265,15 @@ export function FaqSection() {
                       className="inline-flex items-center rounded-full text-td-aqua transition-colors duration-200 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-td-aqua"
                     >
                       Call {FAQ_COPY.contactPhone}
+                    </a>
+                    <span aria-hidden="true" className="text-td-ink/25">
+                      •
+                    </span>
+                    <a
+                      href={FAQ_COPY.secondaryPhoneHref}
+                      className="inline-flex items-center rounded-full text-td-aqua transition-colors duration-200 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-td-aqua"
+                    >
+                      {FAQ_COPY.secondaryPhone}
                     </a>
                   </div>
                 </div>

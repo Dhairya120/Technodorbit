@@ -3,13 +3,10 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, Mail, Phone } from "lucide-react";
-import SplitType from "split-type";
 import { FOOTER_BRAND } from "@/lib/closing";
-
-gsap.registerPlugin(ScrollTrigger);
+import { getContactPhones } from "@/lib/contactNumbers";
+import { setupSplitHeadingReveal } from "@/lib/splitReveal";
 
 export const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -55,7 +52,7 @@ export function TiltGlassCard({
       layout={layout && !reducedMotion ? "position" : false}
       initial={reducedMotion ? false : { opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.16 }}
+      viewport={{ once: true, amount: 0.04 }}
       transition={{
         duration: reducedMotion ? 0 : 0.65,
         delay: reducedMotion ? 0 : delay,
@@ -67,7 +64,7 @@ export function TiltGlassCard({
         ref={cardRef}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className={`relative flex h-full flex-col overflow-hidden rounded-[24px] border border-td-ink/[0.1] bg-td-panel p-6 [transform:rotateX(var(--tilt-x,0deg))_rotateY(var(--tilt-y,0deg))] shadow-[var(--td-card-shadow)] transition-[transform,border-color,background-color] duration-300 ease-out will-change-transform hover:border-td-cyan/38 sm:p-7 ${className}`}
+        className={`relative flex h-full flex-col overflow-hidden rounded-[24px] border border-td-ink/[0.1] bg-td-panel p-6 [transform:rotateX(var(--tilt-x,0deg))_rotateY(var(--tilt-y,0deg))] shadow-[var(--td-card-shadow)] transition-[transform,border-color,background-color] duration-300 ease-out hover:border-td-cyan/38 sm:p-7 ${className}`}
       >
         <span
           aria-hidden="true"
@@ -104,48 +101,13 @@ export function SplitHeading({
   const ref = useRef<HTMLHeadingElement | null>(null);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el || reducedMotion) return;
-
-    let split: SplitType | null = null;
-    const ctx = gsap.context(() => {
-      split = new SplitType(el, {
-        types: "lines,words",
-        tagName: "span",
-      });
-
-      if (split.lines) {
-        for (const line of split.lines) {
-          line.style.overflow = "hidden";
-          line.style.display = "block";
-        }
-      }
-
-      if (split.words) {
-        gsap.from(split.words, {
-          yPercent: 112,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.036,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          ...(as === "h1"
-            ? {}
-            : {
-                scrollTrigger: {
-                  trigger: el,
-                  start: "top 86%",
-                  once: true,
-                },
-              }),
-        });
-      }
-    }, el);
-
-    return () => {
-      ctx.revert();
-      split?.revert();
-    };
+    return setupSplitHeadingReveal({
+      heading: ref.current,
+      reducedMotion,
+      useScrollTrigger: as !== "h1",
+      start: "top 86%",
+      stagger: 0.036,
+    });
   }, [as, children, reducedMotion]);
 
   const Tag = as;
@@ -169,7 +131,7 @@ export function ClosingConsultBanner({
       className="relative overflow-hidden bg-td-bg py-20 sm:py-28"
     >
       <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
-        <div className="relative overflow-hidden rounded-[28px] border border-td-cyan/24 bg-gradient-to-b from-td-navy-alt/95 to-td-panel/98 px-6 py-14 text-center shadow-[var(--td-card-shadow)] sm:px-12 sm:py-16">
+        <div className="relative overflow-hidden rounded-[28px] border border-td-cyan/24 bg-gradient-to-b from-td-navy-alt/95 to-td-panel/98 px-5 py-12 text-center shadow-[var(--td-card-shadow)] sm:px-12 sm:py-16">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-td-cyan/65 to-transparent"
@@ -208,19 +170,22 @@ export function ClosingConsultBanner({
 
               <a
                 href={FOOTER_BRAND.emailHref}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-td-ink/14 bg-td-panel px-5 text-[14.5px] font-medium text-td-ink transition-colors duration-200 hover:border-td-cyan/45 hover:text-td-cyan"
+                className="inline-flex h-12 max-w-full items-center justify-center gap-2 rounded-full border border-td-ink/14 bg-td-panel px-4 text-[14px] font-medium text-td-ink transition-colors duration-200 hover:border-td-cyan/45 hover:text-td-cyan sm:px-5 sm:text-[14.5px]"
               >
                 <Mail className="size-4 text-td-cyan" aria-hidden="true" />
                 <span>{FOOTER_BRAND.email}</span>
               </a>
 
-              <a
-                href={FOOTER_BRAND.phoneHref}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-td-ink/14 bg-td-panel px-5 text-[14.5px] font-medium text-td-aqua transition-colors duration-200 hover:border-td-aqua/45"
-              >
-                <Phone className="size-4" aria-hidden="true" />
-                <span>{FOOTER_BRAND.phone}</span>
-              </a>
+              {getContactPhones().map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-td-ink/14 bg-td-panel px-5 text-[14.5px] font-medium text-td-aqua transition-colors duration-200 hover:border-td-aqua/45"
+                >
+                  <Phone className="size-4" aria-hidden="true" />
+                  <span>{item.number}</span>
+                </a>
+              ))}
             </div>
           </div>
         </div>

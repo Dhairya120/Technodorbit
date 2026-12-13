@@ -7,6 +7,8 @@ export const CLOSING_CTA_COPY = {
     "mailto:technodorbit@gmail.com?subject=Start%20a%20Project%20-%20Techno%20Dorbit",
   secondaryLabel: "Call +91 96875 67294",
   secondaryHref: "tel:+919687567294",
+  tertiaryLabel: "Call +91 94089 60797",
+  tertiaryHref: "tel:+919408960797",
 } as const;
 
 export interface FooterLinkItem {
@@ -30,6 +32,13 @@ export const FOOTER_BRAND = {
   emailHref: "mailto:technodorbit@gmail.com",
   phone: "+91 96875 67294",
   phoneHref: "tel:+919687567294",
+  secondaryPhone: "+91 94089 60797",
+  secondaryPhoneHref: "tel:+919408960797",
+  /** Primary and secondary contact numbers consumed by UI & JSON-LD metadata. */
+  phones: [
+    { number: "+91 96875 67294", href: "tel:+919687567294" },
+    { number: "+91 94089 60797", href: "tel:+919408960797" },
+  ] as const,
   instagramHandle: "@technodorbit",
   instagramHref: "https://www.instagram.com/technodorbit/",
   copyright: "© 2026 Techno Dorbit. All rights reserved.",
@@ -60,7 +69,6 @@ export const FOOTER_COLUMNS: readonly FooterColumnGroup[] = [
       { label: "Graphic Design & Branding", href: "/services/graphic-design-branding" },
       { label: "Animated Videos", href: "/services/animated-videos-motion-graphics" },
       { label: "All Services", href: "/services" },
-      { label: "Solutions", href: "/solutions" },
       { label: "Industries", href: "/industries" },
     ],
   },
@@ -69,7 +77,7 @@ export const FOOTER_COLUMNS: readonly FooterColumnGroup[] = [
     links: [
       { label: "About", href: "/about" },
       { label: "Projects", href: "/projects" },
-      { label: "Insights & FAQ", href: "/insights" },
+      { label: "FAQ", href: "/#faq" },
       { label: "Contact", href: "/contact" },
       { label: "technodorbit@gmail.com", href: "mailto:technodorbit@gmail.com" },
     ],

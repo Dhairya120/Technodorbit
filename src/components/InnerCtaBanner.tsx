@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Mail, Phone } from "lucide-react";
 import { FOOTER_BRAND } from "@/lib/closing";
+import { getContactPhones } from "@/lib/contactNumbers";
 
 export function InnerCtaBanner({
   heading = "Ready to build something reliable for your business?",
@@ -66,13 +67,16 @@ export function InnerCtaBanner({
                 <span>{FOOTER_BRAND.email}</span>
               </a>
 
-              <a
-                href={FOOTER_BRAND.phoneHref}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-td-ink/14 bg-td-panel px-5 text-[14.5px] font-medium text-td-aqua transition-colors duration-200 hover:border-td-aqua/45"
-              >
-                <Phone className="size-4" aria-hidden="true" />
-                <span>{FOOTER_BRAND.phone}</span>
-              </a>
+              {getContactPhones().map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-td-ink/14 bg-td-panel px-5 text-[14.5px] font-medium text-td-aqua transition-colors duration-200 hover:border-td-aqua/45"
+                >
+                  <Phone className="size-4" aria-hidden="true" />
+                  <span>{item.number}</span>
+                </a>
+              ))}
             </div>
           </div>
         </div>

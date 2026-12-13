@@ -44,7 +44,7 @@ export function ThemeCustomizerWidget() {
   return (
     <div
       ref={wrapperRef}
-      className="pointer-events-none fixed right-4 bottom-4 z-50 flex flex-col items-end sm:right-5 sm:bottom-5"
+      className="pointer-events-none fixed right-3 bottom-3 z-50 flex flex-col items-end sm:right-5 sm:bottom-5"
     >
       {/* Accent Color Popover Card */}
       <AnimatePresence>
@@ -125,19 +125,19 @@ export function ThemeCustomizerWidget() {
       </AnimatePresence>
 
       {/* Bottom-Right Floating Circle Controls: Accent Picker + Light/Dark Toggle */}
-      <div className="pointer-events-auto flex items-center gap-2.5">
+      <div className="pointer-events-auto flex items-center gap-2 sm:gap-2.5">
         <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
           aria-haspopup="dialog"
           aria-label={`Choose accent color (current: ${activePreset.name})`}
-          className="td-nav-pill group relative flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-td-ink transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-td-cyan"
+          className="td-nav-pill group relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-td-ink transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-td-cyan sm:h-11 sm:w-11"
         >
-          <Palette className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
+          <Palette className="size-[17px] sm:size-[18px]" strokeWidth={1.75} aria-hidden="true" />
           <span
             aria-hidden="true"
-            className="absolute right-0 bottom-0 h-3 w-3 rounded-full ring-2 ring-td-bg transition-colors duration-200"
+            className="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full ring-2 ring-td-bg transition-colors duration-200 sm:h-3 sm:w-3"
             style={{ backgroundColor: activePreset.swatch }}
           />
         </button>
@@ -149,12 +149,12 @@ export function ThemeCustomizerWidget() {
             mode === "dark" ? "Switch to light mode" : "Switch to dark mode"
           }
           title={mode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-          className="td-nav-pill flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-td-ink transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-td-cyan"
+          className="td-nav-pill flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-td-ink transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-td-cyan sm:h-11 sm:w-11"
         >
           {mode === "dark" ? (
-            <Sun className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
+            <Sun className="size-[17px] sm:size-[18px]" strokeWidth={1.75} aria-hidden="true" />
           ) : (
-            <Moon className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
+            <Moon className="size-[17px] sm:size-[18px]" strokeWidth={1.75} aria-hidden="true" />
           )}
         </button>
       </div>
