@@ -5,10 +5,22 @@ import { SERVICE_DETAIL_PAGES, type ServiceDetailPage } from "@/lib/innerPages";
 import { AROMINES_BROCHURE, FEATURED_PROJECTS, GRAPHIC_DESIGN_LOGOS } from "@/lib/projects";
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://technodorbit.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.technodorbit.com"
 ).replace(/\/+$/, "");
 
 export const SITE_NAME = FOOTER_BRAND.name;
+
+export const LOCAL_VADODARA_PATH = "/website-development-company-in-vadodara";
+
+export const AREA_SERVED_SCHEMA = [
+  { "@type": "City", name: "Vadodara" },
+  { "@type": "City", name: "Ahmedabad" },
+  { "@type": "City", name: "Surat" },
+  { "@type": "City", name: "Rajkot" },
+  { "@type": "AdministrativeArea", name: "Gujarat" },
+  { "@type": "Country", name: "India" },
+  "Worldwide",
+] as const;
 
 export const INDIA_CORE_KEYWORDS: readonly string[] = [
   "Website Development Company in India",
@@ -26,6 +38,8 @@ export const INDIA_CORE_KEYWORDS: readonly string[] = [
   "Mobile App Development Company India",
   "Graphic Design Services India",
   "2D Animated Video Company India",
+  "Website Development Agency in Vadodara",
+  "Website Development Company Gujarat",
   "Techno Dorbit",
 ];
 
@@ -102,7 +116,7 @@ export function buildGlobalGraphJsonLd() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["Organization", "ProfessionalService"],
+        "@type": ["Organization", "ProfessionalService", "LocalBusiness"],
         "@id": `${SITE_URL}/#organization`,
         name: SITE_NAME,
         url: SITE_URL,
@@ -114,21 +128,22 @@ export function buildGlobalGraphJsonLd() {
         email: FOOTER_BRAND.email,
         telephone: [FOOTER_BRAND.phone, FOOTER_BRAND.secondaryPhone],
         description: FOOTER_BRAND.description,
-        areaServed: [
-          {
-            "@type": "Country",
-            name: "India",
-          },
-          "Worldwide",
-        ],
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Vadodara",
+          addressRegion: "Gujarat",
+          addressCountry: "IN",
+        },
+        areaServed: AREA_SERVED_SCHEMA,
         sameAs: [FOOTER_BRAND.instagramHref],
         contactPoint: getContactPhones().map((p) => ({
           "@type": "ContactPoint",
           telephone: p.number,
           email: FOOTER_BRAND.email,
           contactType: "sales",
-          areaServed: ["IN", "Worldwide"],
+          areaServed: ["IN", "Vadodara", "Gujarat", "Worldwide"],
         })),
+        knowsAbout: SERVICE_DETAIL_PAGES.map((s) => s.name),
         serviceType: SERVICE_DETAIL_PAGES.map((s) => s.name),
       },
       {
@@ -202,13 +217,7 @@ export function buildServiceDetailJsonLd(service: ServiceDetailPage) {
     description: service.seoDescription,
     serviceType: service.name,
     url: `${SITE_URL}/services/${service.slug}`,
-    areaServed: [
-      {
-        "@type": "Country",
-        name: "India",
-      },
-      "Worldwide",
-    ],
+    areaServed: AREA_SERVED_SCHEMA,
     provider: {
       "@id": `${SITE_URL}/#organization`,
     },
@@ -221,6 +230,40 @@ export function buildServiceDetailJsonLd(service: ServiceDetailPage) {
           "@type": "Service",
           name: item.title,
           description: item.detail,
+        },
+      })),
+    },
+  };
+}
+
+export function buildLocalVadodaraJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Website Development Agency in Vadodara, Gujarat",
+    serviceType: "Website Design & Development, eCommerce, CRM, ERP & SEO Services",
+    url: `${SITE_URL}${LOCAL_VADODARA_PATH}`,
+    description:
+      "Custom website development, WordPress, Shopify stores, CRM & ERP software, mobile apps, and local SEO services across Vadodara and Gujarat by Techno Dorbit.",
+    provider: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+    areaServed: [
+      { "@type": "City", name: "Vadodara" },
+      { "@type": "City", name: "Ahmedabad" },
+      { "@type": "City", name: "Surat" },
+      { "@type": "AdministrativeArea", name: "Gujarat" },
+      { "@type": "Country", name: "India" },
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Vadodara Web & Software Solutions",
+      itemListElement: SERVICE_DETAIL_PAGES.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: `${service.name} in Vadodara`,
+          url: `${SITE_URL}/services/${service.slug}`,
         },
       })),
     },

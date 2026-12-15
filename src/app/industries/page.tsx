@@ -6,10 +6,9 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { buildBreadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title:
-    "Industries We Serve in India | Retail, B2B, Healthcare, AgriTech & SaaS | Techno Dorbit",
+  title: "Industries We Serve Across India | Techno Dorbit",
   description:
-    "Industry-specific custom websites, Shopify stores, WordPress portals, CRM, ERP software, mobile apps and SEO built for businesses across India and worldwide.",
+    "Custom websites, Shopify stores, WordPress portals, CRM & ERP software for retail, B2B, healthcare, AgriTech & SaaS companies across India.",
   path: "/industries",
   keywords: [
     "Industry Software Development India",

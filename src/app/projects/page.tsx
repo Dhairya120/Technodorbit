@@ -10,10 +10,9 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title:
-    "Portfolio | Websites, Custom CRM, Brochures & Brand Design in India | Techno Dorbit",
+  title: "Websites, CRM & Branding Portfolio | Techno Dorbit",
   description:
-    "Explore real websites, eCommerce stores, enterprise CRM platforms, interactive 3D brochures and custom brand logo identities engineered by Techno Dorbit for Indian and global clients.",
+    "Explore live client websites, eCommerce stores, enterprise CRM platforms, interactive 3D brochures and custom brand logo identities by Techno Dorbit.",
   path: "/projects",
   keywords: [
     "Website Development Portfolio India",

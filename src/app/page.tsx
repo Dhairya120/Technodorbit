@@ -38,18 +38,18 @@ const SiteFooter = dynamic(() =>
 );
 
 export const metadata: Metadata = createPageMetadata({
-  title:
-    "Website Development Company in India | Custom Web, Shopify, CRM, ERP & SEO | Techno Dorbit",
+  title: "Website Development Company in India | Techno Dorbit",
   description:
-    "Best website development company in India offering custom website design, Shopify & WordPress stores, CRM & ERP software, mobile apps, SEO services and digital marketing pan-India.",
+    "Techno Dorbit is a website development company in India building custom websites, Shopify & WordPress stores, CRM, ERP software, mobile apps and SEO.",
   path: "/",
   keywords: [
     "Website Development Company in India",
-    "Best Web Development Company India",
+    "Best Web Development Agency India",
     "Custom Website Design India",
+    "Website Development Agency in Vadodara",
     "CRM Software Company India",
     "ERP Development Company India",
-    "SEO Agency in India",
+    "SEO Services India",
   ],
 });
 

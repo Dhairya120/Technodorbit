@@ -11,10 +11,9 @@ import { CONTACT_PAGE_COPY } from "@/lib/innerPages";
 import { buildBreadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title:
-    "Contact Website, CRM & SEO Company in India | Techno Dorbit",
+  title: "Contact Website, CRM & SEO Experts | Techno Dorbit",
   description:
-    "Start your custom website, WordPress, Shopify store, CRM, ERP software, mobile app, SEO or digital marketing project across India with Techno Dorbit.",
+    "Start your custom website, WordPress, Shopify store, CRM, ERP software, mobile app or SEO project across India with Techno Dorbit.",
   path: "/contact",
   keywords: [
     "Contact Website Development Company India",

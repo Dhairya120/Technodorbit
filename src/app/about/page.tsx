@@ -6,10 +6,9 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { buildBreadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title:
-    "About Website & Software Development Company in India | Techno Dorbit",
+  title: "About Website & Software Agency India | Techno Dorbit",
   description:
-    "Learn how Techno Dorbit helps startups and enterprises across India build custom websites, Shopify & WordPress stores, CRM & ERP systems, mobile apps and SEO growth.",
+    "Learn how Techno Dorbit helps startups and enterprises across India and globally build custom websites, Shopify stores, CRM & ERP software and SEO.",
   path: "/about",
   keywords: [
     "Website Development Company in India",

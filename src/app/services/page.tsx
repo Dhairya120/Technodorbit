@@ -10,10 +10,9 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title:
-    "Web Development, Shopify, CRM, ERP & SEO Services in India | Techno Dorbit",
+  title: "Web Design, Shopify, CRM & SEO Services | Techno Dorbit",
   description:
-    "Full-service IT agency in India providing custom website development, WordPress, Shopify stores, CRM & ERP software, mobile apps, SEO, graphic design, digital marketing & animated videos.",
+    "Explore 10 core digital services across India: custom websites, WordPress, Shopify stores, CRM & ERP software, mobile apps, SEO, branding & Meta Ads.",
   path: "/services",
   keywords: [
     "Web Development Services India",

@@ -16,10 +16,9 @@ import {
 import "./globals.css";
 
 const rootSeo = createPageMetadata({
-  title:
-    "Website Development Company in India | Custom Web, Shopify, CRM, ERP & SEO | Techno Dorbit",
+  title: "Website Development Company in India | Techno Dorbit",
   description:
-    "Techno Dorbit is an IT and website development company in India helping startups and enterprises with custom web development, WordPress, Shopify stores, CRM & ERP software, mobile apps, SEO services, graphic design, digital marketing & animated videos across India.",
+    "Techno Dorbit is a website development company in India building custom websites, Shopify & WordPress stores, CRM, ERP software, mobile apps and SEO.",
   path: "/",
 });
 
