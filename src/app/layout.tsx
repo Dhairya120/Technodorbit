@@ -30,9 +30,11 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   category: "IT Services & Website Development",
-  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
-    : undefined,
+  verification: {
+    google:
+      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+      "LT7Wt1JLPHKxRIdCCBdXDwHZex3epWiHNhYFDzNzh5c",
+  },
 };
 
 export default function RootLayout({

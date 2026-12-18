@@ -89,6 +89,58 @@ export default function nextConfig(phase: string): NextConfig {
             },
           ],
         },
+        {
+          source: "/logo.png",
+          headers: [
+            {
+              key: "Cross-Origin-Resource-Policy",
+              value: "cross-origin",
+            },
+          ],
+        },
+        {
+          source: "/favicon.ico",
+          headers: [
+            {
+              key: "Cross-Origin-Resource-Policy",
+              value: "cross-origin",
+            },
+          ],
+        },
+        {
+          source: "/projects/:path*",
+          headers: [
+            {
+              key: "Cross-Origin-Resource-Policy",
+              value: "cross-origin",
+            },
+          ],
+        },
+      ];
+    },
+    async redirects() {
+      return [
+        { source: "/home", destination: "/", permanent: true },
+        {
+          source: "/vadodara",
+          destination: "/website-development-company-in-vadodara",
+          permanent: true,
+        },
+        {
+          source: "/location/vadodara",
+          destination: "/website-development-company-in-vadodara",
+          permanent: true,
+        },
+        {
+          source: "/locations/vadodara",
+          destination: "/website-development-company-in-vadodara",
+          permanent: true,
+        },
+        {
+          source: "/website-development-agency-in-vadodara",
+          destination: "/website-development-company-in-vadodara",
+          permanent: true,
+        },
       ];
     },
   };
