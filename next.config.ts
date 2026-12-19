@@ -33,6 +33,17 @@ export default function nextConfig(phase: string): NextConfig {
       unoptimized: true,
     },
     async headers() {
+      const publicAssetHeaders = [
+        {
+          key: "Cross-Origin-Resource-Policy",
+          value: "cross-origin",
+        },
+        {
+          key: "Cache-Control",
+          value: "public, max-age=2592000, stale-while-revalidate=86400",
+        },
+      ];
+
       return [
         {
           source: "/(.*)",
@@ -87,34 +98,23 @@ export default function nextConfig(phase: string): NextConfig {
               key: "Cross-Origin-Resource-Policy",
               value: "cross-origin",
             },
+            {
+              key: "Cache-Control",
+              value: "public, max-age=86400, stale-while-revalidate=3600",
+            },
           ],
         },
         {
           source: "/logo.png",
-          headers: [
-            {
-              key: "Cross-Origin-Resource-Policy",
-              value: "cross-origin",
-            },
-          ],
+          headers: publicAssetHeaders,
         },
         {
           source: "/favicon.ico",
-          headers: [
-            {
-              key: "Cross-Origin-Resource-Policy",
-              value: "cross-origin",
-            },
-          ],
+          headers: publicAssetHeaders,
         },
         {
           source: "/projects/:path*",
-          headers: [
-            {
-              key: "Cross-Origin-Resource-Policy",
-              value: "cross-origin",
-            },
-          ],
+          headers: publicAssetHeaders,
         },
       ];
     },
